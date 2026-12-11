@@ -258,7 +258,43 @@ function startGreybox(): void {
       }
     } catch (_) {}
     clearChildren(flyRoot);
+    Laya.Tween.killAll(truckRoot.transform, false);
+    truckRoot.transform.localPosition = new Laya.Vector3(0, 0, 0);
+    departPhase = 0;
+    departArmed = false;
   }
+
+  // —— 通关离场：整个 truckRoot 连货驶向车头一侧（+X）；播完或离场开始后的新轻点才出结算 ——
+  const DEPART_X = 14; // 35° 旋转、最大缩放下仍在画面外
+  let departPhase: 0 | 1 | 2 = 0; // 0 未开 / 1 行驶中 / 2 已离场
+  let departArmed = false; // 离场开始后有过新的按下，松手才算跳过
+  function startDepart(): void {
+    departPhase = 1;
+    departArmed = false;
+    hideBubble();
+    const gen = animGen;
+    const tr = truckRoot.transform;
+    const live = () => gen === animGen && departPhase === 1;
+    const drive = (levelIndex === LEVELS.length - 1 ? 1900 : 1200) * SLOW;
+    console.log("RR_DEPART start", levelIndex, 600 * SLOW + drive);
+    Laya.Tween.create(tr).to("localPositionY", -0.03).duration(300 * SLOW).ease("quadOut").then(() => {
+      if (!live()) return;
+      Laya.Tween.create(tr).to("localPositionY", 0).to("localPositionX", -0.08).duration(300 * SLOW).ease("quadOut").then(() => {
+        if (!live()) return;
+        Laya.Tween.create(tr).to("localPositionX", DEPART_X).duration(drive).ease("quadIn").then(() => live() && finishDepart(false));
+      });
+    });
+  }
+  function finishDepart(skipped: boolean): void {
+    if (departPhase !== 1) return;
+    Laya.Tween.killAll(truckRoot.transform, false);
+    truckRoot.transform.localPosition = new Laya.Vector3(DEPART_X, 0, 0);
+    departPhase = 2;
+    console.log("RR_DEPART done", skipped ? "skipped" : "played");
+    renderUI();
+  }
+  Laya.stage.on(Laya.Event.MOUSE_DOWN, null, () => { if (departPhase === 1) departArmed = true; });
+  Laya.stage.on(Laya.Event.MOUSE_UP, null, () => { if (departPhase === 1 && departArmed) finishDepart(true); });
 
   // —— 引导气泡（表现层；不动规则）——
   let l1EverLost = false;
@@ -1565,12 +1601,14 @@ function startGreybox(): void {
     packFeedback.width = w;
     packFeedback.y = status.y + 38;
 
-    // 胜利：最后一名搬工回车边 + 打包播完；失败：在途件都落地（8 秒兜底）
+    // 胜利：最后一名搬工回车边 + 打包播完 → 货车离场，离场完才结算；失败：在途件都落地（8 秒兜底），不播离场
+    const wonReady = state.status === "won" && !crewBusyAny() && packing === 0;
+    if (wonReady && departPhase === 0) startDepart();
     const endReady =
-      state.status === "won" ? !crewBusyAny() && packing === 0
+      state.status === "won" ? wonReady && departPhase === 2
       : state.status === "lost" ? cargo.every((e) => e.mesh) || Date.now() - lostAt >= 8000 // 等第 7 件落地；8 秒只是兜底
       : false;
-    packFeedback.visible = levelIndex === 0 && !!packFeedback.text && !endReady;
+    packFeedback.visible = levelIndex === 0 && !!packFeedback.text && !endReady && departPhase === 0;
     btnNext.visible = levelIndex < LEVELS.length - 1 && state.status === "won" && endReady;
     // 重来：第1关开场(playing 且未失败过)隐藏；won 且有「下一关」时隐藏；其余显示
     btnRestart.visible =
