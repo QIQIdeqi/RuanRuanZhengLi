@@ -299,7 +299,7 @@ function startGreybox(): void {
   // —— 引导气泡（表现层；不动规则）——
   let l1EverLost = false;
   let tutorialColor: ColorId | null = null;
-  let lastLandedColor: ColorId | null = null;
+  let lastLanded: Cargo | null = null; // 首关「X 已上车」只认这一件仍在车格里
   let tutorialPacked = false;
   let guideStack = -1;
   let pairHintShown = false;
@@ -348,7 +348,7 @@ function startGreybox(): void {
     cleaned = [];
     flashCells = [];
     tutorialColor = null;
-    lastLandedColor = null;
+    lastLanded = null;
     tutorialPacked = false;
     guideStack = -1;
     pairHintShown = false;
@@ -474,15 +474,49 @@ function startGreybox(): void {
     return m;
   }
 
+  // —— 第 2 关起同色提示：某色已有 2 件落车（未进打包批次），该色可点的顶件（含暂存区）描边用本色呼吸；一次只提示一种颜色 ——
+  let litColor: ColorId | null = null;
+  const PAIR_MATS: Record<string, Laya.UnlitMaterial> = {};
+  function pairMat(color: string): Laya.UnlitMaterial {
+    let m = PAIR_MATS[color];
+    if (!m) {
+      m = glowMat(1, 1, 1);
+      m.cull = Laya.RenderState.CULL_FRONT;
+      m.lock = true;
+      PAIR_MATS[color] = m;
+    }
+    return m;
+  }
+  function pairColor(): ColorId | null {
+    if (levelIndex === 0 || state.status !== "playing") return null;
+    const covered = new Set(pendingRoomPickups.values());
+    const tops: (ColorId | undefined)[] = state.stacks.map((s, si) => covered.has(si) ? undefined : s[s.length - 1]);
+    const free = tops.concat(state.temp);
+    const n: Record<string, number> = {};
+    for (const e of cargo) {
+      if (!e.mesh || e.pack) continue; // 在途件、已判打包的不算
+      n[e.c] = (n[e.c] ?? 0) + 1;
+      if (n[e.c] === 2 && free.indexOf(e.c) >= 0) return e.c;
+    }
+    return null;
+  }
+  function breathePair(): void {
+    const m = litColor && PAIR_MATS[litColor];
+    if (!m) return;
+    const rgb = GLB_MAIN[litColor!];
+    const k = 0.1 + 0.5 * (0.5 + 0.5 * Math.sin((Laya.timer.currTimer / 1200) * Math.PI * 2)); // 1.2 秒一呼一吸
+    m.albedoColor = new Laya.Color(rgb[0] + (1 - rgb[0]) * k, rgb[1] + (1 - rgb[1]) * k, rgb[2] + (1 - rgb[2]) * k, 1);
+  }
+
   /** 书页单独调亮度；描边子树只用剔除正面的纯色材质。 */
-  function addGlbFurniture(root: Laya.Sprite3D, color: string, k: number, freeTop: boolean, dim: boolean, showOutline: boolean): void {
+  function addGlbFurniture(root: Laya.Sprite3D, color: string, k: number, freeTop: boolean, dim: boolean, showOutline: boolean, pair: boolean): void {
     const kp = (dim ? 0.55 : freeTop ? 0.95 : 0.8) * GLB_GAIN;
     const walk = (n: Laya.Sprite3D, outline?: Laya.UnlitMaterial) => {
       if (n.name === "outline_shell") {
         n.active = showOutline;
         if (!showOutline) return;
         const rgb = GLB_MAIN[color];
-        outline = color === "黄" ? glowMat(1, 0.93, 0.55) : glowMat(Math.min(1, rgb[0] + 0.25), Math.min(1, rgb[1] + 0.25), Math.min(1, rgb[2] + 0.25));
+        outline = pair ? pairMat(color) : color === "黄" ? glowMat(1, 0.93, 0.55) : glowMat(Math.min(1, rgb[0] + 0.25), Math.min(1, rgb[1] + 0.25), Math.min(1, rgb[2] + 0.25));
         outline.cull = Laya.RenderState.CULL_FRONT;
       }
       const mr = n.getComponent(Laya.MeshRenderer) as Laya.MeshRenderer;
@@ -512,7 +546,7 @@ function startGreybox(): void {
   }
 
   /** cargo=true：车上的货（含 slot_7）——颜色用可搬顶档，但不加描边、不加接触影、不放大。 */
-  function makeFurniture(color: ColorId, dim: boolean, freeTop: boolean, cargo = false): Laya.Sprite3D {
+  function makeFurniture(color: ColorId, dim: boolean, freeTop: boolean, cargo = false, pair = false): Laya.Sprite3D {
     const root = new Laya.Sprite3D("furn_" + color);
     const buriedK = color === "蓝" ? 0.55 : 0.3; // 被压台灯仍能辨认细杆与灯罩
     const k = (dim ? buriedK : freeTop ? 1.15 : 0.78) * (color === "黄" ? 0.85 : 1);
@@ -528,7 +562,7 @@ function startGreybox(): void {
       root.addChild(blob);
       root.transform.localScale = new Laya.Vector3(TOP_SCALE_XZ, 1, TOP_SCALE_XZ);
     }
-    addGlbFurniture(root, color, k, freeTop, dim, showOutline);
+    addGlbFurniture(root, color, k, freeTop, dim, showOutline, pair && showOutline);
     return root;
   }
 
@@ -701,7 +735,7 @@ function startGreybox(): void {
     const i = cargo.indexOf(e);
     if (i < 0 || e.mesh) return;
     mountCargo(e, i);
-    if (levelIndex === 0) lastLandedColor = e.c;
+    if (levelIndex === 0) lastLanded = e;
     logBayAlign(i);
     tryPack(e.pack);
     renderUI();
@@ -794,6 +828,9 @@ function startGreybox(): void {
     stackMeshes = [];
     tempMeshes = [];
     const coveredStacks = new Set(pendingRoomPickups.values());
+    litColor = pairColor();
+    if (litColor) Laya.timer.frameLoop(1, PAIR_MATS, breathePair); // 只在有提示时跑
+    else Laya.timer.clear(PAIR_MATS, breathePair);
 
     const stacks = state.stacks;
     const lv = LEVELS[levelIndex];
@@ -830,7 +867,7 @@ function startGreybox(): void {
       const { x, z } = stackLocalPos(si);
       stack.forEach((c, bi) => {
         const isTop = bi === stack.length - 1 && !coveredStacks.has(si);
-        const furn = makeFurniture(c, !isTop, isTop);
+        const furn = makeFurniture(c, !isTop, isTop, false, isTop && c === litColor);
         const y = stackBaseY(stack, bi);
         furn.transform.localPosition = new Laya.Vector3(x, y, z);
         roomRoot.addChild(furn);
@@ -846,7 +883,7 @@ function startGreybox(): void {
         boxPart(roomRoot, 0.68, 0.02, 0.68, x, 0.012, z, glowMat(0.62, 0.46, 0.34));
       });
       state.temp.forEach((c, k) => {
-        const furn = makeFurniture(c, false, true);
+        const furn = makeFurniture(c, false, true, false, c === litColor);
         furn.transform.localScale = new Laya.Vector3(TEMP_S, TEMP_S, TEMP_S);
         furn.transform.localPosition = new Laya.Vector3(TEMP_POS[k][0], 0.02, TEMP_POS[k][1]);
         roomRoot.addChild(furn);
@@ -1189,6 +1226,7 @@ function startGreybox(): void {
       renderUI();
       return;
     }
+    const queued = !isTemp && Array.from(pendingRoomPickups.values()).indexOf(si) >= 0; // 同堆连点：照常排队，只给轻提示
     const mesh = isTemp ? tempMeshes[si - nS] : stackMeshes[si]?.[bi];
     const r = isTemp ? clickTemp(state, si - nS) : clickStack(state, si, bi);
     if (!r) return;
@@ -1203,6 +1241,10 @@ function startGreybox(): void {
       if (tutorialColor === null) tutorialColor = r.color;
       if (r.color === tutorialColor && r.packed && !tutorialPacked)
         packFeedback.text = `${tutorialColor}${FURN_NAME[tutorialColor]}已选 3/3，搬运中`;
+    }
+    if (queued) {
+      console.log("RR_QUEUE", si);
+      flash("排队中：搬工先拿上面那件", 1000);
     }
     console.log(isTemp ? "RR_CLICK_TEMP" : "RR_CLICK", si, r.color, r.packed ? "PACK" : "-", `car ${state.car.length}/${state.slotCount}`, state.status);
     if ((state.status as string) === "lost") {
@@ -1499,7 +1541,8 @@ function startGreybox(): void {
         bubbleTx.text = `${name}已选 ${count}/3，搬运中`;
       } else {
         guideStack = tops.indexOf(color);
-        const arrived = lastLandedColor ? lastLandedColor + FURN_NAME[lastLandedColor] + "已上车，" : "";
+        const ll = lastLanded && cargo.indexOf(lastLanded) >= 0 && lastLanded.mesh && !lastLanded.pack ? lastLanded : null; // 已打包/撤回重建的不算
+        const arrived = ll ? ll.c + FURN_NAME[ll.c] + "已上车，" : "";
         bubbleTx.text = tutorialColor === null ? COPY.L1_START
           : guideStack >= 0 ? `${arrived}现在可以点${name}了（${count}/3）`
           : `${arrived}先移开上层，再点${name}（${count}/3）`;
@@ -1512,7 +1555,7 @@ function startGreybox(): void {
         return;
       }
       const car = state.car;
-      const pair = car.find((c, i) => car.indexOf(c) < i && tops.indexOf(c) >= 0);
+      const pair = litColor;
       if (!pairHintShown && pair) {
         pairHintShown = true;
         showBubble(`${pair}${FURN_NAME[pair]} 2/3 · 再点箭头这件就打包`, 2200, pair);
@@ -1550,6 +1593,10 @@ function startGreybox(): void {
   }
 
   function renderUI(): void {
+    if (pairColor() !== litColor) {
+      rebuildRoom(true); // 落车、接走第三件、挂手露出下层、撤回等都会改变提示色
+      console.log("RR_PAIR", litColor ?? "-");
+    }
     const w = W();
     const h = H();
     layoutScene3D();
@@ -1866,6 +1913,7 @@ function startGreybox(): void {
     temps: () => state.temp.map((c, k) => { const v = itemScreen(state.stacks.length + k, 0); return v && { si: state.stacks.length + k, c, x: Math.round(v.x), y: Math.round(v.y) }; }),
     cam: () => [camYaw, camPitch, camZoom, camera.orthographicVerticalSize],
     level: () => levelIndex,
+    lit: () => litColor,
     stage: () => [W(), H()],
   };
 
