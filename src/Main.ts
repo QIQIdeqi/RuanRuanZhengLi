@@ -562,17 +562,6 @@ function startGreybox(): void {
     }
     return m;
   }
-  function addPairRing(furn: Laya.Sprite3D, color: ColorId): void {
-    if (!pairRing || pairRing.destroyed) {
-      // 薄圆环，直径略大于一格；贴在家具顶面之上，俯视镜头里一定看得见
-      pairRing = new Laya.MeshSprite3D(Laya.PrimitiveMesh.createCylinder((CELL * 1.12) / 2 / TOP_SCALE_XZ, 0.004, 28));
-      pairRing.name = "pair_ring";
-      pairRing.meshRenderer.sharedMaterial = glowMat(1, 0.96, 0.86);
-    }
-    furn.addChild(pairRing);
-    pairRing.transform.localPosition = new Laya.Vector3(0, (FURN_TOP[color] ?? 0.6) + 0.1, 0);
-    pairRing.transform.localScale = new Laya.Vector3(1, 1, 1);
-  }
   function pairColor(): ColorId | null {
     if (levelIndex === 0 || state.status !== "playing") return null;
     const covered = new Set(pendingRoomPickups.values());
@@ -587,7 +576,7 @@ function startGreybox(): void {
     return null;
   }
   const pairShells: Laya.Sprite3D[] = []; // 本轮提示色的描边壳，呼吸时一起变粗
-  let pairRing: Laya.MeshSprite3D | null = null; // 目标件脚下的光环，屏幕上一眼能看见
+  const plainShells: Laya.Sprite3D[] = []; // 普通可点件的描边壳（相机定下来后统一重算粗细）
   function breathePair(): void {
     const m = litColor && PAIR_MATS[litColor];
     if (!m) return;
@@ -595,33 +584,43 @@ function startGreybox(): void {
     const p = 0.5 + 0.5 * Math.sin((Laya.timer.currTimer / 1000) * Math.PI * 2); // 1 秒一呼一吸
     // 暗相：本色压暗到 0.55；亮相：混到 90% 白。描边同时在 OUTLINE_T ~ 1.9 倍之间变粗
     const lo = 0.55, k = p * 0.9;
-    if (pairRing && !pairRing.destroyed) {
-      const r2 = 1 + 0.16 * p;
-      pairRing.transform.localScale = new Laya.Vector3(r2, 1, r2);
-      // 不透明材质：用亮度呼吸代替透明度，避免透明排序问题
-      (pairRing.meshRenderer.sharedMaterial as Laya.UnlitMaterial).setVector4("u_BaseColorFactor", new Laya.Vector4(0.55 + 0.45 * p, 0.52 + 0.44 * p, 0.42 + 0.4 * p, 1));
-    }
     const c = new Laya.Color(rgb[0] * lo + (1 - rgb[0] * lo) * k, rgb[1] * lo + (1 - rgb[1] * lo) * k, rgb[2] * lo + (1 - rgb[2] * lo) * k, 1);
     // Laya 的 Unlit 走 u_BaseColorFactor；只改 albedoColor 不会刷新到着色器
     m.albedoColor = c;
     m.setVector4("u_BaseColorFactor", new Laya.Vector4(c.r, c.g, c.b, 1));
-    for (const sh of pairShells) if (!sh.destroyed) fitShell(sh, OUTLINE_T * (1 + 0.9 * p));
+    for (const sh of pairShells) if (!sh.destroyed && sh.parent) fitShell(sh, PAIR_PX * (1 + 0.35 * p), sh.parent as Laya.Sprite3D);
   }
-  /** 描边壳按网格包围盒向外均匀加厚 t（世界单位，按家具自身缩放前计），中心不动：Q 版粗描边。 */
-  const OUTLINE_T = 0.14;
-  const shellBase = new WeakMap<Laya.Sprite3D, { pos: Laya.Vector3; c: Laya.Vector3; e: Laya.Vector3 }>();
-  function fitShell(sh: Laya.Sprite3D, t: number): void {
+  /** 描边按屏幕像素给：普通件每侧 2px，提示件每侧 4px；?outline=N 可覆盖，用来出对照图。 */
+  const OUT_PX = Math.max(0.5, Math.min(12, Number(launchParam("outline")) || 2));
+  const PAIR_PX = OUT_PX * 2;
+  const shellBase = new WeakMap<Laya.Sprite3D, { pos: Laya.Vector3; c: Laya.Vector3; e: Laya.Vector3; bot: number; px: number }>();
+  /** 屏幕像素 → 世界单位：正交相机下每世界单位 = H / 视野高 个像素（模型带 100 倍缩放，相机算的就是最终世界）。 */
+  const pxToWorld = (px: number) => (px * Math.max(0.01, camera.orthographicVerticalSize)) / H();
+  /** 网格世界包围盒最低点（y）：算描边贴地时要抬多少。 */
+  function meshBottom(n: Laya.Sprite3D, mesh: Laya.Mesh): number {
+    const pts: Laya.Vector3[] = [];
+    try { mesh.getPositions(pts); } catch (_) { pts.length = 0; }
+    if (!pts.length) mesh.bounds.getCorners(pts);
+    const w = new Laya.Vector3();
+    let lo = Infinity;
+    for (const p of pts) { Laya.Vector3.transformCoordinate(p, n.transform.worldMatrix, w); lo = Math.min(lo, w.y); }
+    return lo;
+  }
+  function fitShell(sh: Laya.Sprite3D, px: number, body: Laya.Sprite3D): void {
     let b = shellBase.get(sh);
     if (!b) {
       const mesh = (sh.getComponent(Laya.MeshFilter) as Laya.MeshFilter)?.sharedMesh;
       if (!mesh) return;
-      b = { pos: sh.transform.localPosition.clone(), c: mesh.bounds.getCenter().clone(), e: mesh.bounds.getExtent().clone() };
+      b = { pos: sh.transform.localPosition.clone(), c: mesh.bounds.getCenter().clone(), e: mesh.bounds.getExtent().clone(), bot: meshBottom(sh, mesh), px };
       shellBase.set(sh, b);
     }
+    b.px = px;
+    const t = pxToWorld(px);
     const sx = (b.e.x + t) / b.e.x, sy = (b.e.y + t) / b.e.y, sz = (b.e.z + t) / b.e.z;
     sh.transform.localScale = new Laya.Vector3(sx, sy, sz);
-    // 缩放绕节点原点；把包围盒中心拉回原位
-    sh.transform.localPosition = new Laya.Vector3(b.pos.x - (sx - 1) * b.c.x, b.pos.y - (sy - 1) * b.c.y, b.pos.z - (sz - 1) * b.c.z);
+    // 竖直方向：缩放后底边会下移 t，把它抬回去，描边贴地不外扩（否则被地板切掉）
+    const dy = (sy - 1) * (b.bot - b.pos.y);
+    sh.transform.localPosition = new Laya.Vector3(b.pos.x - (sx - 1) * b.c.x, b.pos.y - (sy - 1) * b.c.y - dy, b.pos.z - (sz - 1) * b.c.z);
   }
 
   /** 书页单独调亮度；描边子树只用剔除正面的纯色材质。 */
@@ -631,8 +630,8 @@ function startGreybox(): void {
       if (n.name === "outline_shell") {
         n.active = showOutline;
         if (!showOutline) return;
-        fitShell(n, OUTLINE_T);
-        if (pair) pairShells.push(n);
+        fitShell(n, pair ? PAIR_PX : OUT_PX, n.parent as Laya.Sprite3D);
+        if (pair) pairShells.push(n); else plainShells.push(n);
         const rgb = GLB_MAIN[color];
         outline = pair ? pairMat(color) : color === "黄" ? glowMat(1, 0.93, 0.55) : glowMat(Math.min(1, rgb[0] + 0.25), Math.min(1, rgb[1] + 0.25), Math.min(1, rgb[2] + 0.25));
         outline.cull = Laya.RenderState.CULL_FRONT;
@@ -669,17 +668,7 @@ function startGreybox(): void {
     const buriedK = color === "蓝" ? 0.55 : 0.3; // 被压台灯仍能辨认细杆与灯罩
     const k = (dim ? buriedK : freeTop ? 1.15 : 0.78) * (color === "黄" ? 0.85 : 1);
     const showOutline = freeTop && !cargo;
-    if (showOutline) {
-      // 影盘直径按水平倍率还原；顶件和提示动画均保持实体高度。
-      const blob = new Laya.MeshSprite3D(Laya.PrimitiveMesh.createCylinder((CELL * 0.95) / 2 / TOP_SCALE_XZ, 0.004, 20));
-      blob.name = "contact_shadow";
-      const bm = glowMat(0.15, 0.1, 0.08);
-      bm.albedoColor = new Laya.Color(0.4, 0.29, 0.22, 1); // ponytail: 不透明低反照，免透明排序被地毯盖住
-      blob.meshRenderer.sharedMaterial = bm;
-      blob.transform.localPosition = new Laya.Vector3(0, 0.019, 0);
-      root.addChild(blob);
-      root.transform.localScale = new Laya.Vector3(TOP_SCALE_XZ, 1, TOP_SCALE_XZ);
-    }
+    // 接触投影已去掉，等真实光影一起做；顶件不再整体放大，只靠描边区分
     addGlbFurniture(root, color, k, freeTop, dim, showOutline, pair && showOutline);
     return root;
   }
@@ -948,7 +937,7 @@ function startGreybox(): void {
     const coveredStacks = new Set(pendingRoomPickups.values());
     litColor = pairColor();
     pairShells.length = 0;
-    pairRing = null;
+    plainShells.length = 0;
     if (litColor) Laya.timer.frameLoop(1, PAIR_MATS, breathePair); // 只在有提示时跑
     else Laya.timer.clear(PAIR_MATS, breathePair);
 
@@ -989,7 +978,6 @@ function startGreybox(): void {
         const isTop = bi === stack.length - 1 && !coveredStacks.has(si);
         const hot = isTop && c === litColor;
         const furn = makeFurniture(c, !isTop, isTop, false, hot);
-        if (hot) addPairRing(furn, c);
         const y = stackBaseY(stack, bi);
         furn.transform.localPosition = new Laya.Vector3(x, y, z);
         roomRoot.addChild(furn);
@@ -1024,6 +1012,9 @@ function startGreybox(): void {
       return new Laya.Vector3(p.x, height, p.z);
     });
     applyCamView();
+    // 相机尺寸到这里才定：按最终视野把描边重算成固定像素宽
+    for (const sh of plainShells) if (!sh.destroyed) fitShell(sh, OUT_PX, sh.parent as Laya.Sprite3D);
+    for (const sh of pairShells) if (!sh.destroyed) fitShell(sh, PAIR_PX, sh.parent as Laya.Sprite3D);
   }
 
   /** 搬工 glb 实例：5 段动画 + hand_socket。lift/drop 不循环（loader 默认全循环）。 */
@@ -1215,8 +1206,6 @@ function startGreybox(): void {
             rig.sock.addChild(mesh);
             const shell = findNode(mesh, "outline_shell");
             if (shell) shell.active = false;
-            const shadow = mesh.getChildByName("contact_shadow");
-            if (shadow) shadow.active = false;
             mesh.transform.localPosition = new Laya.Vector3(0, 0, 0); // socket = 箱底中心，家具原点在底面
             mesh.transform.localRotationEuler = new Laya.Vector3(0, 0, 0);
             mesh.transform.localScale = new Laya.Vector3(0.45, 0.45, 0.45);
