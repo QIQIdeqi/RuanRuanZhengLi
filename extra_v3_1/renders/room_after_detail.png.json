@@ -1,0 +1,12 @@
+{
+  "image": "renders/room_after_detail.png",
+  "image_sha256": "a4ef257acc709e1203a4239625c6872543e52bfb0ea666426791b58723ebf3f3",
+  "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+  "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+  "commit_role": "s0 baseline; candidate assets are uncommitted",
+  "candidate_commit_sha": null,
+  "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+  "asset_source": "extra_v3_1/room.glb",
+  "asset_sha256": "eaf6eff131355b45c24f6c74deb8eb9a9bcb7e0efb178b9037210cc3e00f95c7",
+  "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+}

@@ -1,0 +1,641 @@
+{
+  "version": "3.1",
+  "generator": "5.2.3 LTS",
+  "units": "project grid units",
+  "palette_srgb": {
+    "red": "BA5F4D",
+    "red_light": "D17A63",
+    "red_dark": "9B4D3E",
+    "wood": "AB774F",
+    "yellow": "DCAD45",
+    "tape": "F3D896",
+    "cardboard": "B98653",
+    "card_edge": "95663F",
+    "blue": "619CB8",
+    "blue_dark": "45768E",
+    "cream": "F5E4BF",
+    "page": "E9D9B6",
+    "green": "7B9B65",
+    "green_dark": "52794D",
+    "green_light": "9AAE79",
+    "bookmark": "CE9360",
+    "mint": "A6C5AE",
+    "mint_dark": "6D9582",
+    "mint_inner": "527264",
+    "seat": "7F9E87",
+    "rubber": "4A4940",
+    "hub": "C5C6AE",
+    "glass": "8DAEB1",
+    "light": "F0DCA8",
+    "tail_red": "BE705B",
+    "skin": "E9BD89",
+    "hair": "654B35",
+    "khaki": "C7B484",
+    "khaki_dark": "AA976E",
+    "shoe": "71654E",
+    "wall": "DEA997",
+    "wall_edge": "F0C8AE",
+    "floor_a": "D2AA79",
+    "floor_b": "DAB584",
+    "floor_c": "C89D6E",
+    "trim": "AC8057",
+    "white": "F3E9D3",
+    "clay": "BB8265",
+    "leaf": "809663",
+    "leaf_light": "9DB47B",
+    "art_sky": "ABC5BE",
+    "art_hill": "81956F",
+    "rug": "C9B382",
+    "label": "F4E3BA",
+    "ink": "705E45",
+    "buckle": "DCCB9F",
+    "stem": "638059",
+    "curtain": "EDDBB9",
+    "truck_glass": "496470",
+    "pack_carton": "998976",
+    "wall_soft": "D7BBA7"
+  },
+  "baseline": {
+    "s0_commit": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+    "source_files": {
+      "src/Main.ts": "e7c0870240a819feaa2aa18b8636c52ee9317fe853b8f5f6d67bfdf15c1b8a17",
+      "src/game/logic.ts": "a762cfa31ed45e288dd4b6007a3106c7c0802a4c451ac498bb11dd28e0ffa819",
+      "src/game/levels.ts": "098c838a7c8d911890981ddeb7c5fece1c3dad92e27224da119731803a897b50"
+    },
+    "platform": "Blender asset export and reimport; no runtime build",
+    "appid": "wx39e5e3d5b065edcf",
+    "git_status_after_output_directory_created": "?? extra_v3_1/\n",
+    "git_status_before_changes": ""
+  },
+  "outline": {
+    "winding": "outward_positive",
+    "cull": "CULL_FRONT",
+    "method": "weld and offset each vertex along its outward normal",
+    "books_excludes": "pages_mat recessed page blocks and page lines"
+  },
+  "assets": [
+    {
+      "name": "sofa",
+      "triangles": 4768,
+      "solid_triangles": 2384,
+      "outline_triangles": 2384,
+      "budget": 5000,
+      "dimensions_xyz_blender": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounds_blender": [
+        [
+          -0.5,
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.4999999403953552,
+          1.0
+        ]
+      ],
+      "nodes": [
+        "sofa_root",
+        "sofa_body",
+        "top_socket",
+        "outline_shell"
+      ],
+      "bytes": 96296,
+      "bounds_solid_game_yup": {
+        "min": [
+          -0.5,
+          0.0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.0,
+          0.5
+        ],
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -0.507864,
+          -0.007738,
+          -0.507864
+        ],
+        "max": [
+          0.507864,
+          1.007864,
+          0.507864
+        ],
+        "size": [
+          1.015729,
+          1.015603,
+          1.015729
+        ]
+      }
+    },
+    {
+      "name": "box",
+      "triangles": 800,
+      "solid_triangles": 400,
+      "outline_triangles": 400,
+      "budget": 2500,
+      "dimensions_xyz_blender": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "bounds_blender": [
+        [
+          -0.25,
+          -0.25,
+          0.0
+        ],
+        [
+          0.25,
+          0.25,
+          0.5
+        ]
+      ],
+      "nodes": [
+        "box_root",
+        "box_body",
+        "top_socket.001",
+        "outline_shell"
+      ],
+      "bytes": 20064,
+      "bounds_solid_game_yup": {
+        "min": [
+          -0.25,
+          0.0,
+          -0.25
+        ],
+        "max": [
+          0.25,
+          0.5,
+          0.25
+        ],
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -0.255898,
+          -0.005898,
+          -0.255898
+        ],
+        "max": [
+          0.255898,
+          0.50432,
+          0.254804
+        ],
+        "size": [
+          0.511797,
+          0.510218,
+          0.510702
+        ]
+      }
+    },
+    {
+      "name": "lamp",
+      "triangles": 2136,
+      "solid_triangles": 1068,
+      "outline_triangles": 1068,
+      "budget": 2500,
+      "dimensions_xyz_blender": [
+        0.6069,
+        0.68345,
+        0.9
+      ],
+      "bounds_blender": [
+        [
+          -0.30344998836517334,
+          -0.25,
+          0.0
+        ],
+        [
+          0.30344998836517334,
+          0.43344998359680176,
+          0.8999999761581421
+        ]
+      ],
+      "nodes": [
+        "lamp_root",
+        "lamp_body",
+        "top_socket.002",
+        "outline_shell"
+      ],
+      "bytes": 45640,
+      "bounds_solid_game_yup": {
+        "min": [
+          -0.30345,
+          0.0,
+          -0.43345
+        ],
+        "max": [
+          0.30345,
+          0.9,
+          0.25
+        ],
+        "size": [
+          0.6069,
+          0.9,
+          0.68345
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -0.307294,
+          -0.003997,
+          -0.437294
+        ],
+        "max": [
+          0.307294,
+          0.904,
+          0.253999
+        ],
+        "size": [
+          0.614588,
+          0.907997,
+          0.691293
+        ]
+      }
+    },
+    {
+      "name": "books",
+      "triangles": 2464,
+      "solid_triangles": 1448,
+      "outline_triangles": 1016,
+      "budget": 2500,
+      "dimensions_xyz_blender": [
+        0.851029,
+        0.662326,
+        0.608
+      ],
+      "bounds_blender": [
+        [
+          -0.4255419075489044,
+          -0.3311353325843811,
+          0.0
+        ],
+        [
+          0.42548689246177673,
+          0.3311903178691864,
+          0.6079999208450317
+        ]
+      ],
+      "nodes": [
+        "books_root",
+        "top_socket.003",
+        "volume_0",
+        "volume_0_body",
+        "volume_1",
+        "volume_1_body",
+        "volume_2",
+        "volume_2_body",
+        "outline_shell"
+      ],
+      "bytes": 62288,
+      "bounds_solid_game_yup": {
+        "min": [
+          -0.425542,
+          0.0,
+          -0.33119
+        ],
+        "max": [
+          0.425487,
+          0.608,
+          0.331135
+        ],
+        "size": [
+          0.851029,
+          0.608,
+          0.662326
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -0.429445,
+          -0.003869,
+          -0.335093
+        ],
+        "max": [
+          0.42939,
+          0.611502,
+          0.335038
+        ],
+        "size": [
+          0.858834,
+          0.615371,
+          0.670131
+        ]
+      }
+    },
+    {
+      "name": "truck",
+      "triangles": 9364,
+      "solid_triangles": 9364,
+      "outline_triangles": 0,
+      "budget": 10000,
+      "dimensions_xyz_blender": [
+        5.8055,
+        2.835,
+        1.78
+      ],
+      "bounds_blender": [
+        [
+          -2.309999942779541,
+          -2.075000047683716,
+          -2.9802322387695312e-08
+        ],
+        [
+          3.495499849319458,
+          0.7599999904632568,
+          1.78000009059906
+        ]
+      ],
+      "nodes": [
+        "truck_root",
+        "cab_assembly",
+        "truck_body",
+        "cab_assembly_body",
+        "cargo_near_wall",
+        "cargo_near_wall_body",
+        "cargo_roof",
+        "cargo_roof_body",
+        "slot_0",
+        "slot_1",
+        "slot_2",
+        "slot_3",
+        "slot_4",
+        "slot_5",
+        "slot_6",
+        "tailgate_ext",
+        "tailgate_ext_body",
+        "slot_7"
+      ],
+      "bytes": 221064,
+      "bounds_solid_game_yup": {
+        "min": [
+          -2.31,
+          -0.0,
+          -0.76
+        ],
+        "max": [
+          3.4955,
+          1.78,
+          2.075
+        ],
+        "size": [
+          5.8055,
+          1.78,
+          2.835
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -2.31,
+          -0.0,
+          -0.76
+        ],
+        "max": [
+          3.4955,
+          1.78,
+          2.075
+        ],
+        "size": [
+          5.8055,
+          1.78,
+          2.835
+        ]
+      }
+    },
+    {
+      "name": "mover",
+      "triangles": 3768,
+      "solid_triangles": 3768,
+      "outline_triangles": 0,
+      "budget": 5000,
+      "dimensions_xyz_blender": [
+        0.631,
+        0.679101,
+        1.278
+      ],
+      "bounds_blender": [
+        [
+          -0.3154999911785126,
+          -0.3791005611419678,
+          0.0
+        ],
+        [
+          0.3154999911785126,
+          0.29999998211860657,
+          1.277999997138977
+        ]
+      ],
+      "nodes": [
+        "mover_root",
+        "mover_rig",
+        "hand_socket",
+        "mover_body"
+      ],
+      "bytes": 191916,
+      "bounds_solid_game_yup": {
+        "min": [
+          -0.3155,
+          -0.0,
+          -0.3
+        ],
+        "max": [
+          0.3155,
+          1.278,
+          0.379101
+        ],
+        "size": [
+          0.631,
+          1.278,
+          0.679101
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -0.3155,
+          -0.0,
+          -0.3
+        ],
+        "max": [
+          0.3155,
+          1.278,
+          0.379101
+        ],
+        "size": [
+          0.631,
+          1.278,
+          0.679101
+        ]
+      }
+    },
+    {
+      "name": "packbox",
+      "triangles": 1276,
+      "solid_triangles": 1276,
+      "outline_triangles": 0,
+      "budget": 2500,
+      "dimensions_xyz_blender": [
+        0.63,
+        0.655,
+        0.5105
+      ],
+      "bounds_blender": [
+        [
+          -0.3149999976158142,
+          -0.3400000035762787,
+          0.0
+        ],
+        [
+          0.3149999976158142,
+          0.3149999976158142,
+          0.5105000138282776
+        ]
+      ],
+      "nodes": [
+        "pack_root",
+        "pack_body",
+        "tier_tag",
+        "tier_tag_body"
+      ],
+      "bytes": 32972,
+      "bounds_solid_game_yup": {
+        "min": [
+          -0.315,
+          0.0,
+          -0.315
+        ],
+        "max": [
+          0.315,
+          0.5105,
+          0.34
+        ],
+        "size": [
+          0.63,
+          0.5105,
+          0.655
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -0.315,
+          0.0,
+          -0.315
+        ],
+        "max": [
+          0.315,
+          0.5105,
+          0.34
+        ],
+        "size": [
+          0.63,
+          0.5105,
+          0.655
+        ]
+      }
+    },
+    {
+      "name": "room",
+      "triangles": 8988,
+      "solid_triangles": 8988,
+      "outline_triangles": 0,
+      "budget": 10000,
+      "dimensions_xyz_blender": [
+        6.24,
+        4.97,
+        2.275
+      ],
+      "bounds_blender": [
+        [
+          -3.119999885559082,
+          -2.4800000190734863,
+          -0.19499999284744263
+        ],
+        [
+          3.119999885559082,
+          2.490000009536743,
+          2.0799999237060547
+        ]
+      ],
+      "nodes": [
+        "room_root",
+        "floor",
+        "floor_body",
+        "wall_back",
+        "wall_back_body",
+        "wall_left",
+        "wall_left_body",
+        "wall_front_low",
+        "wall_front_low_body",
+        "wall_right_low",
+        "wall_right_low_body",
+        "door_frame",
+        "door_frame_body",
+        "decorations",
+        "window",
+        "window_body",
+        "curtain",
+        "curtain_body",
+        "wall_shelf",
+        "wall_shelf_body",
+        "picture_0",
+        "picture_0_body",
+        "plant_0",
+        "plant_0_body",
+        "plant_1",
+        "plant_1_body",
+        "door_mat",
+        "door_mat_body"
+      ],
+      "bytes": 218700,
+      "bounds_solid_game_yup": {
+        "min": [
+          -3.12,
+          -0.195,
+          -2.49
+        ],
+        "max": [
+          3.12,
+          2.08,
+          2.48
+        ],
+        "size": [
+          6.24,
+          2.275,
+          4.97
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -3.12,
+          -0.195,
+          -2.49
+        ],
+        "max": [
+          3.12,
+          2.08,
+          2.48
+        ],
+        "size": [
+          6.24,
+          2.275,
+          4.97
+        ]
+      }
+    }
+  ]
+}

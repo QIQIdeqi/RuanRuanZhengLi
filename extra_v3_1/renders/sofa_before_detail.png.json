@@ -1,0 +1,12 @@
+{
+  "image": "renders/sofa_before_detail.png",
+  "image_sha256": "b1542837f0ac0930349fea33fab9fb17a9bbb6d80ff12f900a652a82dcee93e1",
+  "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+  "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+  "commit_role": "s0 baseline; candidate assets are uncommitted",
+  "candidate_commit_sha": null,
+  "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+  "asset_source": "extra_v3/sofa.glb",
+  "asset_sha256": "de18f38d25d09ee8e03460a1fba3a36a9b1276506401aacd18094c6dc72a5aea",
+  "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+}

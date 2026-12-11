@@ -1,0 +1,195 @@
+{
+  "version": "3.1",
+  "platform": "Blender 5.2.3 LTS asset export/reimport and offline render",
+  "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+  "candidate_commit_sha": null,
+  "commit_role": "s0 baseline; extra_v3_1 outputs are uncommitted worktree changes",
+  "runtime_build": null,
+  "files": [
+    {
+      "path": "animation_samples.json",
+      "bytes": 9624,
+      "sha256": "0969324f93d636f1badec5b7dcf96a66c4b7ede8a46bd0ce1e15db5df6699fbc"
+    },
+    {
+      "path": "baseline.json",
+      "bytes": 574,
+      "sha256": "7d1fc43394c69d99944d15832cb3d50ced04665dcd82e4c59e6fc7603b34d13e"
+    },
+    {
+      "path": "books.glb",
+      "bytes": 62288,
+      "sha256": "b541c845121d7797c07bc624204f6f10a4ed860ff0ed9694e7418252bc53d966"
+    },
+    {
+      "path": "box.glb",
+      "bytes": 20064,
+      "sha256": "e5ab2112b278cdb629885259a08046fccbc0ef62750b1e7695b0b73ac43d9842"
+    },
+    {
+      "path": "clay_assets_v3_1.blend",
+      "bytes": 548156,
+      "sha256": "3ce1ef3144bb3291e1b3308c819ff3e2b68517229f5fc8d8d07fca760b90d8de"
+    },
+    {
+      "path": "clay_palette_v3.png",
+      "bytes": 1195,
+      "sha256": "876f865855a1dafd1bc5ca08a393ef2a0b4e19aee7a3ad7d05536b511e5311f6"
+    },
+    {
+      "path": "inventory.csv",
+      "bytes": 1501,
+      "sha256": "7b7199934f117e40acd99340267bced61a7aad257d30a4cfb95ec1c179324c20"
+    },
+    {
+      "path": "lamp.glb",
+      "bytes": 45640,
+      "sha256": "6ce683eb50526c0a3ecfb836294f6c63117b35163933b846893aae357f50fac6"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 13129,
+      "sha256": "5932ed34cecb6725b91f9466df1bb3e1a292c230cd57df439c7a969d50df58e9"
+    },
+    {
+      "path": "mover.glb",
+      "bytes": 191916,
+      "sha256": "b7ab6788f14cf510a1df95ef80793216b153e60bb301f4df714b030bf271b7bf"
+    },
+    {
+      "path": "node_contracts.json",
+      "bytes": 10769,
+      "sha256": "1a16fa3694e78132bdca41bf89d5be8240a67e148dd380e845cddcfd1433ffa9"
+    },
+    {
+      "path": "packbox.glb",
+      "bytes": 32972,
+      "sha256": "21d64c9a758c12e28b2b02888168268a1468e7827533c7718a0b0057c1ec881f"
+    },
+    {
+      "path": "previous_versions_sha256.json",
+      "bytes": 12801,
+      "sha256": "a15dc6a99ea02920931b1979cc1e4649b60fde8e0b8d4eb5f1da9ab472a055d6"
+    },
+    {
+      "path": "previous_versions_sha256_after.json",
+      "bytes": 12801,
+      "sha256": "a15dc6a99ea02920931b1979cc1e4649b60fde8e0b8d4eb5f1da9ab472a055d6"
+    },
+    {
+      "path": "renders/books_after_detail.png",
+      "bytes": 439198,
+      "sha256": "d8b48ffbd666c509899963deeeaeca1c8f360d4d9c67306ea3ff8f4c2bef3536"
+    },
+    {
+      "path": "renders/box_after_detail.png",
+      "bytes": 352632,
+      "sha256": "50f9705b7fc7ddc36965148be191ba42acd4c378491eb48c16569dd2e82704a2"
+    },
+    {
+      "path": "renders/box_before_detail.png",
+      "bytes": 364325,
+      "sha256": "7806686d453b2b6c611478bcb08839ad2fee29fb1956feb0eb2fd1be5ea8841a"
+    },
+    {
+      "path": "renders/lamp_after_detail.png",
+      "bytes": 348349,
+      "sha256": "17df3e24ff2a80677542e55d9e29bf896b3e9828abcd52d997905a1d2e6d9842"
+    },
+    {
+      "path": "renders/lamp_before_detail.png",
+      "bytes": 352811,
+      "sha256": "03793a4f38e0d2a711954e5a8a5205e7aec954a6a676cfe1e1d15cdad8945400"
+    },
+    {
+      "path": "renders/mover_after_detail.png",
+      "bytes": 367325,
+      "sha256": "da3eebaefda50cd2fef7fd55dd3232a1bbb544349581e685b93f3f6d4abc546c"
+    },
+    {
+      "path": "renders/mover_before_detail.png",
+      "bytes": 367147,
+      "sha256": "ca5a1934a694a870ba5b04b5ccbaf09f5fa05919e7c18802816dc4bdc6d3002e"
+    },
+    {
+      "path": "renders/room_after_detail.png",
+      "bytes": 440153,
+      "sha256": "a4ef257acc709e1203a4239625c6872543e52bfb0ea666426791b58723ebf3f3"
+    },
+    {
+      "path": "renders/room_before_detail.png",
+      "bytes": 439602,
+      "sha256": "f115f82e505b11a2383f2089e6903b758977f6919d842bb84cdc01ccb2782fb7"
+    },
+    {
+      "path": "renders/sofa_after_detail.png",
+      "bytes": 374234,
+      "sha256": "c987b463a32fa019ee21b23a159ae8b355a9741f3c59ba40d2114e7d937fcf50"
+    },
+    {
+      "path": "renders/sofa_before_detail.png",
+      "bytes": 377592,
+      "sha256": "b1542837f0ac0930349fea33fab9fb17a9bbb6d80ff12f900a652a82dcee93e1"
+    },
+    {
+      "path": "renders/truck_after_detail.png",
+      "bytes": 365956,
+      "sha256": "1fe56f93db7658cfe38b6c438f9fb860b8edefe3bbf0c7de4462abb96ea80dbc"
+    },
+    {
+      "path": "renders/truck_before_detail.png",
+      "bytes": 362088,
+      "sha256": "434e68548075c18902bffa45a172a7adc3a363555cd2ae726ae9bde73e288259"
+    },
+    {
+      "path": "room.glb",
+      "bytes": 218700,
+      "sha256": "eaf6eff131355b45c24f6c74deb8eb9a9bcb7e0efb178b9037210cc3e00f95c7"
+    },
+    {
+      "path": "scripts/assemble_delivery.py",
+      "bytes": 11489,
+      "sha256": "a88ef796bbb91d2981d3f31f9ff6f0ad5e791a812a5d8fffc8a360bdb5658e70"
+    },
+    {
+      "path": "scripts/build_assets.py",
+      "bytes": 26073,
+      "sha256": "731c7f1f9b147247b181c29185df9f0c3653a3812db52b376c5e7234b29e06c2"
+    },
+    {
+      "path": "scripts/hero_models.py",
+      "bytes": 7576,
+      "sha256": "87cdcf1b262ad9ff834c825eb62c6e701c27be4720022d458b569b1364e4769b"
+    },
+    {
+      "path": "scripts/rebuild_selected.py",
+      "bytes": 556,
+      "sha256": "2fc1264b055a8cc024ed444b25159d8bfa098ebb336e4bcd2635a08b790b1ed9"
+    },
+    {
+      "path": "scripts/render_review.py",
+      "bytes": 6158,
+      "sha256": "ce940d39ddce0f8a669b72b42ac0d08eeeab57ed63b9d626967033a959155f27"
+    },
+    {
+      "path": "scripts/verify_assets.py",
+      "bytes": 27088,
+      "sha256": "842d519417a61ffe0591c7ff5c299d21a656970e3dd5978064c7462f045662ff"
+    },
+    {
+      "path": "sofa.glb",
+      "bytes": 96296,
+      "sha256": "9726d66566c3e64e54b74c270b1d1b9d54408101df74b01c75d02b523e19b493"
+    },
+    {
+      "path": "truck.glb",
+      "bytes": 221064,
+      "sha256": "5b41aa795f3b7656af7e2a989968a97aaa30b94d3e906381a4aafb5ef602ac90"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 25003,
+      "sha256": "3b8379da1d037c59513c15a38b53ef6c851052050fa9a5fe84cee09dac856179"
+    }
+  ]
+}

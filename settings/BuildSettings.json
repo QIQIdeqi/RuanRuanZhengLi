@@ -1,4 +1,9 @@
 {
-  "name": "LayaProject1",
-  "startupScene": "res://9b931ecf-fde9-44dd-acf3-15f8dc807965"
+  "name": "软软整理",
+  "startupScene": "res://9b931ecf-fde9-44dd-acf3-15f8dc807965",
+  "wxgame": {
+    "appid": "wx39e5e3d5b065edcf",
+    "renderMode": "webgl",
+    "enginePlugin": false
+  }
 }

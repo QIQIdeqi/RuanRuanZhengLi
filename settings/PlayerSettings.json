@@ -1,4 +1,11 @@
 {
+    "resolution": {
+        "designWidth": 750,
+        "designHeight": 1334,
+        "scaleMode": "fixedwidth",
+        "screenMode": "vertical",
+        "backgroundColor": "#2c3e50"
+    },
     "modules": {
         "laya.ui": true,
         "laya.d3": true,

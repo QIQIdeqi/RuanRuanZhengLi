@@ -1,0 +1,12 @@
+{
+  "image": "renders/box_before_detail.png",
+  "image_sha256": "7806686d453b2b6c611478bcb08839ad2fee29fb1956feb0eb2fd1be5ea8841a",
+  "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+  "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+  "commit_role": "s0 baseline; candidate assets are uncommitted",
+  "candidate_commit_sha": null,
+  "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+  "asset_source": "extra_v3/box.glb",
+  "asset_sha256": "f12eeb75d83809b20bf89b4dce90aba5de7e976315a9d385e0f3ea2906e69172",
+  "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+}

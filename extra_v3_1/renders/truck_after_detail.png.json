@@ -1,0 +1,12 @@
+{
+  "image": "renders/truck_after_detail.png",
+  "image_sha256": "1fe56f93db7658cfe38b6c438f9fb860b8edefe3bbf0c7de4462abb96ea80dbc",
+  "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+  "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+  "commit_role": "s0 baseline; candidate assets are uncommitted",
+  "candidate_commit_sha": null,
+  "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+  "asset_source": "extra_v3_1/truck.glb",
+  "asset_sha256": "5b41aa795f3b7656af7e2a989968a97aaa30b94d3e906381a4aafb5ef602ac90",
+  "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+}

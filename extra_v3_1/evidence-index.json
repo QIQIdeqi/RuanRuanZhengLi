@@ -1,0 +1,167 @@
+{
+  "images": [
+    {
+      "image": "renders/books_after_detail.png",
+      "image_sha256": "d8b48ffbd666c509899963deeeaeca1c8f360d4d9c67306ea3ff8f4c2bef3536",
+      "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+      "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+      "commit_role": "s0 baseline; candidate assets are uncommitted",
+      "candidate_commit_sha": null,
+      "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+      "asset_source": "extra_v3_1/books.glb",
+      "asset_sha256": "b541c845121d7797c07bc624204f6f10a4ed860ff0ed9694e7418252bc53d966",
+      "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+    },
+    {
+      "image": "renders/box_after_detail.png",
+      "image_sha256": "50f9705b7fc7ddc36965148be191ba42acd4c378491eb48c16569dd2e82704a2",
+      "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+      "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+      "commit_role": "s0 baseline; candidate assets are uncommitted",
+      "candidate_commit_sha": null,
+      "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+      "asset_source": "extra_v3_1/box.glb",
+      "asset_sha256": "e5ab2112b278cdb629885259a08046fccbc0ef62750b1e7695b0b73ac43d9842",
+      "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+    },
+    {
+      "image": "renders/box_before_detail.png",
+      "image_sha256": "7806686d453b2b6c611478bcb08839ad2fee29fb1956feb0eb2fd1be5ea8841a",
+      "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+      "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+      "commit_role": "s0 baseline; candidate assets are uncommitted",
+      "candidate_commit_sha": null,
+      "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+      "asset_source": "extra_v3/box.glb",
+      "asset_sha256": "f12eeb75d83809b20bf89b4dce90aba5de7e976315a9d385e0f3ea2906e69172",
+      "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+    },
+    {
+      "image": "renders/lamp_after_detail.png",
+      "image_sha256": "17df3e24ff2a80677542e55d9e29bf896b3e9828abcd52d997905a1d2e6d9842",
+      "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+      "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+      "commit_role": "s0 baseline; candidate assets are uncommitted",
+      "candidate_commit_sha": null,
+      "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+      "asset_source": "extra_v3_1/lamp.glb",
+      "asset_sha256": "6ce683eb50526c0a3ecfb836294f6c63117b35163933b846893aae357f50fac6",
+      "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+    },
+    {
+      "image": "renders/lamp_before_detail.png",
+      "image_sha256": "03793a4f38e0d2a711954e5a8a5205e7aec954a6a676cfe1e1d15cdad8945400",
+      "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+      "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+      "commit_role": "s0 baseline; candidate assets are uncommitted",
+      "candidate_commit_sha": null,
+      "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+      "asset_source": "extra_v3/lamp.glb",
+      "asset_sha256": "2b9b48ea48b912647d3dbb6fd682a0103376b1260a473a746db9011b1f36ba1c",
+      "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+    },
+    {
+      "image": "renders/mover_after_detail.png",
+      "image_sha256": "da3eebaefda50cd2fef7fd55dd3232a1bbb544349581e685b93f3f6d4abc546c",
+      "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+      "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+      "commit_role": "s0 baseline; candidate assets are uncommitted",
+      "candidate_commit_sha": null,
+      "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+      "asset_source": "extra_v3_1/mover.glb",
+      "asset_sha256": "b7ab6788f14cf510a1df95ef80793216b153e60bb301f4df714b030bf271b7bf",
+      "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+    },
+    {
+      "image": "renders/mover_before_detail.png",
+      "image_sha256": "ca5a1934a694a870ba5b04b5ccbaf09f5fa05919e7c18802816dc4bdc6d3002e",
+      "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+      "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+      "commit_role": "s0 baseline; candidate assets are uncommitted",
+      "candidate_commit_sha": null,
+      "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+      "asset_source": "extra_v3/mover.glb",
+      "asset_sha256": "335b7119a8f46e7260fad76a7f3d65e63a68993c8c23b98a93bc42866332503f",
+      "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+    },
+    {
+      "image": "renders/room_after_detail.png",
+      "image_sha256": "a4ef257acc709e1203a4239625c6872543e52bfb0ea666426791b58723ebf3f3",
+      "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+      "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+      "commit_role": "s0 baseline; candidate assets are uncommitted",
+      "candidate_commit_sha": null,
+      "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+      "asset_source": "extra_v3_1/room.glb",
+      "asset_sha256": "eaf6eff131355b45c24f6c74deb8eb9a9bcb7e0efb178b9037210cc3e00f95c7",
+      "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+    },
+    {
+      "image": "renders/room_before_detail.png",
+      "image_sha256": "f115f82e505b11a2383f2089e6903b758977f6919d842bb84cdc01ccb2782fb7",
+      "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+      "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+      "commit_role": "s0 baseline; candidate assets are uncommitted",
+      "candidate_commit_sha": null,
+      "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+      "asset_source": "extra_v3/room.glb",
+      "asset_sha256": "cdbab5f903feca05d050d81e7bf272ed4da80145a67a577022c9e11e8231733a",
+      "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+    },
+    {
+      "image": "renders/sofa_after_detail.png",
+      "image_sha256": "c987b463a32fa019ee21b23a159ae8b355a9741f3c59ba40d2114e7d937fcf50",
+      "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+      "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+      "commit_role": "s0 baseline; candidate assets are uncommitted",
+      "candidate_commit_sha": null,
+      "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+      "asset_source": "extra_v3_1/sofa.glb",
+      "asset_sha256": "9726d66566c3e64e54b74c270b1d1b9d54408101df74b01c75d02b523e19b493",
+      "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+    },
+    {
+      "image": "renders/sofa_before_detail.png",
+      "image_sha256": "b1542837f0ac0930349fea33fab9fb17a9bbb6d80ff12f900a652a82dcee93e1",
+      "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+      "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+      "commit_role": "s0 baseline; candidate assets are uncommitted",
+      "candidate_commit_sha": null,
+      "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+      "asset_source": "extra_v3/sofa.glb",
+      "asset_sha256": "de18f38d25d09ee8e03460a1fba3a36a9b1276506401aacd18094c6dc72a5aea",
+      "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+    },
+    {
+      "image": "renders/truck_after_detail.png",
+      "image_sha256": "1fe56f93db7658cfe38b6c438f9fb860b8edefe3bbf0c7de4462abb96ea80dbc",
+      "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+      "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+      "commit_role": "s0 baseline; candidate assets are uncommitted",
+      "candidate_commit_sha": null,
+      "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+      "asset_source": "extra_v3_1/truck.glb",
+      "asset_sha256": "5b41aa795f3b7656af7e2a989968a97aaa30b94d3e906381a4aafb5ef602ac90",
+      "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+    },
+    {
+      "image": "renders/truck_before_detail.png",
+      "image_sha256": "434e68548075c18902bffa45a172a7adc3a363555cd2ae726ae9bde73e288259",
+      "platform": "Blender 5.2.3 LTS / Cycles CPU offline asset render",
+      "commit_sha": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+      "commit_role": "s0 baseline; candidate assets are uncommitted",
+      "candidate_commit_sha": null,
+      "artifact_manifest_sha256": "009e8428589f55fa89032de5820aa54e7b06246b3b4a49148db6e8e8f7a819be",
+      "asset_source": "extra_v3/truck.glb",
+      "asset_sha256": "ee5583c0d6acdcea1281f778c2548028c7076f6c567604a0eaaee04111cdee15",
+      "scope": "offline static asset detail; not a game screenshot or runtime acceptance"
+    }
+  ],
+  "videos": [],
+  "pending_runtime_checks": [
+    "level4 before/after take: lamp recognition and outline transfer",
+    "level9 highlighted books: cover and page readability",
+    "seventh item: continuous insertion through settling and seven countable slots",
+    "truck/room seams: continuous frames for flicker"
+  ]
+}

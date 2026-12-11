@@ -1,0 +1,12 @@
+{
+  "s0_commit": "b7192bf853a6564c10e62304b9550b785fc9dd87",
+  "source_files": {
+    "src/Main.ts": "e7c0870240a819feaa2aa18b8636c52ee9317fe853b8f5f6d67bfdf15c1b8a17",
+    "src/game/logic.ts": "a762cfa31ed45e288dd4b6007a3106c7c0802a4c451ac498bb11dd28e0ffa819",
+    "src/game/levels.ts": "098c838a7c8d911890981ddeb7c5fece1c3dad92e27224da119731803a897b50"
+  },
+  "platform": "Blender asset export and reimport; no runtime build",
+  "appid": "wx39e5e3d5b065edcf",
+  "git_status_after_output_directory_created": "?? extra_v3_1/\n",
+  "git_status_before_changes": ""
+}

@@ -1,0 +1,9 @@
+{
+  "appid": "wx39e5e3d5b065edcf",
+  "projectname": "RuanRuanZhengLi",
+  "compileType": "game",
+  "miniprogramRoot": "./",
+  "setting": {
+    "urlCheck": true
+  }
+}

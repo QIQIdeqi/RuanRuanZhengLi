@@ -1,0 +1,1259 @@
+{
+  "result": "PASS",
+  "old_directories_unchanged": [
+    "extra",
+    "extra_v2",
+    "extra_v3"
+  ],
+  "previous_files_checked": 123,
+  "game_sources_unchanged": [
+    "src/Main.ts",
+    "src/game/logic.ts",
+    "src/game/levels.ts"
+  ],
+  "books_solid_preserved_from_v3": true,
+  "mover_channels_and_timing_identical_to_v3": true,
+  "animation_pose_samples": 15,
+  "protected_node_contracts": [
+    {
+      "asset": "truck",
+      "node": "slot_0",
+      "baseline": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -1.8
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "readback": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -1.8
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "asset": "truck",
+      "node": "slot_1",
+      "baseline": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -1.2
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "readback": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -1.2
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "asset": "truck",
+      "node": "slot_2",
+      "baseline": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.6
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "readback": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.6
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "asset": "truck",
+      "node": "slot_3",
+      "baseline": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "readback": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "asset": "truck",
+      "node": "slot_4",
+      "baseline": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.6
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "readback": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.6
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "asset": "truck",
+      "node": "slot_5",
+      "baseline": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            1.2
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "readback": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            1.2
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "asset": "truck",
+      "node": "slot_6",
+      "baseline": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            1.8
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "readback": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            1.8
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.45
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "asset": "truck",
+      "node": "tailgate_ext",
+      "baseline": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "readback": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "asset": "truck",
+      "node": "slot_7",
+      "baseline": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.4
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.685
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "readback": {
+        "parent": "truck_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.4
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.685
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "asset": "mover",
+      "node": "hand_socket",
+      "baseline": {
+        "parent": "hand.R",
+        "local_matrix_game_yup": [
+          [
+            0.98573,
+            0.06789,
+            -0.15405,
+            0.15891
+          ],
+          [
+            0.14817,
+            0.08451,
+            0.98534,
+            0.15528
+          ],
+          [
+            0.07992,
+            -0.99411,
+            0.07325,
+            0.24443
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "readback": {
+        "parent": "hand.R",
+        "local_matrix_game_yup": [
+          [
+            0.98573,
+            0.06789,
+            -0.15405,
+            0.15891
+          ],
+          [
+            0.14817,
+            0.08451,
+            0.98534,
+            0.15528
+          ],
+          [
+            0.07992,
+            -0.99411,
+            0.07325,
+            0.24443
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "asset": "packbox",
+      "node": "tier_tag",
+      "baseline": {
+        "parent": "pack_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "readback": {
+        "parent": "pack_root",
+        "local_matrix_game_yup": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "result": "PASS"
+    }
+  ],
+  "assets": [
+    {
+      "name": "sofa",
+      "reimport": "PASS",
+      "triangles": 4768,
+      "solid_triangles": 2384,
+      "outline_triangles": 2384,
+      "budget": 5000,
+      "bounds_solid_game_yup": {
+        "min": [
+          -0.5,
+          0.0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          1.0,
+          0.5
+        ],
+        "size": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -0.507864,
+          -0.007738,
+          -0.507864
+        ],
+        "max": [
+          0.507864,
+          1.007864,
+          0.507864
+        ],
+        "size": [
+          1.015729,
+          1.015603,
+          1.015729
+        ]
+      },
+      "bytes": 96296,
+      "sha256": "9726d66566c3e64e54b74c270b1d1b9d54408101df74b01c75d02b523e19b493",
+      "outline": {
+        "closed": true,
+        "outward_winding": true,
+        "connected_components": 12,
+        "min_normal_direction_dot": 0.9999998360872269,
+        "min_offset": 0.007999953378161655,
+        "max_offset": 0.008000047112956479,
+        "max_expected_expansion_error": 0.0,
+        "source_reimport_max_error": 0.0,
+        "normal_reference": "authoring polygons before glTF triangulation",
+        "runtime_cull": "CULL_FRONT",
+        "books_pages_excluded": false
+      },
+      "contacts": {
+        "foot_base_overlap_z": [
+          0.03999999999999998,
+          0.03999999999999998,
+          0.03999999999999998,
+          0.03999999999999998
+        ]
+      }
+    },
+    {
+      "name": "box",
+      "reimport": "PASS",
+      "triangles": 800,
+      "solid_triangles": 400,
+      "outline_triangles": 400,
+      "budget": 2500,
+      "bounds_solid_game_yup": {
+        "min": [
+          -0.25,
+          0.0,
+          -0.25
+        ],
+        "max": [
+          0.25,
+          0.5,
+          0.25
+        ],
+        "size": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -0.255898,
+          -0.005898,
+          -0.255898
+        ],
+        "max": [
+          0.255898,
+          0.50432,
+          0.254804
+        ],
+        "size": [
+          0.511797,
+          0.510218,
+          0.510702
+        ]
+      },
+      "bytes": 20064,
+      "sha256": "e5ab2112b278cdb629885259a08046fccbc0ef62750b1e7695b0b73ac43d9842",
+      "outline": {
+        "closed": true,
+        "outward_winding": true,
+        "connected_components": 6,
+        "min_normal_direction_dot": 0.9999999087303877,
+        "min_offset": 0.005999983659394458,
+        "max_offset": 0.006000026803511755,
+        "max_expected_expansion_error": 0.0,
+        "source_reimport_max_error": 0.0,
+        "normal_reference": "authoring polygons before glTF triangulation",
+        "runtime_cull": "CULL_FRONT",
+        "books_pages_excluded": false
+      },
+      "contacts": {
+        "wrapped_tape": {
+          "continuous_islands": 1,
+          "vertices": 36,
+          "buried_inner_vertices": 18,
+          "inner_signed_distance_min": -0.0020000040531158447,
+          "inner_signed_distance_max": -0.000800589972641319,
+          "outer_signed_distance_max": 0.009122244257014245
+        }
+      }
+    },
+    {
+      "name": "lamp",
+      "reimport": "PASS",
+      "triangles": 2136,
+      "solid_triangles": 1068,
+      "outline_triangles": 1068,
+      "budget": 2500,
+      "bounds_solid_game_yup": {
+        "min": [
+          -0.30345,
+          0.0,
+          -0.43345
+        ],
+        "max": [
+          0.30345,
+          0.9,
+          0.25
+        ],
+        "size": [
+          0.6069,
+          0.9,
+          0.68345
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -0.307294,
+          -0.003997,
+          -0.437294
+        ],
+        "max": [
+          0.307294,
+          0.904,
+          0.253999
+        ],
+        "size": [
+          0.614588,
+          0.907997,
+          0.691293
+        ]
+      },
+      "bytes": 45640,
+      "sha256": "6ce683eb50526c0a3ecfb836294f6c63117b35163933b846893aae357f50fac6",
+      "outline": {
+        "closed": true,
+        "outward_winding": true,
+        "connected_components": 8,
+        "min_normal_direction_dot": 0.9999998733401299,
+        "min_offset": 0.003999970947857944,
+        "max_offset": 0.004000024451756714,
+        "max_expected_expansion_error": 0.0,
+        "source_reimport_max_error": 0.0,
+        "normal_reference": "authoring polygons before glTF triangulation",
+        "runtime_cull": "CULL_FRONT",
+        "books_pages_excluded": false
+      },
+      "contacts": {
+        "stem_preserved": true,
+        "neck_bounds": {
+          "min": [
+            -0.024,
+            -0.125,
+            0.641
+          ],
+          "max": [
+            0.024,
+            0.055,
+            0.689
+          ]
+        },
+        "neck_y_length": 0.18
+      },
+      "lamp_y": {
+        "min_y": 0.0,
+        "max_y": 0.9,
+        "height": 0.9,
+        "bottom_y": 0.0
+      }
+    },
+    {
+      "name": "books",
+      "reimport": "PASS",
+      "triangles": 2464,
+      "solid_triangles": 1448,
+      "outline_triangles": 1016,
+      "budget": 2500,
+      "bounds_solid_game_yup": {
+        "min": [
+          -0.425542,
+          0.0,
+          -0.33119
+        ],
+        "max": [
+          0.425487,
+          0.608,
+          0.331135
+        ],
+        "size": [
+          0.851029,
+          0.608,
+          0.662326
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -0.429445,
+          -0.003869,
+          -0.335093
+        ],
+        "max": [
+          0.42939,
+          0.611502,
+          0.335038
+        ],
+        "size": [
+          0.858834,
+          0.615371,
+          0.670131
+        ]
+      },
+      "bytes": 62288,
+      "sha256": "b541c845121d7797c07bc624204f6f10a4ed860ff0ed9694e7418252bc53d966",
+      "outline": {
+        "closed": true,
+        "outward_winding": true,
+        "connected_components": 10,
+        "min_normal_direction_dot": 0.9999998733401299,
+        "min_offset": 0.0039999428775648,
+        "max_offset": 0.004000082807849196,
+        "max_expected_expansion_error": 9.42432194506182e-08,
+        "source_reimport_max_error": 5.960464477539063e-08,
+        "normal_reference": "authoring polygons before glTF triangulation",
+        "runtime_cull": "CULL_FRONT",
+        "books_pages_excluded": true
+      },
+      "contacts": {},
+      "solid_preserved_from_v3": true
+    },
+    {
+      "name": "truck",
+      "reimport": "PASS",
+      "triangles": 9364,
+      "solid_triangles": 9364,
+      "outline_triangles": 0,
+      "budget": 10000,
+      "bounds_solid_game_yup": {
+        "min": [
+          -2.31,
+          -0.0,
+          -0.76
+        ],
+        "max": [
+          3.4955,
+          1.78,
+          2.075
+        ],
+        "size": [
+          5.8055,
+          1.78,
+          2.835
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -2.31,
+          -0.0,
+          -0.76
+        ],
+        "max": [
+          3.4955,
+          1.78,
+          2.075
+        ],
+        "size": [
+          5.8055,
+          1.78,
+          2.835
+        ]
+      },
+      "bytes": 221064,
+      "sha256": "5b41aa795f3b7656af7e2a989968a97aaa30b94d3e906381a4aafb5ef602ac90",
+      "contacts": {
+        "tray_inset_top_offsets_z": [
+          0.0030000000000000027,
+          0.0030000000000000027,
+          0.0030000000000000027,
+          0.0030000000000000027,
+          0.0030000000000000027,
+          0.0030000000000000027,
+          0.0030000000000000027
+        ],
+        "cargo_and_roof_closed_manifold": true,
+        "roof_to_fixed_wall_overlap_z": 0.020000000000000018
+      },
+      "slot_readback_game_yup": [
+        [
+          -1.8,
+          0.45,
+          0.5
+        ],
+        [
+          -1.2,
+          0.45,
+          0.5
+        ],
+        [
+          -0.6,
+          0.45,
+          0.5
+        ],
+        [
+          0.0,
+          0.45,
+          0.5
+        ],
+        [
+          0.6,
+          0.45,
+          0.5
+        ],
+        [
+          1.2,
+          0.45,
+          0.5
+        ],
+        [
+          1.8,
+          0.45,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "mover",
+      "reimport": "PASS",
+      "triangles": 3768,
+      "solid_triangles": 3768,
+      "outline_triangles": 0,
+      "budget": 5000,
+      "bounds_solid_game_yup": {
+        "min": [
+          -0.3155,
+          -0.0,
+          -0.3
+        ],
+        "max": [
+          0.3155,
+          1.278,
+          0.379101
+        ],
+        "size": [
+          0.631,
+          1.278,
+          0.679101
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -0.3155,
+          -0.0,
+          -0.3
+        ],
+        "max": [
+          0.3155,
+          1.278,
+          0.379101
+        ],
+        "size": [
+          0.631,
+          1.278,
+          0.679101
+        ]
+      },
+      "bytes": 191916,
+      "sha256": "b7ab6788f14cf510a1df95ef80793216b153e60bb301f4df714b030bf271b7bf",
+      "contacts": {
+        "button_strap_overlap_y": [
+          0.0030000000000000027,
+          0.0030000000000000027
+        ],
+        "button_and_strap_skin": "spine:1.0"
+      },
+      "animation": {
+        "clips": [
+          "carry_walk",
+          "drop",
+          "idle",
+          "lift",
+          "walk"
+        ],
+        "channels_and_timing_identical_to_v3": true,
+        "pose_samples": 15,
+        "max_bone_matrix_error_vs_v3": 0
+      }
+    },
+    {
+      "name": "packbox",
+      "reimport": "PASS",
+      "triangles": 1276,
+      "solid_triangles": 1276,
+      "outline_triangles": 0,
+      "budget": 2500,
+      "bounds_solid_game_yup": {
+        "min": [
+          -0.315,
+          0.0,
+          -0.315
+        ],
+        "max": [
+          0.315,
+          0.5105,
+          0.34
+        ],
+        "size": [
+          0.63,
+          0.5105,
+          0.655
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -0.315,
+          0.0,
+          -0.315
+        ],
+        "max": [
+          0.315,
+          0.5105,
+          0.34
+        ],
+        "size": [
+          0.63,
+          0.5105,
+          0.655
+        ]
+      },
+      "bytes": 32972,
+      "sha256": "21d64c9a758c12e28b2b02888168268a1468e7827533c7718a0b0057c1ec881f",
+      "contacts": {}
+    },
+    {
+      "name": "room",
+      "reimport": "PASS",
+      "triangles": 8988,
+      "solid_triangles": 8988,
+      "outline_triangles": 0,
+      "budget": 10000,
+      "bounds_solid_game_yup": {
+        "min": [
+          -3.12,
+          -0.195,
+          -2.49
+        ],
+        "max": [
+          3.12,
+          2.08,
+          2.48
+        ],
+        "size": [
+          6.24,
+          2.275,
+          4.97
+        ]
+      },
+      "bounds_combined_game_yup": {
+        "min": [
+          -3.12,
+          -0.195,
+          -2.49
+        ],
+        "max": [
+          3.12,
+          2.08,
+          2.48
+        ],
+        "size": [
+          6.24,
+          2.275,
+          4.97
+        ]
+      },
+      "bytes": 218700,
+      "sha256": "eaf6eff131355b45c24f6c74deb8eb9a9bcb7e0efb178b9037210cc3e00f95c7",
+      "contacts": {
+        "shelf_wall_overlap_y": 0.040000000000000036,
+        "corner_joint_wall_overlaps": {
+          "back": [
+            0.2400000000000002,
+            0.16000000000000014,
+            2.0
+          ],
+          "left": [
+            0.18000000000000016,
+            0.16999999999999993,
+            2.0
+          ]
+        },
+        "corner_joint_bounds": [
+          {
+            "min": [
+              -3.12,
+              2.18,
+              0.0
+            ],
+            "max": [
+              -2.86,
+              2.46,
+              2.08
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
