@@ -262,12 +262,84 @@ function startGreybox(): void {
     truckRoot.transform.localPosition = new Laya.Vector3(0, 0, 0);
     departPhase = 0;
     departArmed = false;
+    Laya.timer.clearAll(DEPART_FX);
+    stopWave();
   }
 
   // —— 通关离场：整个 truckRoot 连货驶向车头一侧（+X）；播完或离场开始后的新轻点才出结算 ——
   const DEPART_X = 14; // 35° 旋转、最大缩放下仍在画面外
   let departPhase: 0 | 1 | 2 = 0; // 0 未开 / 1 行驶中 / 2 已离场
   let departArmed = false; // 离场开始后有过新的按下，松手才算跳过
+  const DEPART_FX = {}; // 离场点缀的定时器归属
+  /** 车尾粉色软烟团：从排气侧（-X 车尾）冒出，膨胀上飘后缩没。 */
+  let PUFF_MATS: Laya.UnlitMaterial[] = [];
+  function spawnTailPuff(): void {
+    if (!PUFF_MATS.length) PUFF_MATS = [[1, 0.78, 0.86], [1, 0.86, 0.9], [0.98, 0.7, 0.8]].map(([r, g, b]) => { const m = glowMat(r, g, b); m.lock = true; return m; });
+    const t = truckRoot.transform.localPosition;
+    const x = t.x - truckHalf() - 0.1, z = TRUCK_Z + 0.15 + (Math.random() - 0.5) * 0.5;
+    const p = new Laya.MeshSprite3D(Laya.PrimitiveMesh.createSphere(0.5, 10, 10));
+    p.meshRenderer.sharedMaterial = PUFF_MATS[Math.floor(Math.random() * PUFF_MATS.length)];
+    const s0 = 0.25 + Math.random() * 0.15;
+    p.transform.localPosition = new Laya.Vector3(x, 0.35, z);
+    p.transform.localScale = new Laya.Vector3(s0, s0, s0);
+    flyRoot.addChild(p);
+    const s1 = s0 * 2.2;
+    Laya.Tween.create(p.transform)
+      .to("localPositionX", x - 0.5 - Math.random() * 0.4).to("localPositionY", 0.9 + Math.random() * 0.4)
+      .to("localScaleX", s1).to("localScaleY", s1).to("localScaleZ", s1)
+      .duration(380 * SLOW).ease("quadOut")
+      .then(() => {
+        if (p.destroyed) return;
+        Laya.Tween.create(p.transform).to("localScaleX", 0.01).to("localScaleY", 0.01).to("localScaleZ", 0.01)
+          .duration(260 * SLOW).then(() => { if (!p.destroyed) p.destroy(); });
+      });
+  }
+  /** 搬工挥手：停掉动画机，转身朝车，右臂举起左右摆；重来/下一关时恢复。 */
+  let waving = false;
+  function startWave(): void {
+    waving = true;
+    // 先落到 idle 姿势再冻结动画机（直接停会回到绑定姿势，露出模型里的托板）；面朝镜头略偏车头方向
+    for (let i = 0; i < crewRoot.numChildren; i++) {
+      const m = crewRoot.getChildAt(i) as Laya.Sprite3D;
+      if (rigs[i]) playClip(rigs[i], "idle");
+      m.transform.localRotationEulerY = 25;
+    }
+    Laya.timer.frameOnce(2, DEPART_FX, () => {
+      if (!waving) return;
+      for (let i = 0; i < crewRoot.numChildren; i++) if (rigs[i]) rigs[i].an.enabled = false;
+      Laya.timer.frameLoop(1, DEPART_FX, waveStep);
+    });
+  }
+  const armRest = new WeakMap<Laya.Sprite3D, Laya.Quaternion>();
+  function armPose(bone: Laya.Sprite3D, deg: number): Laya.Quaternion {
+    let rest = armRest.get(bone);
+    if (!rest) { rest = bone.transform.localRotation.clone(); armRest.set(bone, rest); }
+    const q = new Laya.Quaternion(), out = new Laya.Quaternion();
+    Laya.Quaternion.createFromAxisAngle(new Laya.Vector3(0, 0, 1), (deg * Math.PI) / 180, q);
+    Laya.Quaternion.multiply(q, rest, out);
+    return out;
+  }
+  function waveStep(): void {
+    const t = Laya.timer.currTimer / 1000;
+    for (let i = 0; i < crewRoot.numChildren; i++) {
+      const m = crewRoot.getChildAt(i) as Laya.Sprite3D;
+      const up = findNode(m, "upperarm.R"), fore = findNode(m, "forearm.R");
+      const ph = t * Math.PI * 2 * 2.2 + i * 0.9;
+      // 以 idle 姿势为基准绕父节点 Z 轴外抬（右臂在 -X 侧，负角朝外上）；前臂来回摆
+      if (up) up.transform.localRotation = armPose(up, -(135 + 15 * Math.sin(ph)));
+      if (fore) fore.transform.localRotation = armPose(fore, -30 * Math.sin(ph + 0.6));
+      m.transform.localPositionY = Math.max(0, Math.sin(ph * 0.5)) * 0.06; // 小跳
+    }
+  }
+  function stopWave(): void {
+    if (!waving) return;
+    waving = false;
+    for (let i = 0; i < crewRoot.numChildren; i++) {
+      const m = crewRoot.getChildAt(i) as Laya.Sprite3D;
+      m.transform.localPositionY = 0;
+      if (rigs[i]) rigs[i].an.enabled = true;
+    }
+  }
   function startDepart(): void {
     departPhase = 1;
     departArmed = false;
@@ -277,6 +349,8 @@ function startGreybox(): void {
     const live = () => gen === animGen && departPhase === 1;
     const drive = (levelIndex === LEVELS.length - 1 ? 1900 : 1200) * SLOW;
     console.log("RR_DEPART start", levelIndex, 600 * SLOW + drive);
+    startWave();
+    Laya.timer.once(600 * SLOW, DEPART_FX, () => live() && Laya.timer.loop(110 * SLOW, DEPART_FX, () => live() && spawnTailPuff()));
     Laya.Tween.create(tr).to("localPositionY", -0.03).duration(300 * SLOW).ease("quadOut").then(() => {
       if (!live()) return;
       Laya.Tween.create(tr).to("localPositionY", 0).to("localPositionX", -0.08).duration(300 * SLOW).ease("quadOut").then(() => {
@@ -290,6 +364,7 @@ function startGreybox(): void {
     Laya.Tween.killAll(truckRoot.transform, false);
     truckRoot.transform.localPosition = new Laya.Vector3(DEPART_X, 0, 0);
     departPhase = 2;
+    Laya.timer.clearAll(DEPART_FX);
     console.log("RR_DEPART done", skipped ? "skipped" : "played");
     renderUI();
   }
@@ -500,12 +575,32 @@ function startGreybox(): void {
     }
     return null;
   }
+  const pairShells: Laya.Sprite3D[] = []; // 本轮提示色的描边壳，呼吸时一起变粗
   function breathePair(): void {
     const m = litColor && PAIR_MATS[litColor];
     if (!m) return;
     const rgb = GLB_MAIN[litColor!];
-    const k = 0.1 + 0.5 * (0.5 + 0.5 * Math.sin((Laya.timer.currTimer / 1200) * Math.PI * 2)); // 1.2 秒一呼一吸
-    m.albedoColor = new Laya.Color(rgb[0] + (1 - rgb[0]) * k, rgb[1] + (1 - rgb[1]) * k, rgb[2] + (1 - rgb[2]) * k, 1);
+    const p = 0.5 + 0.5 * Math.sin((Laya.timer.currTimer / 1000) * Math.PI * 2); // 1 秒一呼一吸
+    // 暗相：本色压暗到 0.55；亮相：混到 90% 白。描边同时在 OUTLINE_T ~ 1.9 倍之间变粗
+    const lo = 0.55, k = p * 0.9;
+    m.albedoColor = new Laya.Color(rgb[0] * lo + (1 - rgb[0] * lo) * k, rgb[1] * lo + (1 - rgb[1] * lo) * k, rgb[2] * lo + (1 - rgb[2] * lo) * k, 1);
+    for (const sh of pairShells) if (!sh.destroyed) fitShell(sh, OUTLINE_T * (1 + 0.9 * p));
+  }
+  /** 描边壳按网格包围盒向外均匀加厚 t（世界单位，按家具自身缩放前计），中心不动：Q 版粗描边。 */
+  const OUTLINE_T = 0.05;
+  const shellBase = new WeakMap<Laya.Sprite3D, { pos: Laya.Vector3; c: Laya.Vector3; e: Laya.Vector3 }>();
+  function fitShell(sh: Laya.Sprite3D, t: number): void {
+    let b = shellBase.get(sh);
+    if (!b) {
+      const mesh = (sh.getComponent(Laya.MeshFilter) as Laya.MeshFilter)?.sharedMesh;
+      if (!mesh) return;
+      b = { pos: sh.transform.localPosition.clone(), c: mesh.bounds.getCenter().clone(), e: mesh.bounds.getExtent().clone() };
+      shellBase.set(sh, b);
+    }
+    const sx = (b.e.x + t) / b.e.x, sy = (b.e.y + t) / b.e.y, sz = (b.e.z + t) / b.e.z;
+    sh.transform.localScale = new Laya.Vector3(sx, sy, sz);
+    // 缩放绕节点原点；把包围盒中心拉回原位
+    sh.transform.localPosition = new Laya.Vector3(b.pos.x - (sx - 1) * b.c.x, b.pos.y - (sy - 1) * b.c.y, b.pos.z - (sz - 1) * b.c.z);
   }
 
   /** 书页单独调亮度；描边子树只用剔除正面的纯色材质。 */
@@ -515,6 +610,8 @@ function startGreybox(): void {
       if (n.name === "outline_shell") {
         n.active = showOutline;
         if (!showOutline) return;
+        fitShell(n, OUTLINE_T);
+        if (pair) pairShells.push(n);
         const rgb = GLB_MAIN[color];
         outline = pair ? pairMat(color) : color === "黄" ? glowMat(1, 0.93, 0.55) : glowMat(Math.min(1, rgb[0] + 0.25), Math.min(1, rgb[1] + 0.25), Math.min(1, rgb[2] + 0.25));
         outline.cull = Laya.RenderState.CULL_FRONT;
@@ -829,6 +926,7 @@ function startGreybox(): void {
     tempMeshes = [];
     const coveredStacks = new Set(pendingRoomPickups.values());
     litColor = pairColor();
+    pairShells.length = 0;
     if (litColor) Laya.timer.frameLoop(1, PAIR_MATS, breathePair); // 只在有提示时跑
     else Laya.timer.clear(PAIR_MATS, breathePair);
 
