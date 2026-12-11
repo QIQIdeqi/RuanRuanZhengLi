@@ -184,6 +184,7 @@ function startGreybox(): void {
   const crewBusyFlags: boolean[] = [false, false, false, false];
   let animGen = 0; // 重来/下一关 +1，旧 carry 回调作废
   const heldMeshes = new Set<Laya.Sprite3D>(); // 已派工、尚未投放销毁的家具：重建房间时保留
+  const pendingRoomPickups = new Map<Laya.Sprite3D, number>(); // 仍留在房间的已接单件，取走前继续遮住下层外观
   const crewBusyAny = () => crewBusyFlags.some(Boolean);
   let crewLogged = -1;
   const logCrew = () => {
@@ -238,6 +239,7 @@ function startGreybox(): void {
       }
     }
     heldMeshes.clear();
+    pendingRoomPickups.clear();
     try {
       Laya.Tween.killAll(flyRoot, false);
     } catch (_) {}
@@ -260,7 +262,9 @@ function startGreybox(): void {
 
   // —— 引导气泡（表现层；不动规则）——
   let l1EverLost = false;
-  let firstPackColor: ColorId | null = null;
+  let tutorialColor: ColorId | null = null;
+  let lastLandedColor: ColorId | null = null;
+  let tutorialPacked = false;
   let guideStack = -1;
   let pairHintShown = false;
   let bubbleMatch: ColorId | null = null;
@@ -288,10 +292,12 @@ function startGreybox(): void {
   };
   const packFeedback = makeText("", 34, "#fff3c4");
   ui.addChild(packFeedback);
+  const guideDots = new Laya.Sprite();
+  guideDots.mouseEnabled = false;
+  ui.addChild(guideDots);
   const guideArrow = new Laya.Sprite();
   guideArrow.mouseEnabled = false;
   guideArrow.visible = false;
-  guideArrow.graphics.drawPoly(0, 0, [-14, -18, 14, -18, 0, 0], "#ffdc70", "#553818", 3);
   ui.addChild(guideArrow);
 
   function loadLevel(i: number): void {
@@ -305,7 +311,9 @@ function startGreybox(): void {
     flashMsg = "";
     cleaned = [];
     flashCells = [];
-    firstPackColor = null;
+    tutorialColor = null;
+    lastLandedColor = null;
+    tutorialPacked = false;
     guideStack = -1;
     pairHintShown = false;
     Laya.timer.clearAll(packFeedback);
@@ -657,6 +665,7 @@ function startGreybox(): void {
     const i = cargo.indexOf(e);
     if (i < 0 || e.mesh) return;
     mountCargo(e, i);
+    if (levelIndex === 0) lastLandedColor = e.c;
     logBayAlign(i);
     tryPack(e.pack);
     renderUI();
@@ -708,19 +717,25 @@ function startGreybox(): void {
     }
     Laya.timer.once(260 * SLOW, null, () => {
       if (gen !== animGen) return;
-      for (const x of g) x.mesh!.destroy();
-      cargo = cargo.filter((x) => g.indexOf(x) === -1);
       // 打包纸箱 glb（scale 1）：色条 tier_tag 染成被打包家具的颜色，往上往后飞走
       const box = makePack(g[0].c);
-      if (levelIndex === 0 && firstPackColor === g[0].c) {
-        packFeedback.text = `打包成功！${firstPackColor}${FURN_NAME[firstPackColor]}腾出 3 个车位`;
-        Laya.timer.once(2000, packFeedback, () => { packFeedback.text = ""; renderUI(); });
-      }
       box.transform.localPosition = new Laya.Vector3(mid.x, mid.y + 0.1, mid.z);
       flyRoot.addChild(box);
+      for (const x of g) x.mesh!.destroy();
+      cargo = cargo.filter((x) => g.indexOf(x) === -1);
+      if (levelIndex === 0 && g[0].c === tutorialColor && !tutorialPacked) {
+        tutorialPacked = true;
+        packFeedback.text = `打包成功！${tutorialColor}${FURN_NAME[tutorialColor]}腾出 3 个车位`;
+        Laya.timer.once(2000, packFeedback, () => {
+          if (gen !== animGen) return;
+          packFeedback.text = "";
+          renderUI();
+        });
+      }
       spawnPickupPuff(mid.x, mid.y, mid.z);
       const tr = box.transform;
       Laya.Tween.create(tr).to("localPositionY", mid.y + 0.9).duration(180 * SLOW).then(() => {
+        if (gen !== animGen || box.destroyed) return;
         Laya.Tween.create(tr)
           .to("localPositionY", mid.y + 4.5).to("localPositionZ", mid.z - 2.5)
           .to("localScaleX", 0.35).to("localScaleY", 0.35).to("localScaleZ", 0.35)
@@ -742,6 +757,7 @@ function startGreybox(): void {
     clearChildren(roomRoot);
     stackMeshes = [];
     tempMeshes = [];
+    const coveredStacks = new Set(pendingRoomPickups.values());
 
     const stacks = state.stacks;
     const lv = LEVELS[levelIndex];
@@ -777,7 +793,7 @@ function startGreybox(): void {
       const col: Laya.Sprite3D[] = [];
       const { x, z } = stackLocalPos(si);
       stack.forEach((c, bi) => {
-        const isTop = bi === stack.length - 1;
+        const isTop = bi === stack.length - 1 && !coveredStacks.has(si);
         const furn = makeFurniture(c, !isTop, isTop);
         const y = stackBaseY(stack, bi);
         furn.transform.localPosition = new Laya.Vector3(x, y, z);
@@ -813,21 +829,6 @@ function startGreybox(): void {
       return new Laya.Vector3(p.x, height, p.z);
     });
     applyCamView();
-  }
-
-  function pulseTop(mesh: Laya.Sprite3D): void {
-    const t = mesh.transform;
-    const sx = t.localScaleX;
-    Laya.Tween.create(t, mesh)
-      .to("localScaleX", sx * 1.12)
-      .to("localScaleZ", sx * 1.12)
-      .duration(120)
-      .then(() => {
-        Laya.Tween.create(t, mesh)
-          .to("localScaleX", sx)
-          .to("localScaleZ", sx)
-          .duration(160);
-      });
   }
 
   /** 搬工 glb 实例：5 段动画 + hand_socket。lift/drop 不循环（loader 默认全循环）。 */
@@ -953,7 +954,6 @@ function startGreybox(): void {
       done();
     };
     const live = () => gen === animGen; // 重来/下一关后旧回调不再推进
-    // ponytail: !live 时仍 finish，避免重来竞态把 done 丢掉后池位假死
     const { x, z } = stackWorldPos(si);
     const door = new Laya.Vector3(doorPos.x, 0, doorPos.z);
     // 拿取点：堆占地边缘外侧，距离 = 堆占地半径 + 搬工半径 + 空隙，方向 = 堆 → 门口（+z 偏门一侧）
@@ -1018,11 +1018,20 @@ function startGreybox(): void {
           if (!mesh.destroyed) {
             mesh.removeSelf();
             rig.sock.addChild(mesh);
+            const shell = findNode(mesh, "outline_shell");
+            if (shell) shell.active = false;
+            const shadow = mesh.getChildByName("contact_shadow");
+            if (shadow) shadow.active = false;
             mesh.transform.localPosition = new Laya.Vector3(0, 0, 0); // socket = 箱底中心，家具原点在底面
             mesh.transform.localRotationEuler = new Laya.Vector3(0, 0, 0);
             mesh.transform.localScale = new Laya.Vector3(0.45, 0.45, 0.45);
             const hp = mesh.transform.position;
             console.log("RR_HANG", moverIdx, "mesh@socket", hp.x.toFixed(2), hp.y.toFixed(2), hp.z.toFixed(2));
+          }
+          // 家具已挂到手上，才解除它对房间下层外观和引导目标的遮挡。
+          if (pendingRoomPickups.delete(mesh)) {
+            rebuildRoom(true);
+            renderUI();
           }
           Laya.timer.once((LIFT_END - LIFT_HANG) * SLOW, null, () => {
             if (!live()) return;
@@ -1154,9 +1163,10 @@ function startGreybox(): void {
       e.pack = ++packSeq;
       cargo.filter((x) => x.c === r.color && !x.pack).forEach((x) => (x.pack = e.pack));
     }
-    if (levelIndex === 0 && r.packed && firstPackColor === null) {
-      firstPackColor = r.color;
-      packFeedback.text = `${r.color}${FURN_NAME[r.color]} 3/3！搬上车就打包`;
+    if (levelIndex === 0) {
+      if (tutorialColor === null) tutorialColor = r.color;
+      if (r.color === tutorialColor && r.packed && !tutorialPacked)
+        packFeedback.text = `${tutorialColor}${FURN_NAME[tutorialColor]}已选 3/3，搬运中`;
     }
     console.log(isTemp ? "RR_CLICK_TEMP" : "RR_CLICK", si, r.color, r.packed ? "PACK" : "-", `car ${state.car.length}/${state.slotCount}`, state.status);
     if ((state.status as string) === "lost") {
@@ -1167,16 +1177,16 @@ function startGreybox(): void {
     crewBusyFlags[moverIdx] = true; // 立刻占位，连点时下一击看到的是更新后的池
     logCrew();
     if (mesh) {
-      const shell = findNode(mesh, "outline_shell");
-      if (shell) shell.active = false;
-      const shadow = mesh.getChildByName("contact_shadow");
-      if (shadow) shadow.active = false;
-      Laya.Tween.killAll(mesh.transform, false);
+      // 已接单的这件留在原位略微放大，挂到手上时再收起描边与接触影。
+      // 同堆排队接单的下层仍被上件盖住，保持原来的被压外观。
+      if (isTemp || Array.from(pendingRoomPickups.values()).indexOf(si) < 0) {
+        mesh.transform.localScaleX *= 1.07;
+        mesh.transform.localScaleZ *= 1.07;
+      }
       heldMeshes.add(mesh);
+      if (!isTemp) pendingRoomPickups.set(mesh, si);
     }
-    rebuildRoom(true); // 露出的新顶件立刻变可搬（描边/提亮）；在途件在 heldMeshes 里保留
-    const top = isTemp ? null : stackMeshes[si]?.[st.length - 1];
-    if (top) pulseTop(top);
+    rebuildRoom(true); // 已接单件留在原位时，下层继续保留被压外观；在途件由 heldMeshes 保留
     if (flashCells.length) {
       flashCells.forEach((i) => spawnClearFx(i));
       flashCells = [];
@@ -1421,31 +1431,52 @@ function startGreybox(): void {
     }
   }
 
-  /** 气泡放在顶栏下、房间上方。首关优先指向车上已有两件的同款。 */
+  /** 首关从第一笔接单锁定同款，等画面上的货物落车后再指下一件。 */
   function layoutBubble(w: number): void {
     guideStack = -1;
     guideArrow.visible = false;
-    if (state.status !== "playing") {
-      bubble.visible = false;
-      return;
-    }
-    const car = state.car;
-    const tops = state.stacks.map((stack) => stack[stack.length - 1]);
-    const pair = car.find((c, i) => car.indexOf(c) < i && tops.indexOf(c) >= 0);
+    guideDots.visible = false;
+    let arrowInk = "#ffdc70";
+    const coveredStacks = new Set(pendingRoomPickups.values());
+    const tops = state.stacks.map((stack, si) => coveredStacks.has(si) ? undefined : stack[stack.length - 1]);
     if (levelIndex === 0) {
-      const color = pair ?? car[0] ?? tops.find(Boolean);
-      if (firstPackColor !== null || !color) {
+      const color = tutorialColor ?? tops.find(Boolean);
+      if (!color || state.status === "lost" || (tutorialPacked && !packFeedback.visible)) {
         bubble.visible = false;
         return;
       }
-      const count = car.filter((c) => c === color).length;
-      guideStack = tops.indexOf(color);
-      positionGuideArrow();
-      bubbleTx.text = state.hist.length === 0 ? COPY.L1_START
-        : `${color}${FURN_NAME[color]} ${count}/3 · 再点 ${3 - count} 件同款${count === 2 ? "就打包" : ""}`;
+      const count = tutorialPacked ? 3 : cargo.filter((e) => e.c === color).length;
+      const rgb = GLB_MAIN[color] ?? COLOR_RGB[color];
+      arrowInk = Laya.Color.hexToString(rgb.reduce((value, channel) => value * 256 + Math.round(channel * 255), 0));
+      guideDots.graphics.clear();
+      for (let i = 0; i < 3; i++) {
+        guideDots.graphics.drawCircle((i - 1) * 24, 0, 7, i < count ? arrowInk : "#fff6e4", arrowInk, 2);
+      }
+      guideDots.pos(w / 2, 130);
+      guideDots.visible = true;
+      if (count >= 3 || state.status !== "playing") {
+        bubble.visible = false; // 3/3 搬运和实际打包成功使用车下方的反馈行
+        return;
+      }
+      const name = color + FURN_NAME[color];
+      if (cargo.some((e) => !e.mesh)) {
+        bubbleTx.text = `${name}已选 ${count}/3，搬运中`;
+      } else {
+        guideStack = tops.indexOf(color);
+        const arrived = lastLandedColor ? lastLandedColor + FURN_NAME[lastLandedColor] + "已上车，" : "";
+        bubbleTx.text = tutorialColor === null ? COPY.L1_START
+          : guideStack >= 0 ? `${arrived}现在可以点${name}了（${count}/3）`
+          : `${arrived}先移开上层，再点${name}（${count}/3）`;
+      }
       bubble.visible = true;
       bubbleUntil = 0;
     } else {
+      if (state.status !== "playing") {
+        bubble.visible = false;
+        return;
+      }
+      const car = state.car;
+      const pair = car.find((c, i) => car.indexOf(c) < i && tops.indexOf(c) >= 0);
       if (!pairHintShown && pair) {
         pairHintShown = true;
         showBubble(`${pair}${FURN_NAME[pair]} 2/3 · 再点箭头这件就打包`, 2200, pair);
@@ -1455,9 +1486,13 @@ function startGreybox(): void {
         const target = tops.indexOf(bubbleMatch);
         if (target >= 0 && car.filter((c) => c === bubbleMatch).length === 2) {
           guideStack = target;
-          positionGuideArrow();
         } else hideBubble();
       }
+    }
+    if (guideStack >= 0) {
+      guideArrow.graphics.clear();
+      guideArrow.graphics.drawPoly(0, 0, [-14, -18, 14, -18, 0, 0], arrowInk, "#553818", 3);
+      positionGuideArrow();
     }
     if (!bubble.visible) return;
     const bw = Math.min(w - 60, bubbleTx.textWidth + 64);
@@ -1522,7 +1557,8 @@ function startGreybox(): void {
       console.log("RR_TRUCK", n);
     }
     const hint = Date.now() < flashUntil ? flashMsg : "";
-    status.text = state.status === "lost" ? hint : COPY.STATUS_TRUCK(n, state.slotCount) + (hint ? " · " + hint : "");
+    const onTruck = levelIndex === 0 ? cargo.filter((e) => e.mesh).length : n;
+    status.text = state.status === "lost" ? hint : COPY.STATUS_TRUCK(onTruck, state.slotCount) + (hint ? " · " + hint : "");
     status.visible = state.status === "playing" || (state.status === "lost" && !!hint);
     status.width = w;
     status.y = Math.floor(viewBottom()) + 14;
@@ -1624,6 +1660,8 @@ function startGreybox(): void {
     for (const t of towerTops) top = Math.max(top, (t.x - CAM_LOOK.x) * u.x + (t.y - CAM_LOOK.y) * u.y + (t.z - CAM_LOOK.z) * u.z);
     const lift = Math.max(0, top + 0.35 - size / 2);
     if (lift > 0) camera.transform.position = new Laya.Vector3(pos.x + u.x * lift, pos.y + u.y * lift, pos.z + u.z * lift);
+    // Laya 的 worldToViewportPoint 直接读缓存。相机变换后先通过公开 getter 刷新视图矩阵，首帧和拖动帧都可立即投影。
+    void camera.viewMatrix;
     if (guideStack >= 0) positionGuideArrow();
   }
 
