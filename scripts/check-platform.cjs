@@ -8,7 +8,7 @@ const source = fs.readFileSync(path.join(__dirname, "../src/platform.ts"), "utf8
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2018 }, reportDiagnostics: true });
 assert.equal(compiled.diagnostics.length, 0);
 function platform(globals = {}, adUnitId = "") {
-  const context = { exports: {}, console: { warn() {} }, require: () => ({ WX_CONFIG: { rewardedVideoAdUnitId: adUnitId } }), ...globals };
+  const context = { exports: {}, console: { warn() {} }, require: (name) => name === "./utf8" ? { installTextDecoder() {} } : { WX_CONFIG: { rewardedVideoAdUnitId: adUnitId } }, ...globals };
   vm.runInNewContext(compiled.outputText, context);
   return context.exports;
 }

@@ -1,4 +1,10 @@
 import { WX_CONFIG } from "./wx-config";
+import { installTextDecoder } from "./utf8";
+
+// 安卓微信没有 TextDecoder，Laya 解析 .glb 会报 "TextDecoder is not defined"；加载模型前补上
+declare const GameGlobal: any;
+if (typeof GameGlobal !== "undefined") installTextDecoder(GameGlobal);
+installTextDecoder(globalThis);
 
 const runtime = globalThis as any;
 const weixin = () => runtime.wx || runtime.window?.wx;
