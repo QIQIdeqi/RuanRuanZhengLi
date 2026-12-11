@@ -279,7 +279,7 @@ function startGreybox(): void {
     const x = t.x - truckHalf() - 0.1, z = TRUCK_Z + 0.15 + (Math.random() - 0.5) * 0.5;
     const p = new Laya.MeshSprite3D(Laya.PrimitiveMesh.createSphere(0.5, 10, 10));
     p.meshRenderer.sharedMaterial = PUFF_MATS[Math.floor(Math.random() * PUFF_MATS.length)];
-    const s0 = 0.25 + Math.random() * 0.15;
+    const s0 = 0.32 + Math.random() * 0.18;
     p.transform.localPosition = new Laya.Vector3(x, 0.35, z);
     p.transform.localScale = new Laya.Vector3(s0, s0, s0);
     flyRoot.addChild(p);
@@ -347,10 +347,10 @@ function startGreybox(): void {
     const gen = animGen;
     const tr = truckRoot.transform;
     const live = () => gen === animGen && departPhase === 1;
-    const drive = (levelIndex === LEVELS.length - 1 ? 1900 : 1200) * SLOW;
+    const drive = (levelIndex === LEVELS.length - 1 ? 2600 : 1700) * SLOW;
     console.log("RR_DEPART start", levelIndex, 600 * SLOW + drive);
     startWave();
-    Laya.timer.once(600 * SLOW, DEPART_FX, () => live() && Laya.timer.loop(110 * SLOW, DEPART_FX, () => live() && spawnTailPuff()));
+    Laya.timer.once(120 * SLOW, DEPART_FX, () => live() && Laya.timer.loop(70 * SLOW, DEPART_FX, () => live() && spawnTailPuff()));
     Laya.Tween.create(tr).to("localPositionY", -0.03).duration(300 * SLOW).ease("quadOut").then(() => {
       if (!live()) return;
       Laya.Tween.create(tr).to("localPositionY", 0).to("localPositionX", -0.08).duration(300 * SLOW).ease("quadOut").then(() => {
@@ -562,6 +562,17 @@ function startGreybox(): void {
     }
     return m;
   }
+  function addPairRing(furn: Laya.Sprite3D, color: ColorId): void {
+    if (!pairRing || pairRing.destroyed) {
+      // 薄圆环，直径略大于一格；贴在家具顶面之上，俯视镜头里一定看得见
+      pairRing = new Laya.MeshSprite3D(Laya.PrimitiveMesh.createCylinder((CELL * 1.12) / 2 / TOP_SCALE_XZ, 0.004, 28));
+      pairRing.name = "pair_ring";
+      pairRing.meshRenderer.sharedMaterial = glowMat(1, 0.96, 0.86);
+    }
+    furn.addChild(pairRing);
+    pairRing.transform.localPosition = new Laya.Vector3(0, (FURN_TOP[color] ?? 0.6) + 0.1, 0);
+    pairRing.transform.localScale = new Laya.Vector3(1, 1, 1);
+  }
   function pairColor(): ColorId | null {
     if (levelIndex === 0 || state.status !== "playing") return null;
     const covered = new Set(pendingRoomPickups.values());
@@ -576,6 +587,7 @@ function startGreybox(): void {
     return null;
   }
   const pairShells: Laya.Sprite3D[] = []; // 本轮提示色的描边壳，呼吸时一起变粗
+  let pairRing: Laya.MeshSprite3D | null = null; // 目标件脚下的光环，屏幕上一眼能看见
   function breathePair(): void {
     const m = litColor && PAIR_MATS[litColor];
     if (!m) return;
@@ -583,11 +595,20 @@ function startGreybox(): void {
     const p = 0.5 + 0.5 * Math.sin((Laya.timer.currTimer / 1000) * Math.PI * 2); // 1 秒一呼一吸
     // 暗相：本色压暗到 0.55；亮相：混到 90% 白。描边同时在 OUTLINE_T ~ 1.9 倍之间变粗
     const lo = 0.55, k = p * 0.9;
-    m.albedoColor = new Laya.Color(rgb[0] * lo + (1 - rgb[0] * lo) * k, rgb[1] * lo + (1 - rgb[1] * lo) * k, rgb[2] * lo + (1 - rgb[2] * lo) * k, 1);
+    if (pairRing && !pairRing.destroyed) {
+      const r2 = 1 + 0.16 * p;
+      pairRing.transform.localScale = new Laya.Vector3(r2, 1, r2);
+      // 不透明材质：用亮度呼吸代替透明度，避免透明排序问题
+      (pairRing.meshRenderer.sharedMaterial as Laya.UnlitMaterial).setVector4("u_BaseColorFactor", new Laya.Vector4(0.55 + 0.45 * p, 0.52 + 0.44 * p, 0.42 + 0.4 * p, 1));
+    }
+    const c = new Laya.Color(rgb[0] * lo + (1 - rgb[0] * lo) * k, rgb[1] * lo + (1 - rgb[1] * lo) * k, rgb[2] * lo + (1 - rgb[2] * lo) * k, 1);
+    // Laya 的 Unlit 走 u_BaseColorFactor；只改 albedoColor 不会刷新到着色器
+    m.albedoColor = c;
+    m.setVector4("u_BaseColorFactor", new Laya.Vector4(c.r, c.g, c.b, 1));
     for (const sh of pairShells) if (!sh.destroyed) fitShell(sh, OUTLINE_T * (1 + 0.9 * p));
   }
   /** 描边壳按网格包围盒向外均匀加厚 t（世界单位，按家具自身缩放前计），中心不动：Q 版粗描边。 */
-  const OUTLINE_T = 0.05;
+  const OUTLINE_T = 0.14;
   const shellBase = new WeakMap<Laya.Sprite3D, { pos: Laya.Vector3; c: Laya.Vector3; e: Laya.Vector3 }>();
   function fitShell(sh: Laya.Sprite3D, t: number): void {
     let b = shellBase.get(sh);
@@ -927,6 +948,7 @@ function startGreybox(): void {
     const coveredStacks = new Set(pendingRoomPickups.values());
     litColor = pairColor();
     pairShells.length = 0;
+    pairRing = null;
     if (litColor) Laya.timer.frameLoop(1, PAIR_MATS, breathePair); // 只在有提示时跑
     else Laya.timer.clear(PAIR_MATS, breathePair);
 
@@ -965,7 +987,9 @@ function startGreybox(): void {
       const { x, z } = stackLocalPos(si);
       stack.forEach((c, bi) => {
         const isTop = bi === stack.length - 1 && !coveredStacks.has(si);
-        const furn = makeFurniture(c, !isTop, isTop, false, isTop && c === litColor);
+        const hot = isTop && c === litColor;
+        const furn = makeFurniture(c, !isTop, isTop, false, hot);
+        if (hot) addPairRing(furn, c);
         const y = stackBaseY(stack, bi);
         furn.transform.localPosition = new Laya.Vector3(x, y, z);
         roomRoot.addChild(furn);
