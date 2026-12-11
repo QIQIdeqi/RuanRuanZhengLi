@@ -62,9 +62,10 @@ const FURN_NAME: Record<string, string> = {
 
 const CELL = 1.0;
 const GAP = 0.12;
-// visible top of each furniture silhouette (from its own base); stack stride = height of the item below
-const FURN_TOP: Record<string, number> = { 红: 0.86, 黄: 0.7, 蓝: 0.9, 绿: 0.62, 紫: 0.72, 橙: 0.48 };
+// 底面为 Y=0；v3.1 实体高度（排除描边）。加载时优先取本次 GLB 的顶面锚点。
+const FURN_TOP: Record<string, number> = { 红: 1, 黄: 0.5, 蓝: 0.9, 绿: 0.608, 紫: 0.72, 橙: 0.48 };
 const STACK_GAP = 0.01; // hairline so faces don't z-fight
+const TOP_SCALE_XZ = 1.05;
 
 function stackBaseY(stack: ColorId[], bi: number): number {
   let y = 0;
@@ -93,6 +94,11 @@ async function bootMover(): Promise<void> {
   GLB_FURN["红"] = sofa;
   GLB_FURN["黄"] = box;
   GLB_FURN["蓝"] = lamp;
+  for (const color of Object.keys(GLB_FURN)) {
+    // 两版的锚点均直属无变换的家具根，Blender 会为同名节点追加 .001 等后缀。
+    const top = GLB_FURN[color].data.nodes.find((n: { name?: string }) => /^top_socket(?:\.\d+)?$/.test(n.name ?? ""));
+    if (top?.translation) FURN_TOP[color] = top.translation[1];
+  }
   startGreybox();
 }
 /** 家具 glb（按颜色）；没有的颜色仍用几何拼装 */
@@ -411,25 +417,25 @@ function startGreybox(): void {
     return m;
   }
 
-  /** glb 家具：本体材质逐个克隆后 baseColorFactor = (k×GAIN)^2.2；书页 pages_mat 单独 kc（被压 0.55/普通 0.80/可搬顶 0.95）。
-   *  被压暗档：k 仍 0.3，另加自身环境色（自发光 = 本体贴图 × 0.18×(GAIN/1.15)^2.2，上限 0.25，不受光照/k 影响）。
-   *  自带 outline_shell 换 glowMat+CULL_FRONT，非可搬顶隐藏。 */
-  function addGlbFurniture(root: Laya.Sprite3D, color: string, k: number, freeTop: boolean, dim: boolean): void {
+  /** 书页单独调亮度；描边子树只用剔除正面的纯色材质。 */
+  function addGlbFurniture(root: Laya.Sprite3D, color: string, k: number, freeTop: boolean, dim: boolean, showOutline: boolean): void {
     const kp = (dim ? 0.55 : freeTop ? 0.95 : 0.8) * GLB_GAIN;
-    const walk = (n: Laya.Sprite3D) => {
+    const walk = (n: Laya.Sprite3D, outline?: Laya.UnlitMaterial) => {
+      if (n.name === "outline_shell") {
+        n.active = showOutline;
+        if (!showOutline) return;
+        const rgb = GLB_MAIN[color];
+        outline = color === "黄" ? glowMat(1, 0.93, 0.55) : glowMat(Math.min(1, rgb[0] + 0.25), Math.min(1, rgb[1] + 0.25), Math.min(1, rgb[2] + 0.25));
+        outline.cull = Laya.RenderState.CULL_FRONT;
+      }
       const mr = n.getComponent(Laya.MeshRenderer) as Laya.MeshRenderer;
       if (mr) {
-        if (n.name === "outline_shell") {
-          // 描边色 = glb 主色 +0.25；黄用奶黄
-          const rgb = GLB_MAIN[color];
-          const o = color === "黄" ? glowMat(1.0, 0.93, 0.55) : glowMat(Math.min(1, rgb[0] + 0.25), Math.min(1, rgb[1] + 0.25), Math.min(1, rgb[2] + 0.25));
-          o.cull = Laya.RenderState.CULL_FRONT;
-          mr.sharedMaterial = o;
-          n.active = freeTop;
+        if (outline) {
+          mr.sharedMaterials = mr.sharedMaterials.map(() => outline);
         } else {
           mr.sharedMaterials = mr.sharedMaterials.map((m0) => {
             const m = m0.clone() as Laya.Material;
-            const f = Math.pow((m0 as any).name === "pages_mat" ? kp : k * GLB_GAIN * (color === "绿" && freeTop ? 1.25 : 1), 2.2); // 绿可搬顶档 ×1.25（md §6.3）
+            const f = Math.pow(m0.name === "pages_mat" ? kp : k * GLB_GAIN, 2.2);
             m.setVector4("u_BaseColorFactor", new Laya.Vector4(f, f, f, 1));
             if (dim) {
               const a = Math.min(0.25, 0.18 * Math.pow(GLB_GAIN / 1.15, 2.2)), tex = m.getTexture("u_BaseColorTexture");
@@ -441,7 +447,7 @@ function startGreybox(): void {
           });
         }
       }
-      for (let i = 0; i < n.numChildren; i++) walk(n.getChildAt(i) as Laya.Sprite3D);
+      for (let i = 0; i < n.numChildren; i++) walk(n.getChildAt(i) as Laya.Sprite3D, outline);
     };
     const s = GLB_FURN[color].create() as Laya.Sprite3D;
     walk(s);
@@ -451,19 +457,21 @@ function startGreybox(): void {
   /** cargo=true：车上的货（含 slot_7）——颜色用可搬顶档，但不加描边、不加接触影、不放大。 */
   function makeFurniture(color: ColorId, dim: boolean, freeTop: boolean, cargo = false): Laya.Sprite3D {
     const root = new Laya.Sprite3D("furn_" + color);
-    const k = (dim ? 0.3 : freeTop ? 1.15 : 0.78) * (color === "黄" ? 0.85 : 1); // k_buried 0.30 / k_top 1.15
-    if (freeTop && !cargo) {
-      // 假接触影：深褐半透明 Unlit 扁盘，仅可搬顶；直径 CELL*0.95（抵消 freeTop 1.05 缩放），高于地毯顶面 0.015
-      const blob = new Laya.MeshSprite3D(Laya.PrimitiveMesh.createCylinder((CELL * 0.95) / 2 / 1.05, 0.004, 20));
+    const buriedK = color === "蓝" ? 0.55 : 0.3; // 被压台灯仍能辨认细杆与灯罩
+    const k = (dim ? buriedK : freeTop ? 1.15 : 0.78) * (color === "黄" ? 0.85 : 1);
+    const showOutline = freeTop && !cargo;
+    if (showOutline) {
+      // 影盘直径按水平倍率还原；顶件和提示动画均保持实体高度。
+      const blob = new Laya.MeshSprite3D(Laya.PrimitiveMesh.createCylinder((CELL * 0.95) / 2 / TOP_SCALE_XZ, 0.004, 20));
+      blob.name = "contact_shadow";
       const bm = glowMat(0.15, 0.1, 0.08);
       bm.albedoColor = new Laya.Color(0.4, 0.29, 0.22, 1); // ponytail: 不透明低反照，免透明排序被地毯盖住
       blob.meshRenderer.sharedMaterial = bm;
       blob.transform.localPosition = new Laya.Vector3(0, 0.019, 0);
       root.addChild(blob);
-      root.transform.localScale = new Laya.Vector3(1.05, 1.05, 1.05);
+      root.transform.localScale = new Laya.Vector3(TOP_SCALE_XZ, 1, TOP_SCALE_XZ);
     }
-    addGlbFurniture(root, color, k, freeTop, dim);
-    if (cargo) { const o = findNode(root, "outline_shell"); if (o) o.active = false; }
+    addGlbFurniture(root, color, k, freeTop, dim, showOutline);
     return root;
   }
 
@@ -529,6 +537,7 @@ function startGreybox(): void {
 
   /** 货车 glb（7 格）：放 (0,0,3.10)；slot_i 世界坐标必须 = bayWorldPos(i)，货挂 slot_i 下面。 */
   let truckSlots: Laya.Sprite3D[] = [];
+  let cargoRoof: Laya.Sprite3D | null = null;
   let tailgate: Laya.Sprite3D | null = null, slot7: Laya.Sprite3D | null = null;
   function buildTruckBody(): void {
     clearChildren(truckRoot);
@@ -538,6 +547,8 @@ function startGreybox(): void {
     t.transform.localPosition = new Laya.Vector3(0, 0, 3.1);
     const shell = findNode(t, "outline_shell");
     if (shell) shell.active = false; // 货车不可点，描边壳默认隐藏
+    cargoRoof = findNode(t, "cargo_roof");
+    if (cargoRoof) cargoRoof.active = false; // 玩法镜头从上方看货厢
     tailgate = findNode(t, "tailgate_ext");
     slot7 = findNode(t, "slot_7");
     if (!tailgate || !slot7) throw new Error("truck.glb 缺 tailgate_ext / slot_7");
@@ -759,23 +770,23 @@ function startGreybox(): void {
     // 最高堆顶（初始数据）：放大时镜头上移，保证它不出框
     towerTops = lv.stacks.map((st, si) => {
       const p = stackWorldPos(si);
-      return new Laya.Vector3(p.x, stackBaseY(st, st.length) * 1.05, p.z);
+      const last = st.length - 1;
+      const height = last < 0 ? 0 : stackBaseY(st, last) + FURN_TOP[st[last]];
+      return new Laya.Vector3(p.x, height, p.z);
     });
     applyCamView();
   }
 
   function pulseTop(mesh: Laya.Sprite3D): void {
     const t = mesh.transform;
-    const sx = t.localScaleX || 1;
-    Laya.Tween.create(t)
+    const sx = t.localScaleX;
+    Laya.Tween.create(t, mesh)
       .to("localScaleX", sx * 1.12)
-      .to("localScaleY", sx * 1.12)
       .to("localScaleZ", sx * 1.12)
       .duration(120)
       .then(() => {
-        Laya.Tween.create(t)
+        Laya.Tween.create(t, mesh)
           .to("localScaleX", sx)
-          .to("localScaleY", sx)
           .to("localScaleZ", sx)
           .duration(160);
       });
@@ -818,9 +829,9 @@ function startGreybox(): void {
 
   /** Idle spots beside the mint truck (outside room, camera/+z side). */
   function truckHome(side: number): Laya.Vector3 {
-    // 4 名搬工 idle 在车两侧各 2 人（车身 ±1.95 外）
+    // 带顶盖的侧置驾驶室占用旧车右侧待机位。
     const x = truckHalf() + 0.4;
-    const spots: [number, number][] = [[-x, 3.3], [-x, 4.15], [x, 3.3], [x, 4.15]];
+    const spots: [number, number][] = [[-x, 3.3], [-x, 4.15], cargoRoof ? [0.7, 5.6] : [x, 3.3], cargoRoof ? [1.6, 5.6] : [x, 4.15]];
     const p = spots[side] || spots[0];
     return new Laya.Vector3(p[0], 0, p[1]);
   }
@@ -1010,17 +1021,15 @@ function startGreybox(): void {
                     .to("localPositionX", bay.x)
                     .to("localPositionY", bay.y + 0.12)
                     .to("localPositionZ", bay.z)
-                    .to("localScaleX", CARGO_S * 1.1)
+                    .to("localScaleX", CARGO_S)
                     .to("localScaleY", CARGO_S * 1.1)
-                    .to("localScaleZ", CARGO_S * 1.1)
+                    .to("localScaleZ", CARGO_S)
                     .duration(160 * SLOW)
                     .then(() => {
                       if (!live()) return; // abortAnims 已解锁；勿调 done 以免新关被旧回调 rebuild
                       Laya.Tween.create(tr)
                         .to("localPositionY", bay.y)
-                        .to("localScaleX", CARGO_S)
-                        .to("localScaleY", CARGO_S * 0.9)
-                        .to("localScaleZ", CARGO_S)
+                        .to("localScaleY", CARGO_S)
                         .duration(80 * SLOW)
                         .then(() => {
                           if (!live()) return; // abortAnims 已解锁；勿调 done 以免新关被旧回调 rebuild
@@ -1117,7 +1126,14 @@ function startGreybox(): void {
     }
     crewBusyFlags[moverIdx] = true; // 立刻占位，连点时下一击看到的是更新后的池
     logCrew();
-    if (mesh) heldMeshes.add(mesh);
+    if (mesh) {
+      const shell = findNode(mesh, "outline_shell");
+      if (shell) shell.active = false;
+      const shadow = mesh.getChildByName("contact_shadow");
+      if (shadow) shadow.active = false;
+      Laya.Tween.killAll(mesh.transform, false);
+      heldMeshes.add(mesh);
+    }
     rebuildRoom(true); // 露出的新顶件立刻变可搬（描边/提亮）；在途件在 heldMeshes 里保留
     const top = isTemp ? null : stackMeshes[si]?.[st.length - 1];
     if (top) pulseTop(top);
@@ -1143,7 +1159,7 @@ function startGreybox(): void {
     const m = si >= nS ? tempMeshes[si - nS] : stackMeshes[si]?.[bi];
     if (!m || m.destroyed) return null;
     const p = m.transform.position.clone();
-    p.y += (FURN_TOP[si >= nS ? state.temp[si - nS] : state.stacks[si][bi]] ?? 0.6) * (si >= nS ? TEMP_S : 1) * 0.5;
+    p.y += (FURN_TOP[si >= nS ? state.temp[si - nS] : state.stacks[si][bi]] ?? 0.6) * m.transform.localScaleY * 0.5;
     camera.worldToViewportPoint(p, _pv);
     return _pv.clone();
   }
