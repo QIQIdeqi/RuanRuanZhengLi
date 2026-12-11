@@ -1,0 +1,118 @@
+{
+  "result": "PASS",
+  "old_extra_unchanged": true,
+  "assets": [
+    {
+      "name": "sofa",
+      "import": "PASS",
+      "triangles": 2384,
+      "dimensions_blender": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": 0.0,
+      "bytes": 56176,
+      "sha256": "de18f38d25d09ee8e03460a1fba3a36a9b1276506401aacd18094c6dc72a5aea"
+    },
+    {
+      "name": "box",
+      "import": "PASS",
+      "triangles": 700,
+      "dimensions_blender": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": 0.0,
+      "bytes": 18892,
+      "sha256": "2513a45dc5170188f8c6cded8865ca7b2692d4a16c5e0b776e4ef7c5beb6951d"
+    },
+    {
+      "name": "lamp",
+      "import": "PASS",
+      "triangles": 976,
+      "dimensions_blender": [
+        0.7,
+        0.7,
+        0.9
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": 0.0,
+      "bytes": 24680,
+      "sha256": "88374fb4bb47d9b03323a2c735a8c0d13e728fc7fba1c6def73f971062372e40"
+    },
+    {
+      "name": "books",
+      "import": "PASS",
+      "triangles": 1448,
+      "dimensions_blender": [
+        0.851029,
+        0.662326,
+        0.608
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": 0.0,
+      "bytes": 36632,
+      "sha256": "5f642db23540d68bcbeb57eb2351b372e0491b6e34aa6a3706a0aa5300dc4bd6"
+    },
+    {
+      "name": "truck",
+      "import": "PASS",
+      "triangles": 6648,
+      "dimensions_blender": [
+        4.62,
+        4.09,
+        1.535
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": 0.0,
+      "bytes": 153360,
+      "sha256": "fa2fd6efc1ddc16bbe33c4a59757b33891a13d1788fb45847c7d120c87f47f22"
+    },
+    {
+      "name": "mover",
+      "import": "PASS",
+      "triangles": 3608,
+      "dimensions_blender": [
+        0.631,
+        0.68,
+        1.278
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": -0.0,
+      "bytes": 186564,
+      "sha256": "a15bd50d92fc6411a7bd23155a285b44fcbdf2ef2e69a9be3c8b377ba29f5f8a"
+    },
+    {
+      "name": "packbox",
+      "import": "PASS",
+      "triangles": 980,
+      "dimensions_blender": [
+        0.63,
+        0.65,
+        0.5105
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": 0.0,
+      "bytes": 26312,
+      "sha256": "88664583cc1dcad1011d97fc7600d82b31d2b1e1a35ecbba96f5b509f32ac69c"
+    },
+    {
+      "name": "room",
+      "import": "PASS",
+      "triangles": 8260,
+      "dimensions_blender": [
+        6.21,
+        4.97,
+        2.26
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": -0.195,
+      "bytes": 198940,
+      "sha256": "cd54c1a0a369a104ebdd48bca1dbf4ff572ef55a2566012e77ed6212c78b48d0"
+    }
+  ]
+}

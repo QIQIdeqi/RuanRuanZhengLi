@@ -1,0 +1,28 @@
+.DS_Store
+temp
+library
+local
+release
+node_modules
+bin/js/bundles
+
+# Build output and local toolchain
+/out-web/
+/out-wx/
+/layaair-home/
+/deploy/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local credentials and developer settings
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+project.private.config.json

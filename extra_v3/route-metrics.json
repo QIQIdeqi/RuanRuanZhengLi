@@ -1,0 +1,3176 @@
+{
+  "units": "bytes; MiB=1048576 bytes; mesh counts are unique stored mesh data, not per-frame draw totals",
+  "glb_sets": {
+    "extra": {
+      "asset_count": 8,
+      "totals": {
+        "file_bytes": 502768,
+        "triangles": 6760,
+        "unique_position_vertices": 9195,
+        "unique_index_count": 20004,
+        "mesh_attribute_bytes": 304008,
+        "mesh_index_bytes": 40008,
+        "mesh_logical_bytes": 344016,
+        "animation_accessor_bytes": 42912,
+        "skin_inverse_bind_bytes": 1024,
+        "embedded_rgba8_bytes": 8388608,
+        "embedded_mip_rgba8_bytes": 11184800
+      },
+      "assets": [
+        {
+          "name": "books.glb",
+          "file_bytes": 18500,
+          "sha256": "4e57cdc734a196989535c3233a14d5b5ab287510629d9df4a61a548bf48e6810",
+          "triangles": 252,
+          "unique_position_vertices": 312,
+          "unique_index_count": 756,
+          "mesh_attribute_bytes": 9600,
+          "mesh_index_bytes": 1512,
+          "mesh_logical_bytes": 11112,
+          "mesh_buffer_view_bytes": 11112,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 3744,
+            "NORMAL": 3744,
+            "TEXCOORD_0": 2112
+          },
+          "mesh_count": 2,
+          "primitive_count": 3,
+          "mesh_node_instances": 2,
+          "node_count": 4,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "furniture_atlas",
+              "file_bytes": 4038,
+              "sha256": "ed815022fd7b713af08fd054c1362c065a69d780fef9a79690e39fb80747bc7e",
+              "width": 512,
+              "height": 512,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 1048576,
+              "rgba8_decoded_bytes": 1048576,
+              "rgba8_full_mip_chain_bytes": 1398100
+            }
+          ],
+          "embedded_rgba8_bytes": 1048576,
+          "embedded_mip_rgba8_bytes": 1398100
+        },
+        {
+          "name": "box.glb",
+          "file_bytes": 24688,
+          "sha256": "28c1d8e3366cb973cf1698595ef3bb3bc24c789bcfb4796c86de6f627a01ca35",
+          "triangles": 564,
+          "unique_position_vertices": 512,
+          "unique_index_count": 1692,
+          "mesh_attribute_bytes": 14848,
+          "mesh_index_bytes": 3384,
+          "mesh_logical_bytes": 18232,
+          "mesh_buffer_view_bytes": 18232,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 6144,
+            "NORMAL": 6144,
+            "TEXCOORD_0": 2560
+          },
+          "mesh_count": 2,
+          "primitive_count": 2,
+          "mesh_node_instances": 2,
+          "node_count": 4,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "furniture_atlas",
+              "file_bytes": 4038,
+              "sha256": "ed815022fd7b713af08fd054c1362c065a69d780fef9a79690e39fb80747bc7e",
+              "width": 512,
+              "height": 512,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 1048576,
+              "rgba8_decoded_bytes": 1048576,
+              "rgba8_full_mip_chain_bytes": 1398100
+            }
+          ],
+          "embedded_rgba8_bytes": 1048576,
+          "embedded_mip_rgba8_bytes": 1398100
+        },
+        {
+          "name": "lamp.glb",
+          "file_bytes": 36276,
+          "sha256": "48ccc8e9843541f5a315076d3f4b5f8c463ca2127bb4b20c0c29aa013426ef7d",
+          "triangles": 860,
+          "unique_position_vertices": 833,
+          "unique_index_count": 2580,
+          "mesh_attribute_bytes": 24640,
+          "mesh_index_bytes": 5160,
+          "mesh_logical_bytes": 29800,
+          "mesh_buffer_view_bytes": 29800,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 9996,
+            "NORMAL": 9996,
+            "TEXCOORD_0": 4648
+          },
+          "mesh_count": 2,
+          "primitive_count": 2,
+          "mesh_node_instances": 2,
+          "node_count": 4,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "atlas_lin80",
+              "file_bytes": 4038,
+              "sha256": "ed815022fd7b713af08fd054c1362c065a69d780fef9a79690e39fb80747bc7e",
+              "width": 512,
+              "height": 512,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 1048576,
+              "rgba8_decoded_bytes": 1048576,
+              "rgba8_full_mip_chain_bytes": 1398100
+            }
+          ],
+          "embedded_rgba8_bytes": 1048576,
+          "embedded_mip_rgba8_bytes": 1398100
+        },
+        {
+          "name": "mover.glb",
+          "file_bytes": 154848,
+          "sha256": "b807da9b7fe52733f1b66d0e80ea93502e93370a4c38a83654e1dcda5c136cb4",
+          "triangles": 1356,
+          "unique_position_vertices": 858,
+          "unique_index_count": 4068,
+          "mesh_attribute_bytes": 44616,
+          "mesh_index_bytes": 8136,
+          "mesh_logical_bytes": 52752,
+          "mesh_buffer_view_bytes": 52752,
+          "animation_accessor_bytes": 42912,
+          "skin_inverse_bind_bytes": 1024,
+          "attribute_semantic_bytes": {
+            "POSITION": 10296,
+            "NORMAL": 10296,
+            "TEXCOORD_0": 6864,
+            "JOINTS_0": 3432,
+            "WEIGHTS_0": 13728
+          },
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "mesh_node_instances": 1,
+          "node_count": 19,
+          "joint_count": 16,
+          "animations": [
+            {
+              "name": "idle",
+              "channels": 48
+            },
+            {
+              "name": "walk",
+              "channels": 48
+            },
+            {
+              "name": "lift",
+              "channels": 48
+            },
+            {
+              "name": "carry_walk",
+              "channels": 48
+            },
+            {
+              "name": "drop",
+              "channels": 48
+            }
+          ],
+          "embedded_images": [
+            {
+              "name": "mover_tex",
+              "file_bytes": 6340,
+              "sha256": "9fc948a23cf6164888d5529e2dc69bc34c74aab40133a120406bf82341679a20",
+              "width": 512,
+              "height": 512,
+              "bit_depth": 8,
+              "png_color_type": 2,
+              "native_mode": "RGB",
+              "native_decoded_bytes": 786432,
+              "rgba8_decoded_bytes": 1048576,
+              "rgba8_full_mip_chain_bytes": 1398100
+            }
+          ],
+          "embedded_rgba8_bytes": 1048576,
+          "embedded_mip_rgba8_bytes": 1398100
+        },
+        {
+          "name": "packbox.glb",
+          "file_bytes": 17392,
+          "sha256": "a741002ec7fc358ce8388deb317eb4662c2c3e9473572c7b51131512bd715a24",
+          "triangles": 216,
+          "unique_position_vertices": 312,
+          "unique_index_count": 648,
+          "mesh_attribute_bytes": 9984,
+          "mesh_index_bytes": 1296,
+          "mesh_logical_bytes": 11280,
+          "mesh_buffer_view_bytes": 11280,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 3744,
+            "NORMAL": 3744,
+            "TEXCOORD_0": 2496
+          },
+          "mesh_count": 2,
+          "primitive_count": 2,
+          "mesh_node_instances": 2,
+          "node_count": 3,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "scene_atlas",
+              "file_bytes": 3497,
+              "sha256": "98850d34270aaa8df50da2d3de2481dfb40ac22c2c40a3e44cf53c151175a21b",
+              "width": 512,
+              "height": 512,
+              "bit_depth": 8,
+              "png_color_type": 2,
+              "native_mode": "RGB",
+              "native_decoded_bytes": 786432,
+              "rgba8_decoded_bytes": 1048576,
+              "rgba8_full_mip_chain_bytes": 1398100
+            }
+          ],
+          "embedded_rgba8_bytes": 1048576,
+          "embedded_mip_rgba8_bytes": 1398100
+        },
+        {
+          "name": "room.glb",
+          "file_bytes": 137160,
+          "sha256": "17802f4482ae04d57e147c6d18557a615a66d22a9eebdff967c5728d0f72a04e",
+          "triangles": 1652,
+          "unique_position_vertices": 3488,
+          "unique_index_count": 4680,
+          "mesh_attribute_bytes": 111616,
+          "mesh_index_bytes": 9360,
+          "mesh_logical_bytes": 120976,
+          "mesh_buffer_view_bytes": 120976,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 41856,
+            "NORMAL": 41856,
+            "TEXCOORD_0": 27904
+          },
+          "mesh_count": 14,
+          "primitive_count": 14,
+          "mesh_node_instances": 16,
+          "node_count": 17,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "scene_atlas",
+              "file_bytes": 3497,
+              "sha256": "98850d34270aaa8df50da2d3de2481dfb40ac22c2c40a3e44cf53c151175a21b",
+              "width": 512,
+              "height": 512,
+              "bit_depth": 8,
+              "png_color_type": 2,
+              "native_mode": "RGB",
+              "native_decoded_bytes": 786432,
+              "rgba8_decoded_bytes": 1048576,
+              "rgba8_full_mip_chain_bytes": 1398100
+            }
+          ],
+          "embedded_rgba8_bytes": 1048576,
+          "embedded_mip_rgba8_bytes": 1398100
+        },
+        {
+          "name": "sofa.glb",
+          "file_bytes": 43892,
+          "sha256": "22c854519d1137988e46b1b4754e4b07679cc25e065666fcec794fce84126238",
+          "triangles": 948,
+          "unique_position_vertices": 1088,
+          "unique_index_count": 2844,
+          "mesh_attribute_bytes": 31744,
+          "mesh_index_bytes": 5688,
+          "mesh_logical_bytes": 37432,
+          "mesh_buffer_view_bytes": 37432,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 13056,
+            "NORMAL": 13056,
+            "TEXCOORD_0": 5632
+          },
+          "mesh_count": 2,
+          "primitive_count": 2,
+          "mesh_node_instances": 2,
+          "node_count": 4,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "furniture_atlas",
+              "file_bytes": 4038,
+              "sha256": "ed815022fd7b713af08fd054c1362c065a69d780fef9a79690e39fb80747bc7e",
+              "width": 512,
+              "height": 512,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 1048576,
+              "rgba8_decoded_bytes": 1048576,
+              "rgba8_full_mip_chain_bytes": 1398100
+            }
+          ],
+          "embedded_rgba8_bytes": 1048576,
+          "embedded_mip_rgba8_bytes": 1398100
+        },
+        {
+          "name": "truck.glb",
+          "file_bytes": 70012,
+          "sha256": "51cdd1807ad78d618c58cafe4dd5ca66993ad04274fefd7175123f3dd871a494",
+          "triangles": 912,
+          "unique_position_vertices": 1792,
+          "unique_index_count": 2736,
+          "mesh_attribute_bytes": 56960,
+          "mesh_index_bytes": 5472,
+          "mesh_logical_bytes": 62432,
+          "mesh_buffer_view_bytes": 62432,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 21504,
+            "NORMAL": 21504,
+            "TEXCOORD_0": 13952
+          },
+          "mesh_count": 3,
+          "primitive_count": 3,
+          "mesh_node_instances": 3,
+          "node_count": 12,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "scene_atlas",
+              "file_bytes": 3497,
+              "sha256": "98850d34270aaa8df50da2d3de2481dfb40ac22c2c40a3e44cf53c151175a21b",
+              "width": 512,
+              "height": 512,
+              "bit_depth": 8,
+              "png_color_type": 2,
+              "native_mode": "RGB",
+              "native_decoded_bytes": 786432,
+              "rgba8_decoded_bytes": 1048576,
+              "rgba8_full_mip_chain_bytes": 1398100
+            }
+          ],
+          "embedded_rgba8_bytes": 1048576,
+          "embedded_mip_rgba8_bytes": 1398100
+        }
+      ]
+    },
+    "extra_v2": {
+      "asset_count": 8,
+      "totals": {
+        "file_bytes": 701556,
+        "triangles": 25004,
+        "unique_position_vertices": 12936,
+        "unique_index_count": 71400,
+        "mesh_attribute_bytes": 451152,
+        "mesh_index_bytes": 142800,
+        "mesh_logical_bytes": 593952,
+        "animation_accessor_bytes": 16800,
+        "skin_inverse_bind_bytes": 1024,
+        "embedded_rgba8_bytes": 524288,
+        "embedded_mip_rgba8_bytes": 699040
+      },
+      "assets": [
+        {
+          "name": "books.glb",
+          "file_bytes": 36632,
+          "sha256": "5f642db23540d68bcbeb57eb2351b372e0491b6e34aa6a3706a0aa5300dc4bd6",
+          "triangles": 1448,
+          "unique_position_vertices": 768,
+          "unique_index_count": 2508,
+          "mesh_attribute_bytes": 24576,
+          "mesh_index_bytes": 5016,
+          "mesh_logical_bytes": 29592,
+          "mesh_buffer_view_bytes": 29592,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 9216,
+            "NORMAL": 9216,
+            "TEXCOORD_0": 6144
+          },
+          "mesh_count": 3,
+          "primitive_count": 6,
+          "mesh_node_instances": 3,
+          "node_count": 8,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v2",
+              "file_bytes": 1173,
+              "sha256": "4bc06624df477b427da612aaaae57843d2d54e03d55fb75a4c24b3c448147046",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "box.glb",
+          "file_bytes": 18892,
+          "sha256": "2513a45dc5170188f8c6cded8865ca7b2692d4a16c5e0b776e4ef7c5beb6951d",
+          "triangles": 700,
+          "unique_position_vertices": 368,
+          "unique_index_count": 2100,
+          "mesh_attribute_bytes": 11776,
+          "mesh_index_bytes": 4200,
+          "mesh_logical_bytes": 15976,
+          "mesh_buffer_view_bytes": 15976,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 4416,
+            "NORMAL": 4416,
+            "TEXCOORD_0": 2944
+          },
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "mesh_node_instances": 1,
+          "node_count": 3,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v2",
+              "file_bytes": 1173,
+              "sha256": "4bc06624df477b427da612aaaae57843d2d54e03d55fb75a4c24b3c448147046",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "lamp.glb",
+          "file_bytes": 24680,
+          "sha256": "88374fb4bb47d9b03323a2c735a8c0d13e728fc7fba1c6def73f971062372e40",
+          "triangles": 976,
+          "unique_position_vertices": 498,
+          "unique_index_count": 2928,
+          "mesh_attribute_bytes": 15936,
+          "mesh_index_bytes": 5856,
+          "mesh_logical_bytes": 21792,
+          "mesh_buffer_view_bytes": 21792,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 5976,
+            "NORMAL": 5976,
+            "TEXCOORD_0": 3984
+          },
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "mesh_node_instances": 1,
+          "node_count": 3,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v2",
+              "file_bytes": 1173,
+              "sha256": "4bc06624df477b427da612aaaae57843d2d54e03d55fb75a4c24b3c448147046",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "mover.glb",
+          "file_bytes": 186564,
+          "sha256": "a15bd50d92fc6411a7bd23155a285b44fcbdf2ef2e69a9be3c8b377ba29f5f8a",
+          "triangles": 3608,
+          "unique_position_vertices": 1860,
+          "unique_index_count": 10824,
+          "mesh_attribute_bytes": 96720,
+          "mesh_index_bytes": 21648,
+          "mesh_logical_bytes": 118368,
+          "mesh_buffer_view_bytes": 118368,
+          "animation_accessor_bytes": 16800,
+          "skin_inverse_bind_bytes": 1024,
+          "attribute_semantic_bytes": {
+            "POSITION": 22320,
+            "NORMAL": 22320,
+            "TEXCOORD_0": 14880,
+            "JOINTS_0": 7440,
+            "WEIGHTS_0": 29760
+          },
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "mesh_node_instances": 1,
+          "node_count": 20,
+          "joint_count": 16,
+          "animations": [
+            {
+              "name": "drop",
+              "channels": 48
+            },
+            {
+              "name": "carry_walk",
+              "channels": 48
+            },
+            {
+              "name": "lift",
+              "channels": 48
+            },
+            {
+              "name": "walk",
+              "channels": 48
+            },
+            {
+              "name": "idle",
+              "channels": 48
+            }
+          ],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v2",
+              "file_bytes": 1173,
+              "sha256": "4bc06624df477b427da612aaaae57843d2d54e03d55fb75a4c24b3c448147046",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "packbox.glb",
+          "file_bytes": 26312,
+          "sha256": "88664583cc1dcad1011d97fc7600d82b31d2b1e1a35ecbba96f5b509f32ac69c",
+          "triangles": 980,
+          "unique_position_vertices": 512,
+          "unique_index_count": 2940,
+          "mesh_attribute_bytes": 16384,
+          "mesh_index_bytes": 5880,
+          "mesh_logical_bytes": 22264,
+          "mesh_buffer_view_bytes": 22264,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 6144,
+            "NORMAL": 6144,
+            "TEXCOORD_0": 4096
+          },
+          "mesh_count": 2,
+          "primitive_count": 2,
+          "mesh_node_instances": 2,
+          "node_count": 4,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v2",
+              "file_bytes": 1173,
+              "sha256": "4bc06624df477b427da612aaaae57843d2d54e03d55fb75a4c24b3c448147046",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "room.glb",
+          "file_bytes": 198940,
+          "sha256": "cd54c1a0a369a104ebdd48bca1dbf4ff572ef55a2566012e77ed6212c78b48d0",
+          "triangles": 8260,
+          "unique_position_vertices": 4306,
+          "unique_index_count": 23004,
+          "mesh_attribute_bytes": 137792,
+          "mesh_index_bytes": 46008,
+          "mesh_logical_bytes": 183800,
+          "mesh_buffer_view_bytes": 183800,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 51672,
+            "NORMAL": 51672,
+            "TEXCOORD_0": 34448
+          },
+          "mesh_count": 12,
+          "primitive_count": 15,
+          "mesh_node_instances": 12,
+          "node_count": 26,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v2",
+              "file_bytes": 1173,
+              "sha256": "4bc06624df477b427da612aaaae57843d2d54e03d55fb75a4c24b3c448147046",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "sofa.glb",
+          "file_bytes": 56176,
+          "sha256": "de18f38d25d09ee8e03460a1fba3a36a9b1276506401aacd18094c6dc72a5aea",
+          "triangles": 2384,
+          "unique_position_vertices": 1216,
+          "unique_index_count": 7152,
+          "mesh_attribute_bytes": 38912,
+          "mesh_index_bytes": 14304,
+          "mesh_logical_bytes": 53216,
+          "mesh_buffer_view_bytes": 53216,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 14592,
+            "NORMAL": 14592,
+            "TEXCOORD_0": 9728
+          },
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "mesh_node_instances": 1,
+          "node_count": 3,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v2",
+              "file_bytes": 1173,
+              "sha256": "4bc06624df477b427da612aaaae57843d2d54e03d55fb75a4c24b3c448147046",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "truck.glb",
+          "file_bytes": 153360,
+          "sha256": "fa2fd6efc1ddc16bbe33c4a59757b33891a13d1788fb45847c7d120c87f47f22",
+          "triangles": 6648,
+          "unique_position_vertices": 3408,
+          "unique_index_count": 19944,
+          "mesh_attribute_bytes": 109056,
+          "mesh_index_bytes": 39888,
+          "mesh_logical_bytes": 148944,
+          "mesh_buffer_view_bytes": 148944,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 40896,
+            "NORMAL": 40896,
+            "TEXCOORD_0": 27264
+          },
+          "mesh_count": 2,
+          "primitive_count": 2,
+          "mesh_node_instances": 2,
+          "node_count": 12,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v2",
+              "file_bytes": 1173,
+              "sha256": "4bc06624df477b427da612aaaae57843d2d54e03d55fb75a4c24b3c448147046",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        }
+      ]
+    },
+    "extra_v3": {
+      "asset_count": 8,
+      "totals": {
+        "file_bytes": 795456,
+        "triangles": 28912,
+        "unique_position_vertices": 14960,
+        "unique_index_count": 83124,
+        "mesh_attribute_bytes": 517600,
+        "mesh_index_bytes": 166248,
+        "mesh_logical_bytes": 683848,
+        "animation_accessor_bytes": 16800,
+        "skin_inverse_bind_bytes": 1024,
+        "embedded_rgba8_bytes": 524288,
+        "embedded_mip_rgba8_bytes": 699040
+      },
+      "assets": [
+        {
+          "name": "books.glb",
+          "file_bytes": 36632,
+          "sha256": "5f642db23540d68bcbeb57eb2351b372e0491b6e34aa6a3706a0aa5300dc4bd6",
+          "triangles": 1448,
+          "unique_position_vertices": 768,
+          "unique_index_count": 2508,
+          "mesh_attribute_bytes": 24576,
+          "mesh_index_bytes": 5016,
+          "mesh_logical_bytes": 29592,
+          "mesh_buffer_view_bytes": 29592,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 9216,
+            "NORMAL": 9216,
+            "TEXCOORD_0": 6144
+          },
+          "mesh_count": 3,
+          "primitive_count": 6,
+          "mesh_node_instances": 3,
+          "node_count": 8,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v2",
+              "file_bytes": 1173,
+              "sha256": "4bc06624df477b427da612aaaae57843d2d54e03d55fb75a4c24b3c448147046",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "box.glb",
+          "file_bytes": 15428,
+          "sha256": "f12eeb75d83809b20bf89b4dce90aba5de7e976315a9d385e0f3ea2906e69172",
+          "triangles": 548,
+          "unique_position_vertices": 288,
+          "unique_index_count": 1644,
+          "mesh_attribute_bytes": 9216,
+          "mesh_index_bytes": 3288,
+          "mesh_logical_bytes": 12504,
+          "mesh_buffer_view_bytes": 12504,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 3456,
+            "NORMAL": 3456,
+            "TEXCOORD_0": 2304
+          },
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "mesh_node_instances": 1,
+          "node_count": 3,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v3",
+              "file_bytes": 1195,
+              "sha256": "876f865855a1dafd1bc5ca08a393ef2a0b4e19aee7a3ad7d05536b511e5311f6",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "lamp.glb",
+          "file_bytes": 37860,
+          "sha256": "2b9b48ea48b912647d3dbb6fd682a0103376b1260a473a746db9011b1f36ba1c",
+          "triangles": 1568,
+          "unique_position_vertices": 798,
+          "unique_index_count": 4704,
+          "mesh_attribute_bytes": 25536,
+          "mesh_index_bytes": 9408,
+          "mesh_logical_bytes": 34944,
+          "mesh_buffer_view_bytes": 34944,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 9576,
+            "NORMAL": 9576,
+            "TEXCOORD_0": 6384
+          },
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "mesh_node_instances": 1,
+          "node_count": 3,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v3",
+              "file_bytes": 1195,
+              "sha256": "876f865855a1dafd1bc5ca08a393ef2a0b4e19aee7a3ad7d05536b511e5311f6",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "mover.glb",
+          "file_bytes": 191916,
+          "sha256": "335b7119a8f46e7260fad76a7f3d65e63a68993c8c23b98a93bc42866332503f",
+          "triangles": 3768,
+          "unique_position_vertices": 1944,
+          "unique_index_count": 11304,
+          "mesh_attribute_bytes": 101088,
+          "mesh_index_bytes": 22608,
+          "mesh_logical_bytes": 123696,
+          "mesh_buffer_view_bytes": 123696,
+          "animation_accessor_bytes": 16800,
+          "skin_inverse_bind_bytes": 1024,
+          "attribute_semantic_bytes": {
+            "POSITION": 23328,
+            "NORMAL": 23328,
+            "TEXCOORD_0": 15552,
+            "JOINTS_0": 7776,
+            "WEIGHTS_0": 31104
+          },
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "mesh_node_instances": 1,
+          "node_count": 20,
+          "joint_count": 16,
+          "animations": [
+            {
+              "name": "drop",
+              "channels": 48
+            },
+            {
+              "name": "carry_walk",
+              "channels": 48
+            },
+            {
+              "name": "lift",
+              "channels": 48
+            },
+            {
+              "name": "walk",
+              "channels": 48
+            },
+            {
+              "name": "idle",
+              "channels": 48
+            }
+          ],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v3",
+              "file_bytes": 1195,
+              "sha256": "876f865855a1dafd1bc5ca08a393ef2a0b4e19aee7a3ad7d05536b511e5311f6",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "packbox.glb",
+          "file_bytes": 32972,
+          "sha256": "f09d58ae62dd930b902e8edbbd9f9ac0f2b5b50b2d644aa49da0b67fd81e37c3",
+          "triangles": 1276,
+          "unique_position_vertices": 664,
+          "unique_index_count": 3828,
+          "mesh_attribute_bytes": 21248,
+          "mesh_index_bytes": 7656,
+          "mesh_logical_bytes": 28904,
+          "mesh_buffer_view_bytes": 28904,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 7968,
+            "NORMAL": 7968,
+            "TEXCOORD_0": 5312
+          },
+          "mesh_count": 2,
+          "primitive_count": 2,
+          "mesh_node_instances": 2,
+          "node_count": 4,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v3",
+              "file_bytes": 1195,
+              "sha256": "876f865855a1dafd1bc5ca08a393ef2a0b4e19aee7a3ad7d05536b511e5311f6",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "room.glb",
+          "file_bytes": 206544,
+          "sha256": "cdbab5f903feca05d050d81e7bf272ed4da80145a67a577022c9e11e8231733a",
+          "triangles": 8556,
+          "unique_position_vertices": 4458,
+          "unique_index_count": 23892,
+          "mesh_attribute_bytes": 142656,
+          "mesh_index_bytes": 47784,
+          "mesh_logical_bytes": 190440,
+          "mesh_buffer_view_bytes": 190440,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 53496,
+            "NORMAL": 53496,
+            "TEXCOORD_0": 35664
+          },
+          "mesh_count": 13,
+          "primitive_count": 16,
+          "mesh_node_instances": 13,
+          "node_count": 28,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v3",
+              "file_bytes": 1195,
+              "sha256": "876f865855a1dafd1bc5ca08a393ef2a0b4e19aee7a3ad7d05536b511e5311f6",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "sofa.glb",
+          "file_bytes": 56176,
+          "sha256": "de18f38d25d09ee8e03460a1fba3a36a9b1276506401aacd18094c6dc72a5aea",
+          "triangles": 2384,
+          "unique_position_vertices": 1216,
+          "unique_index_count": 7152,
+          "mesh_attribute_bytes": 38912,
+          "mesh_index_bytes": 14304,
+          "mesh_logical_bytes": 53216,
+          "mesh_buffer_view_bytes": 53216,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 14592,
+            "NORMAL": 14592,
+            "TEXCOORD_0": 9728
+          },
+          "mesh_count": 1,
+          "primitive_count": 1,
+          "mesh_node_instances": 1,
+          "node_count": 3,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v2",
+              "file_bytes": 1173,
+              "sha256": "4bc06624df477b427da612aaaae57843d2d54e03d55fb75a4c24b3c448147046",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        },
+        {
+          "name": "truck.glb",
+          "file_bytes": 217928,
+          "sha256": "ee5583c0d6acdcea1281f778c2548028c7076f6c567604a0eaaee04111cdee15",
+          "triangles": 9364,
+          "unique_position_vertices": 4824,
+          "unique_index_count": 28092,
+          "mesh_attribute_bytes": 154368,
+          "mesh_index_bytes": 56184,
+          "mesh_logical_bytes": 210552,
+          "mesh_buffer_view_bytes": 210552,
+          "animation_accessor_bytes": 0,
+          "skin_inverse_bind_bytes": 0,
+          "attribute_semantic_bytes": {
+            "POSITION": 57888,
+            "NORMAL": 57888,
+            "TEXCOORD_0": 38592
+          },
+          "mesh_count": 5,
+          "primitive_count": 5,
+          "mesh_node_instances": 5,
+          "node_count": 18,
+          "joint_count": 0,
+          "animations": [],
+          "embedded_images": [
+            {
+              "name": "clay_palette_v3",
+              "file_bytes": 1195,
+              "sha256": "876f865855a1dafd1bc5ca08a393ef2a0b4e19aee7a3ad7d05536b511e5311f6",
+              "width": 128,
+              "height": 128,
+              "bit_depth": 8,
+              "png_color_type": 6,
+              "native_mode": "RGBA",
+              "native_decoded_bytes": 65536,
+              "rgba8_decoded_bytes": 65536,
+              "rgba8_full_mip_chain_bytes": 87380
+            }
+          ],
+          "embedded_rgba8_bytes": 65536,
+          "embedded_mip_rgba8_bytes": 87380
+        }
+      ]
+    }
+  },
+  "web_builds": {
+    "clear-room": {
+      "path": "clear-room/out-web",
+      "file_count": 39,
+      "total_bytes": 3120831,
+      "files": [
+        {
+          "path": "fileconfig.json",
+          "bytes": 1142,
+          "sha256": "8a655c870421ab21f40cbbd1aff85d661436a16a742b4c74dccc5033c77f9565"
+        },
+        {
+          "path": "index.html",
+          "bytes": 5968,
+          "sha256": "9eeb2dd9b981ac9fa6db0e4b26923cb27234b5279fa7d299f56002028ac77b7c"
+        },
+        {
+          "path": "internal/UI/Button.lh",
+          "bytes": 1411,
+          "sha256": "c2f8ead6bc0afb41f12e8037ffd20379739f0ba5610809362ce5c8a91a25996a"
+        },
+        {
+          "path": "internal/UI/CheckBox.lh",
+          "bytes": 978,
+          "sha256": "6ff8671924ca0d3cd204f1d65b28958be251d2d54b7181a4de86900ed85340b9"
+        },
+        {
+          "path": "internal/UI/ComboBox.lh",
+          "bytes": 663,
+          "sha256": "73faba8aa0893c1256ee34170ebe3c932576689c094c50aff82335cae85e3c88"
+        },
+        {
+          "path": "internal/UI/ComboBox_ListItem.lh",
+          "bytes": 996,
+          "sha256": "8c68a1fdcf272f2cac03ec1efa2f634b5aa9e4b65ada4239efb8d5b5e8d4c6a6"
+        },
+        {
+          "path": "internal/UI/ComboBox_popup.lh",
+          "bytes": 856,
+          "sha256": "5fb48721036ec01cc93d6bcae139a2fc6286894aaa3769fe284587aef8dab127"
+        },
+        {
+          "path": "internal/UI/comp.atlas",
+          "bytes": 4752,
+          "sha256": "8d69944d5b5ba589777ccaed5def1eeb6ce10fcf983ba70ec5e63254e7c74682"
+        },
+        {
+          "path": "internal/UI/comp.png",
+          "bytes": 322761,
+          "sha256": "0272e363b1506c4b8c36d93d0bb646d39edc356556fe484dc177deb59360816c"
+        },
+        {
+          "path": "internal/UI/PopupMenu.lh",
+          "bytes": 763,
+          "sha256": "69e0c318f0e5125433168d453ffbc2c6533da1e9a125da64e2b18095055ce6bb"
+        },
+        {
+          "path": "internal/UI/ProgressBar.lh",
+          "bytes": 580,
+          "sha256": "e32141e0fd191418c55b1e6f2f62e0827fce66c1461288f3115e6052b77ed196"
+        },
+        {
+          "path": "internal/UI/Radio.lh",
+          "bytes": 972,
+          "sha256": "8394bf427430816d743c081e32fc2c44a5b1a3619765ed9fd2439e6c34eea700"
+        },
+        {
+          "path": "internal/UI/ScrollBarH.lh",
+          "bytes": 4368,
+          "sha256": "4aec7571cac431f3089a863fb8b44270f717d38453c4c5ab0b4daf5c4cce6caf"
+        },
+        {
+          "path": "internal/UI/ScrollBarV.lh",
+          "bytes": 4325,
+          "sha256": "e3923387d7539325336035aaba15587ac2e017b745328ec74d213cac41d4e8c5"
+        },
+        {
+          "path": "internal/UI/SliderH.lh",
+          "bytes": 1530,
+          "sha256": "5db807ce101bd9aae07bdf6278dbe3e4ec2e82c507fcaebfe19372c8a0a97deb"
+        },
+        {
+          "path": "internal/UI/SliderV.lh",
+          "bytes": 1580,
+          "sha256": "1c33b0dd85721d434aab01e86c17e449213fbf1ae398eaea76fe7339eee2cc30"
+        },
+        {
+          "path": "internal/UI/TabButton.lh",
+          "bytes": 1474,
+          "sha256": "d6c9492a61b1948acd70868db856779431a2b83c21e5583e3448119b624533b7"
+        },
+        {
+          "path": "internal/UI/TextArea.lh",
+          "bytes": 267,
+          "sha256": "779d6cdb6f9ec562edee2a6f42a009c07861a26e2d93eb7aa61e777a1ebf0664"
+        },
+        {
+          "path": "internal/UI/TextInput.lh",
+          "bytes": 249,
+          "sha256": "50957f386b7f8d654ff317113ff87ccfcbcc7cb6a9e586b3fb11f7027e616838"
+        },
+        {
+          "path": "internal/UI/Tooltips.lh",
+          "bytes": 560,
+          "sha256": "32a71b876af42a2d5726d1ab61848ad723801f3778470c7a14a8235a27965871"
+        },
+        {
+          "path": "js/bundle.js",
+          "bytes": 81610,
+          "sha256": "3df7f25766cfc41e8e7743ab685da40e5158430e90960b1ff9567505d111606a"
+        },
+        {
+          "path": "js/index.js",
+          "bytes": 4471,
+          "sha256": "8cb4d3afdcf7cc711e5b5b2d9839c3dc262cd22e252044fb62dbb2b04a4f0e78"
+        },
+        {
+          "path": "libs/laya.core.js",
+          "bytes": 875162,
+          "sha256": "3e05ab66ec685314acab58e2883bdc19b06f5f89b3d64b432f0347e3fcef101a"
+        },
+        {
+          "path": "libs/laya.d3.js",
+          "bytes": 689585,
+          "sha256": "62031a40e5026a43d328cff2693ba62e50f5a2f8d21ed4d63bc38ba31e38c24d"
+        },
+        {
+          "path": "libs/laya.gltf.js",
+          "bytes": 67581,
+          "sha256": "54b777c953e1a4fe65002767e277c503ea682d0984b776105bf10343a55ce30a"
+        },
+        {
+          "path": "libs/laya.ui2.js",
+          "bytes": 176728,
+          "sha256": "b7d8b8225440869fdfc287171474c0b15fa12d396452c7f01376699805e829ef"
+        },
+        {
+          "path": "libs/laya.webgl_2D.js",
+          "bytes": 280752,
+          "sha256": "af59f6ea14925199dc6508512373f6558e7c30b508a3d8aefb4f94567be05425"
+        },
+        {
+          "path": "libs/laya.webgl_3D.js",
+          "bytes": 72249,
+          "sha256": "359d0bc5580b38e2d520aaf6c43955543ca279d0e973f02ff55d8d1f0c2280c7"
+        },
+        {
+          "path": "res/books.glb",
+          "bytes": 18500,
+          "sha256": "4e57cdc734a196989535c3233a14d5b5ab287510629d9df4a61a548bf48e6810"
+        },
+        {
+          "path": "res/box.glb",
+          "bytes": 24688,
+          "sha256": "28c1d8e3366cb973cf1698595ef3bb3bc24c789bcfb4796c86de6f627a01ca35"
+        },
+        {
+          "path": "res/lamp.glb",
+          "bytes": 36276,
+          "sha256": "48ccc8e9843541f5a315076d3f4b5f8c463ca2127bb4b20c0c29aa013426ef7d"
+        },
+        {
+          "path": "res/mover.glb",
+          "bytes": 154848,
+          "sha256": "b807da9b7fe52733f1b66d0e80ea93502e93370a4c38a83654e1dcda5c136cb4"
+        },
+        {
+          "path": "res/packbox.glb",
+          "bytes": 17392,
+          "sha256": "a741002ec7fc358ce8388deb317eb4662c2c3e9473572c7b51131512bd715a24"
+        },
+        {
+          "path": "res/room.glb",
+          "bytes": 137160,
+          "sha256": "17802f4482ae04d57e147c6d18557a615a66d22a9eebdff967c5728d0f72a04e"
+        },
+        {
+          "path": "res/sofa.glb",
+          "bytes": 43892,
+          "sha256": "22c854519d1137988e46b1b4754e4b07679cc25e065666fcec794fce84126238"
+        },
+        {
+          "path": "res/truck.glb",
+          "bytes": 70012,
+          "sha256": "51cdd1807ad78d618c58cafe4dd5ca66993ad04274fefd7175123f3dd871a494"
+        },
+        {
+          "path": "resources/layaAir.png",
+          "bytes": 7731,
+          "sha256": "ef747ba1544684249c7b6127a4b30aad5b86491490251f3dc832e083f4ddd8e0"
+        },
+        {
+          "path": "Scene.ls",
+          "bytes": 148,
+          "sha256": "6a7afbcff770e82d6634924056d7aa9ea9e5d4cf915131a9f201aa04a6ca82a3"
+        },
+        {
+          "path": "splash.png",
+          "bytes": 5851,
+          "sha256": "62a8e8b2f2c090f754c0d1099fee3574632cacb473b182b3381e7404d29fdd57"
+        }
+      ]
+    },
+    "clear-room-2d": {
+      "path": "clear-room-2d/out-web",
+      "file_count": 30,
+      "total_bytes": 5053808,
+      "files": [
+        {
+          "path": "fileconfig.json",
+          "bytes": 231,
+          "sha256": "4c93f00027624582ec648c2e1735f416ef66c28306c850ee1050f0133d353814"
+        },
+        {
+          "path": "index.html",
+          "bytes": 5691,
+          "sha256": "9d1de4feb774c96b37cda07419062846a3190d3b61d6039ec160b4effcae163d"
+        },
+        {
+          "path": "js/bundle.js",
+          "bytes": 56298,
+          "sha256": "22f32074367beab7888198d5877cca34ba021b65b30989c4d3090a6042ed47df"
+        },
+        {
+          "path": "js/index.js",
+          "bytes": 4527,
+          "sha256": "a3c31a808baa2df8cf253a8810ff64619f0db4717146b954f26c3599cc8de231"
+        },
+        {
+          "path": "libs/laya.core.js",
+          "bytes": 875162,
+          "sha256": "3e05ab66ec685314acab58e2883bdc19b06f5f89b3d64b432f0347e3fcef101a"
+        },
+        {
+          "path": "libs/laya.webgl_2D.js",
+          "bytes": 280752,
+          "sha256": "af59f6ea14925199dc6508512373f6558e7c30b508a3d8aefb4f94567be05425"
+        },
+        {
+          "path": "res2d/files.json",
+          "bytes": 384,
+          "sha256": "db86b4d4c4a6fe212717da6dbfc24a5d24ff5b439d2d9906cf0544abb05d843b"
+        },
+        {
+          "path": "res2d/furn_blue.png",
+          "bytes": 48325,
+          "sha256": "9c83cea0a82f91acc50d91882be0d7913de6e8e0a3cdfd6a9011c4422206afd6"
+        },
+        {
+          "path": "res2d/furn_green.png",
+          "bytes": 61074,
+          "sha256": "87a2f62943b9c260632a0a9400c60d071ecf35c4df8ea682612a2255aef6972b"
+        },
+        {
+          "path": "res2d/furn_red.png",
+          "bytes": 78949,
+          "sha256": "2270edee2c05990018eb3c661627498903de0dfab5559be59aacdb54424a74db"
+        },
+        {
+          "path": "res2d/furn_yellow.png",
+          "bytes": 79042,
+          "sha256": "1c3e90fe5746cf486742a0ba3c1e5fb01ce09e773fb019dfa254d78a53e19fda"
+        },
+        {
+          "path": "res2d/layout.json",
+          "bytes": 4928,
+          "sha256": "b4eeb870cd375a35f474e738d9a0a8ef04f852dea0db4c793bef35606894dbbe"
+        },
+        {
+          "path": "res2d/mover_carry_walk_down.png",
+          "bytes": 105244,
+          "sha256": "12c377e10357dd60faad4ead51fc6ab933b2e49b30d90bccb4429c6176e1ae14"
+        },
+        {
+          "path": "res2d/mover_carry_walk_up.png",
+          "bytes": 164334,
+          "sha256": "e2118de16e31b16886d37aeedcdca0d6ca945f075bced4e9f83c0821f97ce6b3"
+        },
+        {
+          "path": "res2d/mover_drop_down.png",
+          "bytes": 82498,
+          "sha256": "3bcfb02e7b6fe491927ace0f6d1dbce299c11c1f2d4a31b2a84346c914d8c027"
+        },
+        {
+          "path": "res2d/mover_drop_up.png",
+          "bytes": 136924,
+          "sha256": "47f0bf3cc794bd0e08dafaef466026496a212520ccd973ace228656c6949a9b9"
+        },
+        {
+          "path": "res2d/mover_idle_down.png",
+          "bytes": 61380,
+          "sha256": "58d81fc303aae84c6eb8f170cb827f6612cec3f110ce63aad20729d688aaab81"
+        },
+        {
+          "path": "res2d/mover_idle_up.png",
+          "bytes": 101424,
+          "sha256": "6069b6fa189b9d95ac4d947b95ebeff3ca861e2821a15c0d89fbcf8ce3953e38"
+        },
+        {
+          "path": "res2d/mover_lift_down.png",
+          "bytes": 82364,
+          "sha256": "4611f5889248fd42779ca0db7a6e1a044a99d1d3b78de6b79826534076d39915"
+        },
+        {
+          "path": "res2d/mover_lift_up.png",
+          "bytes": 137534,
+          "sha256": "9b17693eb6c00389c218284eebde4f3e9dcfba2dd26cf7b1081cc1f4eff2abb1"
+        },
+        {
+          "path": "res2d/mover_walk_down.png",
+          "bytes": 104249,
+          "sha256": "f3992ba7ced0359d1c7c69f0e3ba4d68a6635ad50459d5a28002b8690b14de9e"
+        },
+        {
+          "path": "res2d/mover_walk_up.png",
+          "bytes": 175762,
+          "sha256": "d8f240ca2aac5cbef7f3dc6454bd564f2ab56310ed6a90c89409f2a996c3c536"
+        },
+        {
+          "path": "res2d/packbox.png",
+          "bytes": 47302,
+          "sha256": "e897b8db10c6b3992af790379bf22dfae947ea21e930ff9155d8cdbcda7ab524"
+        },
+        {
+          "path": "res2d/packbox_tag.png",
+          "bytes": 8610,
+          "sha256": "2d27179716dc371b4263ef81df17ccd98c974c9a628924f683829e82cc5e8854"
+        },
+        {
+          "path": "res2d/room.png",
+          "bytes": 1784446,
+          "sha256": "a3b4936a3b4563e3f6abae9fd13a1ed55e8997cc0970c3f14eed8f2655bea2d5"
+        },
+        {
+          "path": "res2d/truck.png",
+          "bytes": 465494,
+          "sha256": "f1237be8cae82e671e5e3d1c449434e632d1b0f117cd26a9f2f46f1d3da10830"
+        },
+        {
+          "path": "res2d/truck_tailgate.png",
+          "bytes": 87150,
+          "sha256": "524653e929b7a07db8563acd13f45dbabe9c5770a7ca826d65b272dc9f72bf61"
+        },
+        {
+          "path": "resources/layaAir.png",
+          "bytes": 7731,
+          "sha256": "ef747ba1544684249c7b6127a4b30aad5b86491490251f3dc832e083f4ddd8e0"
+        },
+        {
+          "path": "Scene.ls",
+          "bytes": 148,
+          "sha256": "6a7afbcff770e82d6634924056d7aa9ea9e5d4cf915131a9f201aa04a6ca82a3"
+        },
+        {
+          "path": "splash.png",
+          "bytes": 5851,
+          "sha256": "62a8e8b2f2c090f754c0d1099fee3574632cacb473b182b3381e7404d29fdd57"
+        }
+      ]
+    },
+    "ruanruan-2d/preview-2d": {
+      "path": "ruanruan-2d/preview-2d/out-web",
+      "file_count": 30,
+      "total_bytes": 2998103,
+      "files": [
+        {
+          "path": "fileconfig.json",
+          "bytes": 231,
+          "sha256": "4c93f00027624582ec648c2e1735f416ef66c28306c850ee1050f0133d353814"
+        },
+        {
+          "path": "index.html",
+          "bytes": 5691,
+          "sha256": "9d1de4feb774c96b37cda07419062846a3190d3b61d6039ec160b4effcae163d"
+        },
+        {
+          "path": "js/bundle.js",
+          "bytes": 56413,
+          "sha256": "818ba69bb33901a1917cc52dddbd1b85c272bfe5ffb8291ba73854cb5983e04e"
+        },
+        {
+          "path": "js/index.js",
+          "bytes": 4527,
+          "sha256": "a3c31a808baa2df8cf253a8810ff64619f0db4717146b954f26c3599cc8de231"
+        },
+        {
+          "path": "libs/laya.core.js",
+          "bytes": 875162,
+          "sha256": "3e05ab66ec685314acab58e2883bdc19b06f5f89b3d64b432f0347e3fcef101a"
+        },
+        {
+          "path": "libs/laya.webgl_2D.js",
+          "bytes": 280752,
+          "sha256": "af59f6ea14925199dc6508512373f6558e7c30b508a3d8aefb4f94567be05425"
+        },
+        {
+          "path": "res2d/files.json",
+          "bytes": 384,
+          "sha256": "db86b4d4c4a6fe212717da6dbfc24a5d24ff5b439d2d9906cf0544abb05d843b"
+        },
+        {
+          "path": "res2d/furn_blue.png",
+          "bytes": 22069,
+          "sha256": "f27476f056a3b052df00eb652d9a48bfd17657b6ac755114e93a23cea7a39d14"
+        },
+        {
+          "path": "res2d/furn_green.png",
+          "bytes": 26297,
+          "sha256": "032b6b7933e45d4ea115eacd1aee03c2fc9ef2b3b827355fbe59a82197879dc2"
+        },
+        {
+          "path": "res2d/furn_red.png",
+          "bytes": 30747,
+          "sha256": "0c4efe470a3807b9855fda8ced8b915355325fa6c5a5061aedd8f45c0b5b102f"
+        },
+        {
+          "path": "res2d/furn_yellow.png",
+          "bytes": 29343,
+          "sha256": "0d0d3af3765b03a2c601ead83f904149515b848aadebfd7c71476a47d4e3564c"
+        },
+        {
+          "path": "res2d/layout.json",
+          "bytes": 4964,
+          "sha256": "156c03cd6efd9aefde5529754fc06b78543031be3944b1899309c79f56e8e119"
+        },
+        {
+          "path": "res2d/mover_carry_walk_down.png",
+          "bytes": 105244,
+          "sha256": "12c377e10357dd60faad4ead51fc6ab933b2e49b30d90bccb4429c6176e1ae14"
+        },
+        {
+          "path": "res2d/mover_carry_walk_up.png",
+          "bytes": 164334,
+          "sha256": "e2118de16e31b16886d37aeedcdca0d6ca945f075bced4e9f83c0821f97ce6b3"
+        },
+        {
+          "path": "res2d/mover_drop_down.png",
+          "bytes": 82498,
+          "sha256": "3bcfb02e7b6fe491927ace0f6d1dbce299c11c1f2d4a31b2a84346c914d8c027"
+        },
+        {
+          "path": "res2d/mover_drop_up.png",
+          "bytes": 136924,
+          "sha256": "47f0bf3cc794bd0e08dafaef466026496a212520ccd973ace228656c6949a9b9"
+        },
+        {
+          "path": "res2d/mover_idle_down.png",
+          "bytes": 61380,
+          "sha256": "58d81fc303aae84c6eb8f170cb827f6612cec3f110ce63aad20729d688aaab81"
+        },
+        {
+          "path": "res2d/mover_idle_up.png",
+          "bytes": 101424,
+          "sha256": "6069b6fa189b9d95ac4d947b95ebeff3ca861e2821a15c0d89fbcf8ce3953e38"
+        },
+        {
+          "path": "res2d/mover_lift_down.png",
+          "bytes": 82364,
+          "sha256": "4611f5889248fd42779ca0db7a6e1a044a99d1d3b78de6b79826534076d39915"
+        },
+        {
+          "path": "res2d/mover_lift_up.png",
+          "bytes": 137534,
+          "sha256": "9b17693eb6c00389c218284eebde4f3e9dcfba2dd26cf7b1081cc1f4eff2abb1"
+        },
+        {
+          "path": "res2d/mover_walk_down.png",
+          "bytes": 104249,
+          "sha256": "f3992ba7ced0359d1c7c69f0e3ba4d68a6635ad50459d5a28002b8690b14de9e"
+        },
+        {
+          "path": "res2d/mover_walk_up.png",
+          "bytes": 175762,
+          "sha256": "d8f240ca2aac5cbef7f3dc6454bd564f2ab56310ed6a90c89409f2a996c3c536"
+        },
+        {
+          "path": "res2d/packbox.png",
+          "bytes": 20312,
+          "sha256": "af838d829d6f395d45cfe1e8f5f7f0306e207d83b417b090efbe2474b1588768"
+        },
+        {
+          "path": "res2d/packbox_tag.png",
+          "bytes": 576,
+          "sha256": "e5a7574f44964603e6063b64fef9305200378aa73a84a8058c9898b132064fee"
+        },
+        {
+          "path": "res2d/room.png",
+          "bytes": 459565,
+          "sha256": "1e266d98084edab3bcb0da7ccb2b33425ea322d33c5bb6e630eee40e8488ddbf"
+        },
+        {
+          "path": "res2d/truck.png",
+          "bytes": 14448,
+          "sha256": "21cfa5c72ecc631fa9e663cc658c9644ef43e8707ecf60ea2eee6c2bc2ba343d"
+        },
+        {
+          "path": "res2d/truck_tailgate.png",
+          "bytes": 1179,
+          "sha256": "ccf79780617756e3b36bbbea6f371502ee54246d417b7111b637a3cca3300331"
+        },
+        {
+          "path": "resources/layaAir.png",
+          "bytes": 7731,
+          "sha256": "ef747ba1544684249c7b6127a4b30aad5b86491490251f3dc832e083f4ddd8e0"
+        },
+        {
+          "path": "Scene.ls",
+          "bytes": 148,
+          "sha256": "6a7afbcff770e82d6634924056d7aa9ea9e5d4cf915131a9f201aa04a6ca82a3"
+        },
+        {
+          "path": "splash.png",
+          "bytes": 5851,
+          "sha256": "62a8e8b2f2c090f754c0d1099fee3574632cacb473b182b3381e7404d29fdd57"
+        }
+      ]
+    }
+  },
+  "png_sets": {
+    "clear-room-2d/current": {
+      "path": "clear-room-2d/out-web/res2d",
+      "image_count": 19,
+      "file_bytes": 3812105,
+      "rgba8_decoded_bytes": 27095256,
+      "rgba8_full_mip_chain_bytes": 36114616,
+      "images": [
+        {
+          "name": "furn_blue.png",
+          "file_bytes": 48325,
+          "sha256": "9c83cea0a82f91acc50d91882be0d7913de6e8e0a3cdfd6a9011c4422206afd6",
+          "width": 218,
+          "height": 288,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 251136,
+          "rgba8_decoded_bytes": 251136,
+          "rgba8_full_mip_chain_bytes": 334572
+        },
+        {
+          "name": "furn_green.png",
+          "file_bytes": 61074,
+          "sha256": "87a2f62943b9c260632a0a9400c60d071ecf35c4df8ea682612a2255aef6972b",
+          "width": 283,
+          "height": 286,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 323752,
+          "rgba8_decoded_bytes": 323752,
+          "rgba8_full_mip_chain_bytes": 430680
+        },
+        {
+          "name": "furn_red.png",
+          "file_bytes": 78949,
+          "sha256": "2270edee2c05990018eb3c661627498903de0dfab5559be59aacdb54424a74db",
+          "width": 353,
+          "height": 334,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 471608,
+          "rgba8_decoded_bytes": 471608,
+          "rgba8_full_mip_chain_bytes": 627928
+        },
+        {
+          "name": "furn_yellow.png",
+          "file_bytes": 79042,
+          "sha256": "1c3e90fe5746cf486742a0ba3c1e5fb01ce09e773fb019dfa254d78a53e19fda",
+          "width": 346,
+          "height": 326,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 451184,
+          "rgba8_decoded_bytes": 451184,
+          "rgba8_full_mip_chain_bytes": 600924
+        },
+        {
+          "name": "mover_carry_walk_down.png",
+          "file_bytes": 105244,
+          "sha256": "12c377e10357dd60faad4ead51fc6ab933b2e49b30d90bccb4429c6176e1ae14",
+          "width": 960,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1044480,
+          "rgba8_decoded_bytes": 1044480,
+          "rgba8_full_mip_chain_bytes": 1392552
+        },
+        {
+          "name": "mover_carry_walk_up.png",
+          "file_bytes": 164334,
+          "sha256": "e2118de16e31b16886d37aeedcdca0d6ca945f075bced4e9f83c0821f97ce6b3",
+          "width": 1440,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2027520,
+          "rgba8_decoded_bytes": 2027520,
+          "rgba8_full_mip_chain_bytes": 2703260
+        },
+        {
+          "name": "mover_drop_down.png",
+          "file_bytes": 82498,
+          "sha256": "3bcfb02e7b6fe491927ace0f6d1dbce299c11c1f2d4a31b2a84346c914d8c027",
+          "width": 640,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 696320,
+          "rgba8_decoded_bytes": 696320,
+          "rgba8_full_mip_chain_bytes": 928372
+        },
+        {
+          "name": "mover_drop_up.png",
+          "file_bytes": 136924,
+          "sha256": "47f0bf3cc794bd0e08dafaef466026496a212520ccd973ace228656c6949a9b9",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "mover_idle_down.png",
+          "file_bytes": 61380,
+          "sha256": "58d81fc303aae84c6eb8f170cb827f6612cec3f110ce63aad20729d688aaab81",
+          "width": 640,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 696320,
+          "rgba8_decoded_bytes": 696320,
+          "rgba8_full_mip_chain_bytes": 928372
+        },
+        {
+          "name": "mover_idle_up.png",
+          "file_bytes": 101424,
+          "sha256": "6069b6fa189b9d95ac4d947b95ebeff3ca861e2821a15c0d89fbcf8ce3953e38",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "mover_lift_down.png",
+          "file_bytes": 82364,
+          "sha256": "4611f5889248fd42779ca0db7a6e1a044a99d1d3b78de6b79826534076d39915",
+          "width": 640,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 696320,
+          "rgba8_decoded_bytes": 696320,
+          "rgba8_full_mip_chain_bytes": 928372
+        },
+        {
+          "name": "mover_lift_up.png",
+          "file_bytes": 137534,
+          "sha256": "9b17693eb6c00389c218284eebde4f3e9dcfba2dd26cf7b1081cc1f4eff2abb1",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "mover_walk_down.png",
+          "file_bytes": 104249,
+          "sha256": "f3992ba7ced0359d1c7c69f0e3ba4d68a6635ad50459d5a28002b8690b14de9e",
+          "width": 960,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1044480,
+          "rgba8_decoded_bytes": 1044480,
+          "rgba8_full_mip_chain_bytes": 1392552
+        },
+        {
+          "name": "mover_walk_up.png",
+          "file_bytes": 175762,
+          "sha256": "d8f240ca2aac5cbef7f3dc6454bd564f2ab56310ed6a90c89409f2a996c3c536",
+          "width": 1440,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2027520,
+          "rgba8_decoded_bytes": 2027520,
+          "rgba8_full_mip_chain_bytes": 2703260
+        },
+        {
+          "name": "packbox.png",
+          "file_bytes": 47302,
+          "sha256": "e897b8db10c6b3992af790379bf22dfae947ea21e930ff9155d8cdbcda7ab524",
+          "width": 247,
+          "height": 241,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 238108,
+          "rgba8_decoded_bytes": 238108,
+          "rgba8_full_mip_chain_bytes": 316524
+        },
+        {
+          "name": "packbox_tag.png",
+          "file_bytes": 8610,
+          "sha256": "2d27179716dc371b4263ef81df17ccd98c974c9a628924f683829e82cc5e8854",
+          "width": 247,
+          "height": 241,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 238108,
+          "rgba8_decoded_bytes": 238108,
+          "rgba8_full_mip_chain_bytes": 316524
+        },
+        {
+          "name": "room.png",
+          "file_bytes": 1784446,
+          "sha256": "a3b4936a3b4563e3f6abae9fd13a1ed55e8997cc0970c3f14eed8f2655bea2d5",
+          "width": 1520,
+          "height": 1290,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 7843200,
+          "rgba8_decoded_bytes": 7843200,
+          "rgba8_full_mip_chain_bytes": 10456120
+        },
+        {
+          "name": "truck.png",
+          "file_bytes": 465494,
+          "sha256": "f1237be8cae82e671e5e3d1c449434e632d1b0f117cd26a9f2f46f1d3da10830",
+          "width": 1330,
+          "height": 469,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2495080,
+          "rgba8_decoded_bytes": 2495080,
+          "rgba8_full_mip_chain_bytes": 3324044
+        },
+        {
+          "name": "truck_tailgate.png",
+          "file_bytes": 87150,
+          "sha256": "524653e929b7a07db8563acd13f45dbabe9c5770a7ca826d65b272dc9f72bf61",
+          "width": 1330,
+          "height": 469,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2495080,
+          "rgba8_decoded_bytes": 2495080,
+          "rgba8_full_mip_chain_bytes": 3324044
+        }
+      ]
+    },
+    "ruanruan-2d/preview": {
+      "path": "ruanruan-2d/preview-2d/out-web/res2d",
+      "image_count": 19,
+      "file_bytes": 1756249,
+      "rgba8_decoded_bytes": 28601896,
+      "rgba8_full_mip_chain_bytes": 38126444,
+      "images": [
+        {
+          "name": "furn_blue.png",
+          "file_bytes": 22069,
+          "sha256": "f27476f056a3b052df00eb652d9a48bfd17657b6ac755114e93a23cea7a39d14",
+          "width": 218,
+          "height": 288,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 62784,
+          "rgba8_decoded_bytes": 251136,
+          "rgba8_full_mip_chain_bytes": 334572
+        },
+        {
+          "name": "furn_green.png",
+          "file_bytes": 26297,
+          "sha256": "032b6b7933e45d4ea115eacd1aee03c2fc9ef2b3b827355fbe59a82197879dc2",
+          "width": 283,
+          "height": 286,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 80938,
+          "rgba8_decoded_bytes": 323752,
+          "rgba8_full_mip_chain_bytes": 430680
+        },
+        {
+          "name": "furn_red.png",
+          "file_bytes": 30747,
+          "sha256": "0c4efe470a3807b9855fda8ced8b915355325fa6c5a5061aedd8f45c0b5b102f",
+          "width": 353,
+          "height": 334,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 117902,
+          "rgba8_decoded_bytes": 471608,
+          "rgba8_full_mip_chain_bytes": 627928
+        },
+        {
+          "name": "furn_yellow.png",
+          "file_bytes": 29343,
+          "sha256": "0d0d3af3765b03a2c601ead83f904149515b848aadebfd7c71476a47d4e3564c",
+          "width": 346,
+          "height": 326,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 112796,
+          "rgba8_decoded_bytes": 451184,
+          "rgba8_full_mip_chain_bytes": 600924
+        },
+        {
+          "name": "mover_carry_walk_down.png",
+          "file_bytes": 105244,
+          "sha256": "12c377e10357dd60faad4ead51fc6ab933b2e49b30d90bccb4429c6176e1ae14",
+          "width": 960,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1044480,
+          "rgba8_decoded_bytes": 1044480,
+          "rgba8_full_mip_chain_bytes": 1392552
+        },
+        {
+          "name": "mover_carry_walk_up.png",
+          "file_bytes": 164334,
+          "sha256": "e2118de16e31b16886d37aeedcdca0d6ca945f075bced4e9f83c0821f97ce6b3",
+          "width": 1440,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2027520,
+          "rgba8_decoded_bytes": 2027520,
+          "rgba8_full_mip_chain_bytes": 2703260
+        },
+        {
+          "name": "mover_drop_down.png",
+          "file_bytes": 82498,
+          "sha256": "3bcfb02e7b6fe491927ace0f6d1dbce299c11c1f2d4a31b2a84346c914d8c027",
+          "width": 640,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 696320,
+          "rgba8_decoded_bytes": 696320,
+          "rgba8_full_mip_chain_bytes": 928372
+        },
+        {
+          "name": "mover_drop_up.png",
+          "file_bytes": 136924,
+          "sha256": "47f0bf3cc794bd0e08dafaef466026496a212520ccd973ace228656c6949a9b9",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "mover_idle_down.png",
+          "file_bytes": 61380,
+          "sha256": "58d81fc303aae84c6eb8f170cb827f6612cec3f110ce63aad20729d688aaab81",
+          "width": 640,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 696320,
+          "rgba8_decoded_bytes": 696320,
+          "rgba8_full_mip_chain_bytes": 928372
+        },
+        {
+          "name": "mover_idle_up.png",
+          "file_bytes": 101424,
+          "sha256": "6069b6fa189b9d95ac4d947b95ebeff3ca861e2821a15c0d89fbcf8ce3953e38",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "mover_lift_down.png",
+          "file_bytes": 82364,
+          "sha256": "4611f5889248fd42779ca0db7a6e1a044a99d1d3b78de6b79826534076d39915",
+          "width": 640,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 696320,
+          "rgba8_decoded_bytes": 696320,
+          "rgba8_full_mip_chain_bytes": 928372
+        },
+        {
+          "name": "mover_lift_up.png",
+          "file_bytes": 137534,
+          "sha256": "9b17693eb6c00389c218284eebde4f3e9dcfba2dd26cf7b1081cc1f4eff2abb1",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "mover_walk_down.png",
+          "file_bytes": 104249,
+          "sha256": "f3992ba7ced0359d1c7c69f0e3ba4d68a6635ad50459d5a28002b8690b14de9e",
+          "width": 960,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1044480,
+          "rgba8_decoded_bytes": 1044480,
+          "rgba8_full_mip_chain_bytes": 1392552
+        },
+        {
+          "name": "mover_walk_up.png",
+          "file_bytes": 175762,
+          "sha256": "d8f240ca2aac5cbef7f3dc6454bd564f2ab56310ed6a90c89409f2a996c3c536",
+          "width": 1440,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2027520,
+          "rgba8_decoded_bytes": 2027520,
+          "rgba8_full_mip_chain_bytes": 2703260
+        },
+        {
+          "name": "packbox.png",
+          "file_bytes": 20312,
+          "sha256": "af838d829d6f395d45cfe1e8f5f7f0306e207d83b417b090efbe2474b1588768",
+          "width": 247,
+          "height": 241,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 59527,
+          "rgba8_decoded_bytes": 238108,
+          "rgba8_full_mip_chain_bytes": 316524
+        },
+        {
+          "name": "packbox_tag.png",
+          "file_bytes": 576,
+          "sha256": "e5a7574f44964603e6063b64fef9305200378aa73a84a8058c9898b132064fee",
+          "width": 247,
+          "height": 241,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 59527,
+          "rgba8_decoded_bytes": 238108,
+          "rgba8_full_mip_chain_bytes": 316524
+        },
+        {
+          "name": "room.png",
+          "file_bytes": 459565,
+          "sha256": "1e266d98084edab3bcb0da7ccb2b33425ea322d33c5bb6e630eee40e8488ddbf",
+          "width": 1500,
+          "height": 1430,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 2145000,
+          "rgba8_decoded_bytes": 8580000,
+          "rgba8_full_mip_chain_bytes": 11437476
+        },
+        {
+          "name": "truck.png",
+          "file_bytes": 14448,
+          "sha256": "21cfa5c72ecc631fa9e663cc658c9644ef43e8707ecf60ea2eee6c2bc2ba343d",
+          "width": 1440,
+          "height": 500,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 720000,
+          "rgba8_decoded_bytes": 2880000,
+          "rgba8_full_mip_chain_bytes": 3839280
+        },
+        {
+          "name": "truck_tailgate.png",
+          "file_bytes": 1179,
+          "sha256": "ccf79780617756e3b36bbbea6f371502ee54246d417b7111b637a3cca3300331",
+          "width": 1440,
+          "height": 500,
+          "bit_depth": 4,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 720000,
+          "rgba8_decoded_bytes": 2880000,
+          "rgba8_full_mip_chain_bytes": 3839280
+        }
+      ]
+    },
+    "ruanruan-2d/game": {
+      "path": "ruanruan-2d/game",
+      "image_count": 19,
+      "file_bytes": 2089749,
+      "rgba8_decoded_bytes": 32534056,
+      "rgba8_full_mip_chain_bytes": 43369260,
+      "images": [
+        {
+          "name": "furn_blue.png",
+          "file_bytes": 22069,
+          "sha256": "f27476f056a3b052df00eb652d9a48bfd17657b6ac755114e93a23cea7a39d14",
+          "width": 218,
+          "height": 288,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 62784,
+          "rgba8_decoded_bytes": 251136,
+          "rgba8_full_mip_chain_bytes": 334572
+        },
+        {
+          "name": "furn_green.png",
+          "file_bytes": 26297,
+          "sha256": "032b6b7933e45d4ea115eacd1aee03c2fc9ef2b3b827355fbe59a82197879dc2",
+          "width": 283,
+          "height": 286,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 80938,
+          "rgba8_decoded_bytes": 323752,
+          "rgba8_full_mip_chain_bytes": 430680
+        },
+        {
+          "name": "furn_red.png",
+          "file_bytes": 30747,
+          "sha256": "0c4efe470a3807b9855fda8ced8b915355325fa6c5a5061aedd8f45c0b5b102f",
+          "width": 353,
+          "height": 334,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 117902,
+          "rgba8_decoded_bytes": 471608,
+          "rgba8_full_mip_chain_bytes": 627928
+        },
+        {
+          "name": "furn_yellow.png",
+          "file_bytes": 29343,
+          "sha256": "0d0d3af3765b03a2c601ead83f904149515b848aadebfd7c71476a47d4e3564c",
+          "width": 346,
+          "height": 326,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 112796,
+          "rgba8_decoded_bytes": 451184,
+          "rgba8_full_mip_chain_bytes": 600924
+        },
+        {
+          "name": "mover_carry_walk_down.png",
+          "file_bytes": 185819,
+          "sha256": "edb9af5c630754e36363cf5732e0e275694b8b33cd6ccf6983111b0ef3339a30",
+          "width": 1440,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2027520,
+          "rgba8_decoded_bytes": 2027520,
+          "rgba8_full_mip_chain_bytes": 2703260
+        },
+        {
+          "name": "mover_carry_walk_up.png",
+          "file_bytes": 164066,
+          "sha256": "86c4a7ce08061f68aa2fee3dfc62a2523569818dc875d19dc0a10fd3ff500f81",
+          "width": 1440,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2027520,
+          "rgba8_decoded_bytes": 2027520,
+          "rgba8_full_mip_chain_bytes": 2703260
+        },
+        {
+          "name": "mover_drop_down.png",
+          "file_bytes": 147153,
+          "sha256": "1ced569c01189ba776a4041d24e02d58bc35ec9105d9de5f312fe2141ec23c23",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "mover_drop_up.png",
+          "file_bytes": 136338,
+          "sha256": "0668a35ed9584e78809c37f7dda72279aa4b4c748f1f7411e0a44416f551e5ff",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "mover_idle_down.png",
+          "file_bytes": 107783,
+          "sha256": "f2850841f8390954273b73a32eff8b0671ee1229628b365e70a145797b59afc6",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "mover_idle_up.png",
+          "file_bytes": 100945,
+          "sha256": "7ef38d65cf66b5d5e69dfc63f07e9baaad235fca50fa2b8f2d616ff5b57987f1",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "mover_lift_down.png",
+          "file_bytes": 147223,
+          "sha256": "2012d047ac98a34f9626e66a9a2b0b3e804ae8b24b7a72d721c11ab959c848f4",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "mover_lift_up.png",
+          "file_bytes": 137498,
+          "sha256": "06e42966bb3f97d4e9baa60d6e197e74b515cc67df137290f5b58f2b98e6580b",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "mover_walk_down.png",
+          "file_bytes": 183620,
+          "sha256": "b57d07270eacd146378b658e103674f53a637a6c46b839a044b9185cd6dfa1bc",
+          "width": 1440,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2027520,
+          "rgba8_decoded_bytes": 2027520,
+          "rgba8_full_mip_chain_bytes": 2703260
+        },
+        {
+          "name": "mover_walk_up.png",
+          "file_bytes": 174768,
+          "sha256": "0c7a73c4605b3a459f23470833cb443c4dd69a148c696bbefeba2b5965baa8af",
+          "width": 1440,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2027520,
+          "rgba8_decoded_bytes": 2027520,
+          "rgba8_full_mip_chain_bytes": 2703260
+        },
+        {
+          "name": "packbox.png",
+          "file_bytes": 20312,
+          "sha256": "af838d829d6f395d45cfe1e8f5f7f0306e207d83b417b090efbe2474b1588768",
+          "width": 247,
+          "height": 241,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 59527,
+          "rgba8_decoded_bytes": 238108,
+          "rgba8_full_mip_chain_bytes": 316524
+        },
+        {
+          "name": "packbox_tag.png",
+          "file_bytes": 576,
+          "sha256": "e5a7574f44964603e6063b64fef9305200378aa73a84a8058c9898b132064fee",
+          "width": 247,
+          "height": 241,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 59527,
+          "rgba8_decoded_bytes": 238108,
+          "rgba8_full_mip_chain_bytes": 316524
+        },
+        {
+          "name": "room.png",
+          "file_bytes": 459565,
+          "sha256": "1e266d98084edab3bcb0da7ccb2b33425ea322d33c5bb6e630eee40e8488ddbf",
+          "width": 1500,
+          "height": 1430,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 2145000,
+          "rgba8_decoded_bytes": 8580000,
+          "rgba8_full_mip_chain_bytes": 11437476
+        },
+        {
+          "name": "truck.png",
+          "file_bytes": 14448,
+          "sha256": "21cfa5c72ecc631fa9e663cc658c9644ef43e8707ecf60ea2eee6c2bc2ba343d",
+          "width": 1440,
+          "height": 500,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 720000,
+          "rgba8_decoded_bytes": 2880000,
+          "rgba8_full_mip_chain_bytes": 3839280
+        },
+        {
+          "name": "truck_tailgate.png",
+          "file_bytes": 1179,
+          "sha256": "ccf79780617756e3b36bbbea6f371502ee54246d417b7111b637a3cca3300331",
+          "width": 1440,
+          "height": 500,
+          "bit_depth": 4,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 720000,
+          "rgba8_decoded_bytes": 2880000,
+          "rgba8_full_mip_chain_bytes": 3839280
+        }
+      ]
+    },
+    "clear-room/all_build_png": {
+      "path": "clear-room/out-web",
+      "image_count": 3,
+      "file_bytes": 336343,
+      "rgba8_decoded_bytes": 1881904,
+      "rgba8_full_mip_chain_bytes": 2506256,
+      "images": [
+        {
+          "name": "internal/UI/comp.png",
+          "file_bytes": 322761,
+          "sha256": "0272e363b1506c4b8c36d93d0bb646d39edc356556fe484dc177deb59360816c",
+          "width": 660,
+          "height": 469,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1238160,
+          "rgba8_decoded_bytes": 1238160,
+          "rgba8_full_mip_chain_bytes": 1649512
+        },
+        {
+          "name": "resources/layaAir.png",
+          "file_bytes": 7731,
+          "sha256": "ef747ba1544684249c7b6127a4b30aad5b86491490251f3dc832e083f4ddd8e0",
+          "width": 600,
+          "height": 159,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 95400,
+          "rgba8_decoded_bytes": 381600,
+          "rgba8_full_mip_chain_bytes": 507220
+        },
+        {
+          "name": "splash.png",
+          "file_bytes": 5851,
+          "sha256": "62a8e8b2f2c090f754c0d1099fee3574632cacb473b182b3381e7404d29fdd57",
+          "width": 256,
+          "height": 256,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 65536,
+          "rgba8_decoded_bytes": 262144,
+          "rgba8_full_mip_chain_bytes": 349524
+        }
+      ]
+    },
+    "clear-room-2d/all_build_png": {
+      "path": "clear-room-2d/out-web",
+      "image_count": 21,
+      "file_bytes": 3825687,
+      "rgba8_decoded_bytes": 27739000,
+      "rgba8_full_mip_chain_bytes": 36971360,
+      "images": [
+        {
+          "name": "res2d/furn_blue.png",
+          "file_bytes": 48325,
+          "sha256": "9c83cea0a82f91acc50d91882be0d7913de6e8e0a3cdfd6a9011c4422206afd6",
+          "width": 218,
+          "height": 288,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 251136,
+          "rgba8_decoded_bytes": 251136,
+          "rgba8_full_mip_chain_bytes": 334572
+        },
+        {
+          "name": "res2d/furn_green.png",
+          "file_bytes": 61074,
+          "sha256": "87a2f62943b9c260632a0a9400c60d071ecf35c4df8ea682612a2255aef6972b",
+          "width": 283,
+          "height": 286,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 323752,
+          "rgba8_decoded_bytes": 323752,
+          "rgba8_full_mip_chain_bytes": 430680
+        },
+        {
+          "name": "res2d/furn_red.png",
+          "file_bytes": 78949,
+          "sha256": "2270edee2c05990018eb3c661627498903de0dfab5559be59aacdb54424a74db",
+          "width": 353,
+          "height": 334,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 471608,
+          "rgba8_decoded_bytes": 471608,
+          "rgba8_full_mip_chain_bytes": 627928
+        },
+        {
+          "name": "res2d/furn_yellow.png",
+          "file_bytes": 79042,
+          "sha256": "1c3e90fe5746cf486742a0ba3c1e5fb01ce09e773fb019dfa254d78a53e19fda",
+          "width": 346,
+          "height": 326,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 451184,
+          "rgba8_decoded_bytes": 451184,
+          "rgba8_full_mip_chain_bytes": 600924
+        },
+        {
+          "name": "res2d/mover_carry_walk_down.png",
+          "file_bytes": 105244,
+          "sha256": "12c377e10357dd60faad4ead51fc6ab933b2e49b30d90bccb4429c6176e1ae14",
+          "width": 960,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1044480,
+          "rgba8_decoded_bytes": 1044480,
+          "rgba8_full_mip_chain_bytes": 1392552
+        },
+        {
+          "name": "res2d/mover_carry_walk_up.png",
+          "file_bytes": 164334,
+          "sha256": "e2118de16e31b16886d37aeedcdca0d6ca945f075bced4e9f83c0821f97ce6b3",
+          "width": 1440,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2027520,
+          "rgba8_decoded_bytes": 2027520,
+          "rgba8_full_mip_chain_bytes": 2703260
+        },
+        {
+          "name": "res2d/mover_drop_down.png",
+          "file_bytes": 82498,
+          "sha256": "3bcfb02e7b6fe491927ace0f6d1dbce299c11c1f2d4a31b2a84346c914d8c027",
+          "width": 640,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 696320,
+          "rgba8_decoded_bytes": 696320,
+          "rgba8_full_mip_chain_bytes": 928372
+        },
+        {
+          "name": "res2d/mover_drop_up.png",
+          "file_bytes": 136924,
+          "sha256": "47f0bf3cc794bd0e08dafaef466026496a212520ccd973ace228656c6949a9b9",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "res2d/mover_idle_down.png",
+          "file_bytes": 61380,
+          "sha256": "58d81fc303aae84c6eb8f170cb827f6612cec3f110ce63aad20729d688aaab81",
+          "width": 640,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 696320,
+          "rgba8_decoded_bytes": 696320,
+          "rgba8_full_mip_chain_bytes": 928372
+        },
+        {
+          "name": "res2d/mover_idle_up.png",
+          "file_bytes": 101424,
+          "sha256": "6069b6fa189b9d95ac4d947b95ebeff3ca861e2821a15c0d89fbcf8ce3953e38",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "res2d/mover_lift_down.png",
+          "file_bytes": 82364,
+          "sha256": "4611f5889248fd42779ca0db7a6e1a044a99d1d3b78de6b79826534076d39915",
+          "width": 640,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 696320,
+          "rgba8_decoded_bytes": 696320,
+          "rgba8_full_mip_chain_bytes": 928372
+        },
+        {
+          "name": "res2d/mover_lift_up.png",
+          "file_bytes": 137534,
+          "sha256": "9b17693eb6c00389c218284eebde4f3e9dcfba2dd26cf7b1081cc1f4eff2abb1",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "res2d/mover_walk_down.png",
+          "file_bytes": 104249,
+          "sha256": "f3992ba7ced0359d1c7c69f0e3ba4d68a6635ad50459d5a28002b8690b14de9e",
+          "width": 960,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1044480,
+          "rgba8_decoded_bytes": 1044480,
+          "rgba8_full_mip_chain_bytes": 1392552
+        },
+        {
+          "name": "res2d/mover_walk_up.png",
+          "file_bytes": 175762,
+          "sha256": "d8f240ca2aac5cbef7f3dc6454bd564f2ab56310ed6a90c89409f2a996c3c536",
+          "width": 1440,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2027520,
+          "rgba8_decoded_bytes": 2027520,
+          "rgba8_full_mip_chain_bytes": 2703260
+        },
+        {
+          "name": "res2d/packbox.png",
+          "file_bytes": 47302,
+          "sha256": "e897b8db10c6b3992af790379bf22dfae947ea21e930ff9155d8cdbcda7ab524",
+          "width": 247,
+          "height": 241,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 238108,
+          "rgba8_decoded_bytes": 238108,
+          "rgba8_full_mip_chain_bytes": 316524
+        },
+        {
+          "name": "res2d/packbox_tag.png",
+          "file_bytes": 8610,
+          "sha256": "2d27179716dc371b4263ef81df17ccd98c974c9a628924f683829e82cc5e8854",
+          "width": 247,
+          "height": 241,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 238108,
+          "rgba8_decoded_bytes": 238108,
+          "rgba8_full_mip_chain_bytes": 316524
+        },
+        {
+          "name": "res2d/room.png",
+          "file_bytes": 1784446,
+          "sha256": "a3b4936a3b4563e3f6abae9fd13a1ed55e8997cc0970c3f14eed8f2655bea2d5",
+          "width": 1520,
+          "height": 1290,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 7843200,
+          "rgba8_decoded_bytes": 7843200,
+          "rgba8_full_mip_chain_bytes": 10456120
+        },
+        {
+          "name": "res2d/truck.png",
+          "file_bytes": 465494,
+          "sha256": "f1237be8cae82e671e5e3d1c449434e632d1b0f117cd26a9f2f46f1d3da10830",
+          "width": 1330,
+          "height": 469,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2495080,
+          "rgba8_decoded_bytes": 2495080,
+          "rgba8_full_mip_chain_bytes": 3324044
+        },
+        {
+          "name": "res2d/truck_tailgate.png",
+          "file_bytes": 87150,
+          "sha256": "524653e929b7a07db8563acd13f45dbabe9c5770a7ca826d65b272dc9f72bf61",
+          "width": 1330,
+          "height": 469,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2495080,
+          "rgba8_decoded_bytes": 2495080,
+          "rgba8_full_mip_chain_bytes": 3324044
+        },
+        {
+          "name": "resources/layaAir.png",
+          "file_bytes": 7731,
+          "sha256": "ef747ba1544684249c7b6127a4b30aad5b86491490251f3dc832e083f4ddd8e0",
+          "width": 600,
+          "height": 159,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 95400,
+          "rgba8_decoded_bytes": 381600,
+          "rgba8_full_mip_chain_bytes": 507220
+        },
+        {
+          "name": "splash.png",
+          "file_bytes": 5851,
+          "sha256": "62a8e8b2f2c090f754c0d1099fee3574632cacb473b182b3381e7404d29fdd57",
+          "width": 256,
+          "height": 256,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 65536,
+          "rgba8_decoded_bytes": 262144,
+          "rgba8_full_mip_chain_bytes": 349524
+        }
+      ]
+    },
+    "ruanruan-2d/preview-2d/all_build_png": {
+      "path": "ruanruan-2d/preview-2d/out-web",
+      "image_count": 21,
+      "file_bytes": 1769831,
+      "rgba8_decoded_bytes": 29245640,
+      "rgba8_full_mip_chain_bytes": 38983188,
+      "images": [
+        {
+          "name": "res2d/furn_blue.png",
+          "file_bytes": 22069,
+          "sha256": "f27476f056a3b052df00eb652d9a48bfd17657b6ac755114e93a23cea7a39d14",
+          "width": 218,
+          "height": 288,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 62784,
+          "rgba8_decoded_bytes": 251136,
+          "rgba8_full_mip_chain_bytes": 334572
+        },
+        {
+          "name": "res2d/furn_green.png",
+          "file_bytes": 26297,
+          "sha256": "032b6b7933e45d4ea115eacd1aee03c2fc9ef2b3b827355fbe59a82197879dc2",
+          "width": 283,
+          "height": 286,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 80938,
+          "rgba8_decoded_bytes": 323752,
+          "rgba8_full_mip_chain_bytes": 430680
+        },
+        {
+          "name": "res2d/furn_red.png",
+          "file_bytes": 30747,
+          "sha256": "0c4efe470a3807b9855fda8ced8b915355325fa6c5a5061aedd8f45c0b5b102f",
+          "width": 353,
+          "height": 334,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 117902,
+          "rgba8_decoded_bytes": 471608,
+          "rgba8_full_mip_chain_bytes": 627928
+        },
+        {
+          "name": "res2d/furn_yellow.png",
+          "file_bytes": 29343,
+          "sha256": "0d0d3af3765b03a2c601ead83f904149515b848aadebfd7c71476a47d4e3564c",
+          "width": 346,
+          "height": 326,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 112796,
+          "rgba8_decoded_bytes": 451184,
+          "rgba8_full_mip_chain_bytes": 600924
+        },
+        {
+          "name": "res2d/mover_carry_walk_down.png",
+          "file_bytes": 105244,
+          "sha256": "12c377e10357dd60faad4ead51fc6ab933b2e49b30d90bccb4429c6176e1ae14",
+          "width": 960,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1044480,
+          "rgba8_decoded_bytes": 1044480,
+          "rgba8_full_mip_chain_bytes": 1392552
+        },
+        {
+          "name": "res2d/mover_carry_walk_up.png",
+          "file_bytes": 164334,
+          "sha256": "e2118de16e31b16886d37aeedcdca0d6ca945f075bced4e9f83c0821f97ce6b3",
+          "width": 1440,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2027520,
+          "rgba8_decoded_bytes": 2027520,
+          "rgba8_full_mip_chain_bytes": 2703260
+        },
+        {
+          "name": "res2d/mover_drop_down.png",
+          "file_bytes": 82498,
+          "sha256": "3bcfb02e7b6fe491927ace0f6d1dbce299c11c1f2d4a31b2a84346c914d8c027",
+          "width": 640,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 696320,
+          "rgba8_decoded_bytes": 696320,
+          "rgba8_full_mip_chain_bytes": 928372
+        },
+        {
+          "name": "res2d/mover_drop_up.png",
+          "file_bytes": 136924,
+          "sha256": "47f0bf3cc794bd0e08dafaef466026496a212520ccd973ace228656c6949a9b9",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "res2d/mover_idle_down.png",
+          "file_bytes": 61380,
+          "sha256": "58d81fc303aae84c6eb8f170cb827f6612cec3f110ce63aad20729d688aaab81",
+          "width": 640,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 696320,
+          "rgba8_decoded_bytes": 696320,
+          "rgba8_full_mip_chain_bytes": 928372
+        },
+        {
+          "name": "res2d/mover_idle_up.png",
+          "file_bytes": 101424,
+          "sha256": "6069b6fa189b9d95ac4d947b95ebeff3ca861e2821a15c0d89fbcf8ce3953e38",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "res2d/mover_lift_down.png",
+          "file_bytes": 82364,
+          "sha256": "4611f5889248fd42779ca0db7a6e1a044a99d1d3b78de6b79826534076d39915",
+          "width": 640,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 696320,
+          "rgba8_decoded_bytes": 696320,
+          "rgba8_full_mip_chain_bytes": 928372
+        },
+        {
+          "name": "res2d/mover_lift_up.png",
+          "file_bytes": 137534,
+          "sha256": "9b17693eb6c00389c218284eebde4f3e9dcfba2dd26cf7b1081cc1f4eff2abb1",
+          "width": 960,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1351680,
+          "rgba8_decoded_bytes": 1351680,
+          "rgba8_full_mip_chain_bytes": 1802172
+        },
+        {
+          "name": "res2d/mover_walk_down.png",
+          "file_bytes": 104249,
+          "sha256": "f3992ba7ced0359d1c7c69f0e3ba4d68a6635ad50459d5a28002b8690b14de9e",
+          "width": 960,
+          "height": 272,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 1044480,
+          "rgba8_decoded_bytes": 1044480,
+          "rgba8_full_mip_chain_bytes": 1392552
+        },
+        {
+          "name": "res2d/mover_walk_up.png",
+          "file_bytes": 175762,
+          "sha256": "d8f240ca2aac5cbef7f3dc6454bd564f2ab56310ed6a90c89409f2a996c3c536",
+          "width": 1440,
+          "height": 352,
+          "bit_depth": 8,
+          "png_color_type": 6,
+          "native_mode": "RGBA",
+          "native_decoded_bytes": 2027520,
+          "rgba8_decoded_bytes": 2027520,
+          "rgba8_full_mip_chain_bytes": 2703260
+        },
+        {
+          "name": "res2d/packbox.png",
+          "file_bytes": 20312,
+          "sha256": "af838d829d6f395d45cfe1e8f5f7f0306e207d83b417b090efbe2474b1588768",
+          "width": 247,
+          "height": 241,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 59527,
+          "rgba8_decoded_bytes": 238108,
+          "rgba8_full_mip_chain_bytes": 316524
+        },
+        {
+          "name": "res2d/packbox_tag.png",
+          "file_bytes": 576,
+          "sha256": "e5a7574f44964603e6063b64fef9305200378aa73a84a8058c9898b132064fee",
+          "width": 247,
+          "height": 241,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 59527,
+          "rgba8_decoded_bytes": 238108,
+          "rgba8_full_mip_chain_bytes": 316524
+        },
+        {
+          "name": "res2d/room.png",
+          "file_bytes": 459565,
+          "sha256": "1e266d98084edab3bcb0da7ccb2b33425ea322d33c5bb6e630eee40e8488ddbf",
+          "width": 1500,
+          "height": 1430,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 2145000,
+          "rgba8_decoded_bytes": 8580000,
+          "rgba8_full_mip_chain_bytes": 11437476
+        },
+        {
+          "name": "res2d/truck.png",
+          "file_bytes": 14448,
+          "sha256": "21cfa5c72ecc631fa9e663cc658c9644ef43e8707ecf60ea2eee6c2bc2ba343d",
+          "width": 1440,
+          "height": 500,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 720000,
+          "rgba8_decoded_bytes": 2880000,
+          "rgba8_full_mip_chain_bytes": 3839280
+        },
+        {
+          "name": "res2d/truck_tailgate.png",
+          "file_bytes": 1179,
+          "sha256": "ccf79780617756e3b36bbbea6f371502ee54246d417b7111b637a3cca3300331",
+          "width": 1440,
+          "height": 500,
+          "bit_depth": 4,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 720000,
+          "rgba8_decoded_bytes": 2880000,
+          "rgba8_full_mip_chain_bytes": 3839280
+        },
+        {
+          "name": "resources/layaAir.png",
+          "file_bytes": 7731,
+          "sha256": "ef747ba1544684249c7b6127a4b30aad5b86491490251f3dc832e083f4ddd8e0",
+          "width": 600,
+          "height": 159,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 95400,
+          "rgba8_decoded_bytes": 381600,
+          "rgba8_full_mip_chain_bytes": 507220
+        },
+        {
+          "name": "splash.png",
+          "file_bytes": 5851,
+          "sha256": "62a8e8b2f2c090f754c0d1099fee3574632cacb473b182b3381e7404d29fdd57",
+          "width": 256,
+          "height": 256,
+          "bit_depth": 8,
+          "png_color_type": 3,
+          "native_mode": "P",
+          "native_decoded_bytes": 65536,
+          "rgba8_decoded_bytes": 262144,
+          "rgba8_full_mip_chain_bytes": 349524
+        }
+      ]
+    }
+  },
+  "source_equality": {
+    "levels.ts": {
+      "equal_all_three": true,
+      "sha256": [
+        "098c838a7c8d911890981ddeb7c5fece1c3dad92e27224da119731803a897b50",
+        "098c838a7c8d911890981ddeb7c5fece1c3dad92e27224da119731803a897b50",
+        "098c838a7c8d911890981ddeb7c5fece1c3dad92e27224da119731803a897b50"
+      ]
+    },
+    "logic.ts": {
+      "equal_all_three": true,
+      "sha256": [
+        "a762cfa31ed45e288dd4b6007a3106c7c0802a4c451ac498bb11dd28e0ffa819",
+        "a762cfa31ed45e288dd4b6007a3106c7c0802a4c451ac498bb11dd28e0ffa819",
+        "a762cfa31ed45e288dd4b6007a3106c7c0802a4c451ac498bb11dd28e0ffa819"
+      ]
+    },
+    "logic_check.ts": {
+      "equal_all_three": true,
+      "sha256": [
+        "edd7cd0c6ec80b63bd233a694b653e0483aeeef341db1741b38da0c62781a33b",
+        "edd7cd0c6ec80b63bd233a694b653e0483aeeef341db1741b38da0c62781a33b",
+        "edd7cd0c6ec80b63bd233a694b653e0483aeeef341db1741b38da0c62781a33b"
+      ]
+    }
+  },
+  "levels": [
+    {
+      "name": "第1关 · 红的黄的分开放",
+      "slot_count": 7,
+      "stack_count": 6,
+      "max_depth": 1,
+      "item_count": 6,
+      "colors": {
+        "红": 3,
+        "黄": 3
+      }
+    },
+    {
+      "name": "第2关 · 压着的要先拿上面",
+      "slot_count": 7,
+      "stack_count": 3,
+      "max_depth": 2,
+      "item_count": 6,
+      "colors": {
+        "红": 3,
+        "黄": 3
+      }
+    },
+    {
+      "name": "第3关 · 多了一种颜色",
+      "slot_count": 7,
+      "stack_count": 3,
+      "max_depth": 3,
+      "item_count": 9,
+      "colors": {
+        "红": 3,
+        "黄": 3,
+        "蓝": 3
+      }
+    },
+    {
+      "name": "第4关 · 四种都来了",
+      "slot_count": 7,
+      "stack_count": 4,
+      "max_depth": 3,
+      "item_count": 12,
+      "colors": {
+        "黄": 3,
+        "蓝": 3,
+        "红": 3,
+        "绿": 3
+      }
+    },
+    {
+      "name": "第5关 · 先看压着啥",
+      "slot_count": 7,
+      "stack_count": 4,
+      "max_depth": 4,
+      "item_count": 15,
+      "colors": {
+        "红": 6,
+        "黄": 3,
+        "蓝": 3,
+        "绿": 3
+      }
+    },
+    {
+      "name": "第6关 · 一层一层揭",
+      "slot_count": 7,
+      "stack_count": 4,
+      "max_depth": 5,
+      "item_count": 18,
+      "colors": {
+        "蓝": 3,
+        "绿": 3,
+        "黄": 6,
+        "红": 6
+      }
+    },
+    {
+      "name": "第7关 · 轻松整理日",
+      "slot_count": 7,
+      "stack_count": 5,
+      "max_depth": 3,
+      "item_count": 15,
+      "colors": {
+        "绿": 3,
+        "蓝": 3,
+        "黄": 3,
+        "红": 6
+      }
+    },
+    {
+      "name": "第8关 · 都埋着",
+      "slot_count": 7,
+      "stack_count": 5,
+      "max_depth": 5,
+      "item_count": 21,
+      "colors": {
+        "黄": 6,
+        "蓝": 6,
+        "红": 6,
+        "绿": 3
+      }
+    },
+    {
+      "name": "第9关 · 五堆一起看",
+      "slot_count": 7,
+      "stack_count": 5,
+      "max_depth": 5,
+      "item_count": 21,
+      "colors": {
+        "黄": 6,
+        "蓝": 6,
+        "红": 6,
+        "绿": 3
+      }
+    }
+  ]
+}

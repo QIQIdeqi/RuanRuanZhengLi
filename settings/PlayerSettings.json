@@ -1,0 +1,10 @@
+{
+    "modules": {
+        "laya.ui": true,
+        "laya.d3": true,
+        "laya.gltf": true
+    },
+    "addons": {
+        "laya.ui": "ui2"
+    }
+}

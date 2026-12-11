@@ -1,0 +1,123 @@
+{
+  "result": "PASS",
+  "old_extra_unchanged": true,
+  "old_extra_v2_unchanged": true,
+  "previous_files_checked": 54,
+  "sofa_books_byte_identical_to_v2": true,
+  "mover_animation_channels_and_timing_identical": true,
+  "animation_pose_samples": 15,
+  "assets": [
+    {
+      "name": "sofa",
+      "import": "PASS",
+      "triangles": 2384,
+      "dimensions_blender": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": 0.0,
+      "bytes": 56176,
+      "sha256": "de18f38d25d09ee8e03460a1fba3a36a9b1276506401aacd18094c6dc72a5aea"
+    },
+    {
+      "name": "box",
+      "import": "PASS",
+      "triangles": 548,
+      "dimensions_blender": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": 0.0,
+      "bytes": 15428,
+      "sha256": "f12eeb75d83809b20bf89b4dce90aba5de7e976315a9d385e0f3ea2906e69172"
+    },
+    {
+      "name": "lamp",
+      "import": "PASS",
+      "triangles": 1568,
+      "dimensions_blender": [
+        0.6069,
+        0.68345,
+        0.9
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": 0.0,
+      "bytes": 37860,
+      "sha256": "2b9b48ea48b912647d3dbb6fd682a0103376b1260a473a746db9011b1f36ba1c"
+    },
+    {
+      "name": "books",
+      "import": "PASS",
+      "triangles": 1448,
+      "dimensions_blender": [
+        0.851029,
+        0.662326,
+        0.608
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": 0.0,
+      "bytes": 36632,
+      "sha256": "5f642db23540d68bcbeb57eb2351b372e0491b6e34aa6a3706a0aa5300dc4bd6"
+    },
+    {
+      "name": "truck",
+      "import": "PASS",
+      "triangles": 9364,
+      "dimensions_blender": [
+        5.8055,
+        2.835,
+        1.78
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": -0.0,
+      "bytes": 217928,
+      "sha256": "ee5583c0d6acdcea1281f778c2548028c7076f6c567604a0eaaee04111cdee15"
+    },
+    {
+      "name": "mover",
+      "import": "PASS",
+      "triangles": 3768,
+      "dimensions_blender": [
+        0.631,
+        0.679101,
+        1.278
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": -0.0,
+      "bytes": 191916,
+      "sha256": "335b7119a8f46e7260fad76a7f3d65e63a68993c8c23b98a93bc42866332503f"
+    },
+    {
+      "name": "packbox",
+      "import": "PASS",
+      "triangles": 1276,
+      "dimensions_blender": [
+        0.63,
+        0.655,
+        0.5105
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": 0.0,
+      "bytes": 32972,
+      "sha256": "f09d58ae62dd930b902e8edbbd9f9ac0f2b5b50b2d644aa49da0b67fd81e37c3"
+    },
+    {
+      "name": "room",
+      "import": "PASS",
+      "triangles": 8556,
+      "dimensions_blender": [
+        6.22,
+        4.97,
+        2.26
+      ],
+      "embedded_materials": "PASS",
+      "bottom_z": -0.195,
+      "bytes": 206544,
+      "sha256": "cdbab5f903feca05d050d81e7bf272ed4da80145a67a577022c9e11e8231733a"
+    }
+  ]
+}

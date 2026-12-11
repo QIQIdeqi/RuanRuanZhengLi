@@ -1,0 +1,356 @@
+{
+  "generator": "5.2.3 LTS",
+  "units": "project grid units",
+  "palette_srgb": {
+    "red": "BA5F4D",
+    "red_light": "D17A63",
+    "red_dark": "9B4D3E",
+    "wood": "AB774F",
+    "yellow": "DCAD45",
+    "tape": "F3D896",
+    "cardboard": "B98653",
+    "card_edge": "95663F",
+    "blue": "619CB8",
+    "blue_dark": "45768E",
+    "cream": "F5E4BF",
+    "page": "E9D9B6",
+    "green": "7B9B65",
+    "green_dark": "52794D",
+    "green_light": "9AAE79",
+    "bookmark": "CE9360",
+    "mint": "A6C5AE",
+    "mint_dark": "6D9582",
+    "mint_inner": "527264",
+    "seat": "7F9E87",
+    "rubber": "4A4940",
+    "hub": "C5C6AE",
+    "glass": "8DAEB1",
+    "light": "F0DCA8",
+    "tail_red": "BE705B",
+    "skin": "E9BD89",
+    "hair": "654B35",
+    "khaki": "C7B484",
+    "khaki_dark": "AA976E",
+    "shoe": "71654E",
+    "wall": "DEA997",
+    "wall_edge": "F0C8AE",
+    "floor_a": "D2AA79",
+    "floor_b": "DAB584",
+    "floor_c": "C89D6E",
+    "trim": "AC8057",
+    "white": "F3E9D3",
+    "clay": "BB8265",
+    "leaf": "809663",
+    "leaf_light": "9DB47B",
+    "art_sky": "ABC5BE",
+    "art_hill": "81956F",
+    "rug": "C9B382",
+    "label": "F4E3BA",
+    "ink": "705E45",
+    "buckle": "DCCB9F",
+    "stem": "638059",
+    "curtain": "EDDBB9"
+  },
+  "old_sha256": {
+    "books.glb": "4e57cdc734a196989535c3233a14d5b5ab287510629d9df4a61a548bf48e6810",
+    "box.glb": "28c1d8e3366cb973cf1698595ef3bb3bc24c789bcfb4796c86de6f627a01ca35",
+    "lamp.glb": "48ccc8e9843541f5a315076d3f4b5f8c463ca2127bb4b20c0c29aa013426ef7d",
+    "mover.glb": "b807da9b7fe52733f1b66d0e80ea93502e93370a4c38a83654e1dcda5c136cb4",
+    "packbox.glb": "a741002ec7fc358ce8388deb317eb4662c2c3e9473572c7b51131512bd715a24",
+    "room.glb": "17802f4482ae04d57e147c6d18557a615a66d22a9eebdff967c5728d0f72a04e",
+    "sofa.glb": "22c854519d1137988e46b1b4754e4b07679cc25e065666fcec794fce84126238",
+    "truck.glb": "51cdd1807ad78d618c58cafe4dd5ca66993ad04274fefd7175123f3dd871a494"
+  },
+  "assets": [
+    {
+      "name": "sofa",
+      "triangles": 2384,
+      "budget": 5000,
+      "dimensions_xyz_blender": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bounds_blender": [
+        [
+          -0.5,
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.4999999403953552,
+          1.0
+        ]
+      ],
+      "materials": [
+        "sofa_mat"
+      ],
+      "nodes": [
+        "sofa_root",
+        "sofa_body",
+        "top_socket"
+      ],
+      "bytes": 56176
+    },
+    {
+      "name": "box",
+      "triangles": 700,
+      "budget": 2500,
+      "dimensions_xyz_blender": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "bounds_blender": [
+        [
+          -0.25,
+          -0.25,
+          0.0
+        ],
+        [
+          0.25,
+          0.25,
+          0.5
+        ]
+      ],
+      "materials": [
+        "box_mat"
+      ],
+      "nodes": [
+        "box_root",
+        "box_body",
+        "top_socket.001"
+      ],
+      "bytes": 18892
+    },
+    {
+      "name": "lamp",
+      "triangles": 976,
+      "budget": 2500,
+      "dimensions_xyz_blender": [
+        0.7,
+        0.7,
+        0.9
+      ],
+      "bounds_blender": [
+        [
+          -0.3499999940395355,
+          -0.3499999940395355,
+          0.0
+        ],
+        [
+          0.3499999940395355,
+          0.3499999940395355,
+          0.8999999761581421
+        ]
+      ],
+      "materials": [
+        "lamp_mat"
+      ],
+      "nodes": [
+        "lamp_root",
+        "lamp_body",
+        "top_socket.002"
+      ],
+      "bytes": 24680
+    },
+    {
+      "name": "books",
+      "triangles": 1448,
+      "budget": 2500,
+      "dimensions_xyz_blender": [
+        0.851029,
+        0.662326,
+        0.608
+      ],
+      "bounds_blender": [
+        [
+          -0.4255419075489044,
+          -0.3311353325843811,
+          0.0
+        ],
+        [
+          0.42548689246177673,
+          0.3311903178691864,
+          0.6079999804496765
+        ]
+      ],
+      "materials": [
+        "books_mat",
+        "pages_mat"
+      ],
+      "nodes": [
+        "books_root",
+        "volume_0",
+        "volume_0_body",
+        "volume_1",
+        "volume_1_body",
+        "volume_2",
+        "volume_2_body",
+        "top_socket.003"
+      ],
+      "bytes": 36632
+    },
+    {
+      "name": "truck",
+      "triangles": 6648,
+      "budget": 10000,
+      "dimensions_xyz_blender": [
+        4.62,
+        4.09,
+        1.535
+      ],
+      "bounds_blender": [
+        [
+          -2.309999942779541,
+          -2.075000047683716,
+          0.0
+        ],
+        [
+          2.309999942779541,
+          2.0149998664855957,
+          1.5350000858306885
+        ]
+      ],
+      "materials": [
+        "truck_mat"
+      ],
+      "nodes": [
+        "truck_root",
+        "truck_body",
+        "slot_0",
+        "slot_1",
+        "slot_2",
+        "slot_3",
+        "slot_4",
+        "slot_5",
+        "slot_6",
+        "tailgate_ext",
+        "tailgate_ext_body",
+        "slot_7"
+      ],
+      "bytes": 153360
+    },
+    {
+      "name": "mover",
+      "triangles": 3608,
+      "budget": 5000,
+      "dimensions_xyz_blender": [
+        0.631,
+        0.68,
+        1.278
+      ],
+      "bounds_blender": [
+        [
+          -0.3154999911785126,
+          -0.3799999952316284,
+          0.0
+        ],
+        [
+          0.3154999911785126,
+          0.29999998211860657,
+          1.277999997138977
+        ]
+      ],
+      "materials": [
+        "mover_mat.001"
+      ],
+      "nodes": [
+        "mover_root",
+        "mover_rig",
+        "hand_socket",
+        "mover_body"
+      ],
+      "bytes": 186564
+    },
+    {
+      "name": "packbox",
+      "triangles": 980,
+      "budget": 2500,
+      "dimensions_xyz_blender": [
+        0.63,
+        0.65,
+        0.5105
+      ],
+      "bounds_blender": [
+        [
+          -0.3149999976158142,
+          -0.33500000834465027,
+          0.0
+        ],
+        [
+          0.3149999976158142,
+          0.3149999976158142,
+          0.5105000138282776
+        ]
+      ],
+      "materials": [
+        "pack_mat",
+        "pack_tag_mat"
+      ],
+      "nodes": [
+        "pack_root",
+        "pack_body",
+        "tier_tag",
+        "tier_tag_body"
+      ],
+      "bytes": 26312
+    },
+    {
+      "name": "room",
+      "triangles": 8260,
+      "budget": 10000,
+      "dimensions_xyz_blender": [
+        6.21,
+        4.97,
+        2.26
+      ],
+      "bounds_blender": [
+        [
+          -3.109999895095825,
+          -2.4800000190734863,
+          -0.19499999284744263
+        ],
+        [
+          3.0999999046325684,
+          2.490000009536743,
+          2.065000057220459
+        ]
+      ],
+      "materials": [
+        "room_mat",
+        "room_wall_mat"
+      ],
+      "nodes": [
+        "room_root",
+        "floor",
+        "floor_body",
+        "wall_back",
+        "wall_back_body",
+        "wall_left",
+        "wall_left_body",
+        "wall_front_low",
+        "wall_front_low_body",
+        "door_frame",
+        "door_frame_body",
+        "decorations",
+        "window",
+        "window_body",
+        "curtain",
+        "curtain_body",
+        "wall_shelf",
+        "wall_shelf_body",
+        "picture_0",
+        "picture_0_body",
+        "plant_0",
+        "plant_0_body",
+        "plant_1",
+        "plant_1_body",
+        "door_mat",
+        "door_mat_body"
+      ],
+      "bytes": 198940
+    }
+  ]
+}
