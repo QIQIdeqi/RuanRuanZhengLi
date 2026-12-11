@@ -84,8 +84,10 @@ export class Main extends Laya.Script {
 let MOVER_RES: any = null;
 async function bootMover(): Promise<void> {
   const names = ["mover", "sofa", "box", "lamp", "books", "truck", "packbox", "room"];
-  const [mv, sofa, box, lamp, books, truck, packbox, room] = await Promise.all(names.map((n) => Laya.loader.load(`res/${n}.glb`)));
-  if (!mv || !sofa || !box || !lamp || !books || !truck || !packbox || !room) throw new Error("glb load failed");
+  const loaded = await Promise.all(names.map((n) => Laya.loader.load(`res/${n}.glb`)));
+  const failed = names.filter((_, i) => !loaded[i]);
+  if (failed.length) throw new Error("glb load failed: " + failed.join(",")); // Laya 会在这之前 console.warn 具体原因
+  const [mv, sofa, box, lamp, books, truck, packbox, room] = loaded;
   GLB_SCENE.truck = truck;
   GLB_SCENE.packbox = packbox;
   GLB_SCENE.room = room;
