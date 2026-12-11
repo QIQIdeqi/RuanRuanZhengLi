@@ -22,6 +22,22 @@ export function launchParam(name: string): string | undefined {
   return undefined;
 }
 
+/** 顶部（刘海/胶囊按钮上沿）与底部（Home 横条）要让开的高度，单位 CSS px。Web 用 ?safetop= / ?safebot= 模拟。 */
+export function safeInsetsCss(): { top: number; bottom: number } {
+  const wx = weixin();
+  if (wx?.getSystemInfoSync) {
+    try {
+      const info = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync();
+      const sa = info.safeArea;
+      const menu = wx.getMenuButtonBoundingClientRect?.();
+      const top = Math.max(sa?.top ?? 0, info.statusBarHeight ?? 0, menu?.top ?? 0);
+      const bottom = sa && info.screenHeight ? Math.max(0, info.screenHeight - sa.bottom) : 0;
+      return { top, bottom };
+    } catch { /* 旧基础库：按无刘海处理 */ }
+  }
+  return { top: Number(launchParam("safetop")) || 0, bottom: Number(launchParam("safebot")) || 0 };
+}
+
 export function clientPixelsPerStage(canvas: any, stageWidth: number, clientWidth: number): number {
   const width = typeof canvas?.getBoundingClientRect === "function" ? canvas.getBoundingClientRect().width : clientWidth;
   return width > 0 && stageWidth > 0 ? width / stageWidth : 1;

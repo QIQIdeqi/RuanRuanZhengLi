@@ -1,13 +1,13 @@
 # 微信小游戏构建报告
 
-- 时间：2026-12-11T16:01:00.891Z
+- 时间：2026-12-11T16:57:35.303Z
 - 平台：微信小游戏 / wxgame / WebGL / 竖屏 750×1334，fixedwidth。
 - AppID：`wx39e5e3d5b065edcf`；无 AppSecret、无上传密钥。
 - 上游 s0：`b7192bf853a6564c10e62304b9550b785fc9dd87`。
-- 构建时 HEAD：`98530a5129cc5e015a0fae04c3501a4a44a432b5`。本次包含下列工作区改动，尚未提交；HEAD 不能单独代表此包。
-- 输入清单：`logs/wx-build/inputs.sha256`，SHA-256：`a227bdefbfde988d17c025e5cc63426110fb0aab8b8077eb36b59585aad21f22`。
-- 产物清单：`logs/wx-build/artifacts.sha256`，SHA-256：`a08444b8e78f1cdccaf654c95297988f49090166782828362501c91082310c7a`。
-- 产物：`out-wx/`，42 个文件，3604171 字节。目录按现有规则不入 Git。
+- 构建时 HEAD：`56f98138f4fcee421d364e7815ba0db6a8d194e0`。本次包含下列工作区改动，尚未提交；HEAD 不能单独代表此包。
+- 输入清单：`logs/wx-build/inputs.sha256`，SHA-256：`5f91f29b65065985330bb78d40075fd020cfebfbf558b88748f8077cd0f0df88`。
+- 产物清单：`logs/wx-build/artifacts.sha256`，SHA-256：`4295eb24aa8347fa5e945e102a7bf718409e5fd1bcd0c17aa5463b97fb6ba9f9`。
+- 产物：`out-wx/`，42 个文件，3606290 字节。目录按现有规则不入 Git。
 
 ## 构建与检查
 
@@ -34,7 +34,9 @@ Node v24.18.0，win32/x64，本机 LayaAir CLI 3.4.3。完整日志：`logs/wx-b
 ## 构建前 Git 状态
 
 ```text
-M src/Main.ts
+M scripts/check-item-rewards.cjs
+ M src/Main.ts
+ M src/platform.ts
 ?? extra_backup_v2_before_v3_1/
 ?? extra_v3_1/logs/
 ?? logs/

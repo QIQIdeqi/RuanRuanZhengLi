@@ -1,7 +1,7 @@
 const { regClass } = Laya;
 import { LEVELS, GameState, ColorId, cloneLevel, clickStack, clickTemp, roomEmpty, starsOf, ITEMS_FROM_LEVEL, canUndo, useUndo, canMoveOut, useMoveOut, canAddSlot, useAddSlot } from "./game/logic";
 import { runLogicCheck } from "./game/logic_check";
-import { launchParam, clientPixelsPerStage, requestItemReward, rewardIsPlaceholder, RewardResult } from "./platform";
+import { launchParam, clientPixelsPerStage, requestItemReward, rewardIsPlaceholder, RewardResult, safeInsetsCss } from "./platform";
 
 /** 文案：策划 三消改版L1L4.md §4 / L5L8与道具.md §2（禁用词：死锁、槽位） */
 const COPY = {
@@ -146,6 +146,7 @@ function startGreybox(): void {
   camera.orthographic = true;
   camera.orthographicVerticalSize = 9.2;
   camera.clearFlag = Laya.CameraClearFlags.SolidColor;
+  Laya.stage.bgColor = "#d7a28a"; // 3D 视口以外（顶栏、底栏）也用房外粉，画面填满
   camera.clearColor = new Laya.Color(0.843, 0.635, 0.541, 1); // 房外底色 = 方向一粉 (215,162,138)，直接填显示值
   scene.addChild(camera);
 
@@ -691,9 +692,9 @@ function startGreybox(): void {
   let tempMeshes: Laya.Sprite3D[] = [];
   function stackLocalPos(si: number): { x: number; z: number } {
     const n = LEVELS[levelIndex].stacks.length;
-    if (si >= n) { const t = TEMP_POS[si - n]; return { x: t[0], z: t[1] }; }
+    if (si >= n) { const t = TEMP_POS[si - n]; return { x: t[0], z: t[1] * ROOM_K }; }
     const p = STACK_POS[n]?.[si];
-    if (p) return { x: p[0], z: p[1] };
+    if (p) return { x: p[0], z: p[1] * ROOM_K };
     const span = n * (CELL + GAP) - GAP;
     return { x: -span / 2 + si * (CELL + GAP) + CELL / 2, z: 0 };
   }
@@ -714,7 +715,19 @@ function startGreybox(): void {
   // —— 货车：slotCount 格，每格宽 BAY_W（含两侧各半块隔板）；truckRoot 在原点，local = world ——
   const TRUCK_STRETCH = 1.15;
   const BAY_W = 0.6 * TRUCK_STRETCH;
-  const TRUCK_Z = 3.32;
+  // —— 版面：顶部让开刘海/胶囊、底部让开 Home 横条；长屏把房间沿纵深拉长、卡车跟着下移，竖向空间填满 ——
+  const SAFE = (() => { const c = safeInsetsCss(), k = W() / Math.max(1, Laya.Browser.clientWidth); return { top: Math.round(c.top * k), bot: Math.round(c.bottom * k) }; })();
+  const VIEW_TOP = 130 + SAFE.top;
+  const BOTTOM_BAR = 220 + SAFE.bot; // 状态行 + 底部按钮
+  const NEED_W = 6.9; // 房间左墙外缘到右侧驾驶室，两侧各留一点边（搬工已全部移到车下方）
+  const BASE_SIZE = 9.2; // 最高堆关卡在原房间深度下需要的竖向视野
+  /** 房间纵深倍率：按屏幕竖向富余算，富余的 90% 用来加深房间（前后各加 ROOM_DZ），上限 +1.6。 */
+  const ROOM_DZ = (() => {
+    const aspect = W() / Math.max(220, H() - VIEW_TOP - BOTTOM_BAR);
+    return Math.max(0, Math.min(1.6, ((NEED_W / aspect - BASE_SIZE) * 0.9) / 1.618));
+  })();
+  const ROOM_K = 1 + ROOM_DZ / 2.45; // 原房间半深 2.45
+  const TRUCK_Z = 3.32 + ROOM_DZ;
   const BAY_Z = TRUCK_Z + 0.5;
   const BAY_Y = 0.45; // 格垫顶面
   const CARGO_W = 0.55; // 拓宽后格内净宽 0.606，两侧各留约 0.028。
@@ -930,6 +943,20 @@ function startGreybox(): void {
   }
 
   const WALL_K = 1.6; // 墙/窗/画框正对镜头，主光几乎打不到，baseColorFactor 在代码里补 ×1.6
+  /** 地板和左右墙沿 Z 拉长；后墙、前矮墙、门和墙上/地上摆件按 Z 外移（不变形）。 */
+  function stretchRoomDepth(n: Laya.Sprite3D): void {
+    if (ROOM_K === 1) return;
+    if (n.name === "floor" || n.name === "wall_left" || n.name === "wall_right_low") {
+      n.transform.localScaleZ *= ROOM_K;
+      return;
+    }
+    if (n.getComponent(Laya.MeshRenderer)) {
+      const p = n.transform.position;
+      n.transform.position = new Laya.Vector3(p.x, p.y, ROOM_SHIFT.z + (p.z - ROOM_SHIFT.z) * ROOM_K);
+      return;
+    }
+    for (let i = 0; i < n.numChildren; i++) stretchRoomDepth(n.getChildAt(i) as Laya.Sprite3D);
+  }
   function rebuildRoom(_hard: boolean): void {
     clearChildren(roomRoot);
     stackMeshes = [];
@@ -952,7 +979,8 @@ function startGreybox(): void {
     setFactor(SCENE_MATS.room_mat, GAIN_F * boost);
     setFactor(SCENE_MATS.room_wall_mat, GAIN_F * boost * WALL_K);
     roomRoot.addChild(room);
-    doorPos = { x: 0.35 + ROOM_SHIFT.x, z: 1.95 + ROOM_SHIFT.z }; // door_frame 在 (0.35, 2.35)，门内 0.4
+    doorPos = { x: 0.35 + ROOM_SHIFT.x, z: 1.95 * ROOM_K + ROOM_SHIFT.z }; // door_frame 在 (0.35, 2.35)，门内 0.4
+    stretchRoomDepth(room);
 
     // per-cell floor pads: cleaned cell = lighter wood + white rim; just-cleared = bright flash
     stacks.forEach((stack, si) => {
@@ -1003,7 +1031,7 @@ function startGreybox(): void {
 
     // 按关卡初始数据定框（局中堆变矮不缩放镜头）
     const maxH = Math.max(...lv.stacks.map((s) => s.length), 1);
-    camBaseSize = Math.max(9, 7.6 + maxH * 0.32);
+    camBaseSize = Math.max(9, 7.6 + maxH * 0.32) + 1.618 * ROOM_DZ;
     // 最高堆顶（初始数据）：放大时镜头上移，保证它不出框
     towerTops = lv.stacks.map((st, si) => {
       const p = stackWorldPos(si);
@@ -1054,9 +1082,8 @@ function startGreybox(): void {
 
   /** Idle spots beside the mint truck (outside room, camera/+z side). */
   function truckHome(side: number): Laya.Vector3 {
-    // 带顶盖的侧置驾驶室占用旧车右侧待机位。
-    const x = truckHalf() + 0.4;
-    const spots: [number, number][] = [[-x, TRUCK_Z + 0.2], [-x, TRUCK_Z + 1.15], [1, TRUCK_Z + 2.65], [1.95, TRUCK_Z + 2.65]];
+    // 四名搬工都站在车下方，让出车左侧的横向空间给房间放大。
+    const spots: [number, number][] = [[-1.95, TRUCK_Z + 2.65], [-1, TRUCK_Z + 2.65], [1, TRUCK_Z + 2.65], [1.95, TRUCK_Z + 2.65]];
     const p = spots[side] || spots[0];
     return new Laya.Vector3(p[0], 0, p[1]);
   }
@@ -1481,7 +1508,7 @@ function startGreybox(): void {
       const b = itemBtns[k];
       b.sp.visible = show;
       b.sp.x = 24 + i * (IW + 12);
-      b.sp.y = H() - 100;
+      b.sp.y = H() - 120 - SAFE.bot;
       if (!show) return;
       const ad = inv[k] <= 0;
       const usable = !itemWhy(k);
@@ -1593,9 +1620,6 @@ function startGreybox(): void {
 
 
   // 3D band: below header, above status/buttons（托盘已删，房间+货车占到 72% 屏高）
-  const VIEW_TOP = 130;
-  // 视口下扩：底部留 200 stage px 给状态行 + 底部一栏（重来按钮 / 以后道具按钮，约 80 css px）
-  const BOTTOM_BAR = 200;
   const viewBottom = () => H() - BOTTOM_BAR;
 
   function layoutScene3D(): void {
@@ -1641,7 +1665,7 @@ function startGreybox(): void {
       for (let i = 0; i < 3; i++) {
         guideDots.graphics.drawCircle((i - 1) * 24, 0, 7, i < count ? arrowInk : "#fff6e4", arrowInk, 2);
       }
-      guideDots.pos(w / 2, 130);
+      guideDots.pos(w / 2, 130 + SAFE.top);
       guideDots.visible = true;
       if (count >= 3 || state.status !== "playing") {
         bubble.visible = false; // 3/3 搬运和实际打包成功使用车下方的反馈行
@@ -1691,7 +1715,7 @@ function startGreybox(): void {
     bubble.graphics.drawRoundRect(0, 0, bw, bh, 28, 28, 28, 28, "#fff6e4", "#c9a56a", 3);
     bubble.size(bw, bh);
     bubble.x = (w - bw) / 2;
-    bubble.y = 150;
+    bubble.y = 150 + SAFE.top;
     bubbleTx.width = bw;
     bubbleTx.height = bh;
     bubbleTx.valign = "middle";
@@ -1714,7 +1738,7 @@ function startGreybox(): void {
 
     title.width = w;
     title.x = 0;
-    title.y = 10;
+    title.y = 10 + SAFE.top;
     subtitle.text = "";
     subtitle.visible = false;
 
@@ -1728,18 +1752,18 @@ function startGreybox(): void {
     lvTx.valign = "middle";
     badge.addChild(lvTx);
     badge.x = 24;
-    badge.y = 42;
+    badge.y = 42 + SAFE.top;
     hud.addChild(badge);
     // 三消评星（starsFor）：通关后亮本局星数，未通关全灰
     const nStars = starsOf(state, LEVELS[levelIndex]);
     const stars = new Laya.Sprite();
     drawStars(stars.graphics, 16, 16, nStars, 1, 40);
     stars.x = w / 2 - 56;
-    stars.y = 48;
+    stars.y = 48 + SAFE.top;
     hud.addChild(stars);
     const nameTx = makeText(LEVEL_TITLE[levelIndex] ?? "", 22, "#f0e6d8");
     nameTx.width = w;
-    nameTx.y = 85; // 三星下沿 y≈78：再空出 5px（原 80）
+    nameTx.y = 85 + SAFE.top; // 三星下沿 y≈78：再空出 5px（原 80）
     hud.addChild(nameTx);
 
     overlay.removeChildren();
@@ -1774,9 +1798,9 @@ function startGreybox(): void {
       !(levelIndex === 0 && state.status === "playing" && !l1EverLost) &&
       (state.status === "playing" || endReady);
     btnRestart.x = itemsShown() ? 24 + 3 * (IW + 12) : w / 2 - 105;
-    btnRestart.y = h - 100;
+    btnRestart.y = h - 120 - SAFE.bot;
     btnNext.x = w / 2 - 105;
-    btnNext.y = h - 100;
+    btnNext.y = h - 120 - SAFE.bot;
     redrawItems();
     // keep buttons above overlay for hit-test
     ui.setChildIndex(btnRestart, ui.numChildren - 1);
@@ -1807,7 +1831,7 @@ function startGreybox(): void {
   }
 
   // —— 视角手势（只动相机，不碰逻辑）：单指拖空白 → 绕视点水平转 ±35°；双指捏合 → 0.8–1.6×；双击空白 → 回默认 ——
-  const CAM_LOOK = new Laya.Vector3(0.23, 0.9, 1.6);
+  const CAM_LOOK = new Laya.Vector3(0.59, 0.9, 1.6); // x 取房间左墙 -2.66 到驾驶室 3.84 的中点
   const YAW_MAX = 35;
   const ZOOM_MIN = 0.8;
   const ZOOM_MAX = 1.6;
@@ -1821,7 +1845,6 @@ function startGreybox(): void {
   const ZOOM_Q = Number(launchParam("zoom"));
   let camZoom = ZOOM_Q > 0 ? Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, ZOOM_Q)) : 1;
   let camResetTween = false;
-  const NEED_W = 7.52; // 从左侧搬工外边到右侧驾驶室，手机竖屏两侧各留约 8 px。
   const YAW_FIT = 0.3; // |yaw| 到 35° 时正交 size 补 30%，货车/房间不被左右裁
 
   const CAM_R = 13;
@@ -2025,6 +2048,7 @@ function startGreybox(): void {
     cam: () => [camYaw, camPitch, camZoom, camera.orthographicVerticalSize],
     level: () => levelIndex,
     lit: () => litColor,
+    layout: () => ({ safe: SAFE, roomK: ROOM_K, truckZ: TRUCK_Z, viewTop: VIEW_TOP, bottomBar: BOTTOM_BAR }),
     stage: () => [W(), H()],
   };
 

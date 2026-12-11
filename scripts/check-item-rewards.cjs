@@ -41,6 +41,7 @@ module.exports = async function checkItemRewards() {
   const adapter = {
     launchParam: (key) => key === "lv" ? "6" : undefined,
     rewardIsPlaceholder: true,
+    safeInsetsCss: () => ({ top: 0, bottom: 0 }),
     requestItemReward: () => new Promise((resolve, reject) => requests.push({ resolve, reject })),
   };
   function runModule(js, require) {
@@ -49,7 +50,7 @@ module.exports = async function checkItemRewards() {
     return context;
   }
   const Laya = {
-    stage, regClass: () => noop, Script: class {}, Event: { CLICK: "click" }, timer: { clearAll: noop },
+    stage, Browser: { clientWidth: 375 }, regClass: () => noop, Script: class {}, Event: { CLICK: "click" }, timer: { clearAll: noop },
     LocalStorage: {
       getItem: () => JSON.stringify({ granted: true, ...empty }),
       setItem: (key, json) => { assert.equal(key, "ruanruan_items_v1"); writes.push(JSON.parse(json)); },
