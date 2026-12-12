@@ -1,5 +1,5 @@
 const { regClass } = Laya;
-import { GameState, ColorId, cloneLevel, clickStack, clickTemp, roomEmpty, starsOf, ITEMS_FROM_LEVEL, canUndo, useUndo, canMoveOut, useMoveOut, canAddSlot, useAddSlot } from "./game/logic";
+import { GameState, ColorId, cloneLevel, clickStack, clickTemp, roomEmpty, starsOf, ITEMS_FROM_LEVEL, canUndo, useUndo, canMoveOut, useMoveOut, canAddSlot, useAddSlot, canAdSlot, useAdSlot, canRevive, useRevive, clearedPct } from "./game/logic";
 import { levelAt, prewarm, setPlayerSeed, useHandmadeLevels } from "./game/gen";
 import { runLogicCheck } from "./game/logic_check";
 import { launchParam, clientPixelsPerStage, requestItemReward, rewardIsPlaceholder, RewardResult, safeInsetsCss } from "./platform";
@@ -29,6 +29,13 @@ const COPY = {
   WIN_L1: "过关！\n两组同款都打包好啦♪",
   WIN_A: "过关！\n打包完成，房间清爽啦♪",
   WIN_B: "过关！\n全部搬走，今天也整整齐齐～",
+  CLEARED: (p: number) => `已清理 ${p}%`,
+  STAR_GOAL: (n: number) => `三星：不用道具，车上最多同时 ${n} 件`,
+  STAR_TOTAL: (n: number) => `已攒 ★${n}，攒星星解锁更多搬工（即将开放）`,
+  AD_SLOT: (n: number, free: boolean) => (free ? `免费开\n第${n}格` : `▶看广告\n开第${n}格`),
+  AD_SLOT_DONE: (n: number) => `第 ${n} 格打开了，这一关过关前都保留`,
+  REVIVE: (free: boolean) => (free ? "免费复活" : "▶ 看广告复活"),
+  REVIVE_DONE: (k: number) => `复活！最后 ${k} 件退回暂存区，点它们放回车上`,
   LOSE_A: "车厢塞满啦\n凑不齐就搬不走～",
   LOSE_B: "差一点点\n换个顺序再试试",
   LOSE_L45: "车厢塞满啦\n先把车上有的颜色凑满，\n别什么新颜色都往车上放",
@@ -151,7 +158,28 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
   if (launchParam("fixed") === "1") useHandmadeLevels(); // 验收脚本：第 2–9 关用旧手做关
   // 调试 ?lv=N（1 起）：直接从第 N 关开局，验收截图用
   let levelIndex = Math.max(0, Math.floor(Number(launchParam("lv")) || 1) - 1);
-  let state: GameState = cloneLevel(levelAt(levelIndex));
+  // 看广告开的格保留到这一关过关（存关号，过关清掉）；星星按关记最好成绩，合计是以后解锁搬工的货币
+  const ADSLOT_KEY = "ruanruan_adslot_v1", STARS_KEY = "ruanruan_stars_v1";
+  const store = {
+    get: (k: string): string | null => { try { return Laya.LocalStorage.getItem(k); } catch { return null; } },
+    set: (k: string, v: string): void => { try { Laya.LocalStorage.setItem(k, v); } catch { /* 存不了就只在本次有效 */ } },
+  };
+  const newRound = (): GameState => {
+    const s = cloneLevel(levelAt(levelIndex));
+    if (store.get(ADSLOT_KEY) === String(levelIndex)) useAdSlot(s);
+    return s;
+  };
+  const starBook = (): Record<string, number> => {
+    try { const j = JSON.parse(store.get(STARS_KEY) || "{}"); return j && typeof j === "object" ? j : {}; } catch { return {}; }
+  };
+  const starTotal = (): number => { const b = starBook(); return Object.keys(b).reduce((a, k) => a + Math.max(0, Math.min(3, Number(b[k]) | 0)), 0); };
+  function onWin(): void {
+    const book = starBook();
+    book[levelIndex] = Math.max(Number(book[levelIndex]) || 0, starsOf(state, levelAt(levelIndex)));
+    store.set(STARS_KEY, JSON.stringify(book));
+    if (store.get(ADSLOT_KEY) === String(levelIndex)) store.set(ADSLOT_KEY, "");
+  }
+  let state: GameState = newRound();
   let roundId = 1;
   let pendingRewardRound: number | null = null;
   let flashMsg = "";
@@ -440,6 +468,8 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
   };
   const packFeedback = makeText("", 34, "#fff3c4");
   ui.addChild(packFeedback);
+  const starGoal = makeText("", 22, "#f0e6d8");
+  ui.addChild(starGoal);
   const guideDots = new Laya.Sprite();
   guideDots.mouseEnabled = false;
   ui.addChild(guideDots);
@@ -453,7 +483,7 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
     hideBubble();
     abortAnims();
     levelIndex = i;
-    state = cloneLevel(levelAt(levelIndex));
+    state = newRound();
     roundId++;
     pendingRewardRound = null;
     flashMsg = "";
@@ -898,6 +928,32 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
     });
     console.log("RR_TRUCK_SLOTS", truckSlots.length, "max |slot-bayWorldPos|", worst.toFixed(4));
     if (worst > 0.01) throw new Error("truck.glb slot 与 bayWorldPos 不一致");
+    lockNodes = [];
+    refreshLocks();
+  }
+
+  /** 没开的车格（slotCount..6）盖深色板 + 金色小锁；开格后重画。挂在 truckRoot 下，离场时跟车走。 */
+  let lockNodes: Laya.Sprite3D[] = [];
+  let lockMats: Laya.UnlitMaterial[] = [];
+  function refreshLocks(): void {
+    for (const n of lockNodes) if (!n.destroyed) n.destroy();
+    lockNodes = [];
+    if (!lockMats.length) lockMats = [[0.36, 0.31, 0.29], [0.98, 0.8, 0.36]].map(([r, g, b]) => {
+      const m = glowMat(r, g, b);
+      m.setVector4("u_BaseColorFactor", new Laya.Vector4(r, g, b, 1));
+      m.lock = true;
+      return m;
+    });
+    const o = truckRoot.transform.position;
+    for (let i = state.slotCount; i < TRUCK_N; i++) {
+      const p = truckSlots[i].transform.position;
+      const root = new Laya.Sprite3D("slot_lock_" + i);
+      root.transform.localPosition = new Laya.Vector3(p.x - o.x, p.y - o.y, p.z - o.z);
+      boxPart(root, BAY_W * 0.86, 0.05, 0.82, 0, 0.03, 0, lockMats[0]);
+      boxPart(root, 0.2, 0.16, 0.06, 0, 0.14, 0.2, lockMats[1]);
+      truckRoot.addChild(root);
+      lockNodes.push(root);
+    }
   }
 
   /** 打包表现尚未腾位时，临时叠在最后一个已启用的格子上。 */
@@ -1514,6 +1570,7 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
       flash("排队中：搬工先拿上面那件", 1000);
     }
     console.log(isTemp ? "RR_CLICK_TEMP" : "RR_CLICK", si, r.color, r.packed ? "PACK" : "-", `car ${state.car.length}/${state.slotCount}`, state.status);
+    if ((state.status as string) === "won") onWin();
     if ((state.status as string) === "lost") {
       lostAt = Date.now();
       const gen = animGen;
@@ -1693,6 +1750,96 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
     else doAddSlot();
     console.log("RR_ITEM_DONE", k, JSON.stringify({ car: state.car, temp: state.temp, slots: state.slotCount, st: state.status, uses: state.itemUses, inv }));
   }
+  const AD_FAIL: Record<Exclude<RewardResult, "rewarded">, string> = {
+    placeholder: COPY.ITEM_AD_PLACEHOLDER, cancelled: COPY.ITEM_AD_CANCELLED, failed: COPY.ITEM_AD_FAILED, busy: COPY.ITEM_AD_BUSY,
+  };
+  /** 开格 / 复活用的广告：广告位没开通时先免费给（每局各 1 次），开通后自动改成看完广告才给。 */
+  async function rewardOnce(): Promise<boolean> {
+    if (rewardIsPlaceholder) return true;
+    if (pendingRewardRound !== null) return false;
+    const requestedRound = roundId;
+    pendingRewardRound = requestedRound;
+    let result: RewardResult;
+    try {
+      renderUI();
+      result = await requestItemReward();
+    } catch (error) {
+      console.warn("RR_AD_REQUEST_FAILED", error);
+      result = "failed";
+    } finally {
+      if (pendingRewardRound === requestedRound) pendingRewardRound = null;
+    }
+    if (requestedRound !== roundId) return false;
+    if (result !== "rewarded") { flash(AD_FAIL[result], 1400); renderUI(); return false; }
+    return true;
+  }
+  const adSlotShown = () => levelIndex > 0 && canAdSlot(state) && departPhase === 0 && pendingRewardRound === null &&
+    (state.status === "playing" || (state.status === "lost" && cargo.every((e) => e.mesh)));
+  async function tapAdSlot(): Promise<void> {
+    if (!adSlotShown() || packing > 0) return;
+    if (!(await rewardOnce()) || !canAdSlot(state)) return;
+    useAdSlot(state);
+    store.set(ADSLOT_KEY, String(levelIndex));
+    refreshLocks();
+    console.log("RR_ADSLOT", state.slotCount, state.status);
+    flash(COPY.AD_SLOT_DONE(state.slotCount), 1800);
+    afterItem();
+  }
+  async function tapRevive(): Promise<void> {
+    if (!canRevive(state) || crewBusyAny() || packing > 0 || !cargo.every((e) => e.mesh)) return;
+    if (!(await rewardOnce()) || !canRevive(state)) return;
+    const back = useRevive(state)!;
+    const gone = cargo.splice(cargo.length - back.length, back.length);
+    const nS = state.stacks.length, t0 = state.temp.length - back.length, gen = animGen;
+    let flying = 0;
+    gone.forEach((e, j) => {
+      const m = e.mesh;
+      if (!m || m.destroyed) return;
+      flying++;
+      const tr = m.transform;
+      const w = tr.position.clone();
+      Laya.Tween.killAll(tr, false);
+      m.removeSelf();
+      flyRoot.addChild(m);
+      tr.position = w;
+      const p = stackWorldPos(nS + t0 + j);
+      Laya.Tween.create(tr).to("localPositionX", p.x).to("localPositionY", 0.1).to("localPositionZ", p.z)
+        .to("localScaleX", TEMP_S).to("localScaleY", TEMP_S).to("localScaleZ", TEMP_S).duration(380 * SLOW)
+        .then(() => {
+          if (!m.destroyed) { m.removeSelf(); m.destroy(); }
+          if (--flying === 0 && gen === animGen) rebuildRoom(true);
+        });
+    });
+    if (!flying) rebuildRoom(true);
+    placeCargo();
+    console.log("RR_REVIVE", back.join(","), JSON.stringify({ car: state.car, temp: state.temp, st: state.status }));
+    flash(COPY.REVIVE_DONE(back.length), 2400);
+    afterItem();
+  }
+  // 开格标签：贴在第一个没开的格子上方；复活按钮：失败结算时在底部按钮上面
+  const adTag = new Laya.Sprite();
+  adTag.size(132, 64);
+  adTag.mouseEnabled = true;
+  const adTagTx = makeText("", 20, "#4a2c08");
+  adTagTx.width = 132; adTagTx.height = 64; adTagTx.valign = "middle"; adTagTx.bold = true;
+  adTag.addChild(adTagTx);
+  adTag.graphics.drawRoundRect(0, 0, 132, 64, 18, 18, 18, 18, "#ffd56a", "#ffffff", 3);
+  adTag.on(Laya.Event.CLICK, adTag, (): void => { void tapAdSlot(); });
+  ui.addChild(adTag);
+  const btnRevive = makeButton(COPY.REVIVE(rewardIsPlaceholder), (): void => { void tapRevive(); });
+  ui.addChild(btnRevive);
+  const _tagV = new Laya.Vector4();
+  function placeAdTag(): void {
+    adTag.visible = adSlotShown() && !!truckSlots[state.slotCount]; // 车格锚点在 buildTruckBody 之后才有
+    if (!adTag.visible) return;
+    const p = truckSlots[state.slotCount].transform.position.clone();
+    p.y += 0.55;
+    camera.worldToViewportPoint(p, _tagV);
+    adTag.x = Math.round(_tagV.x - 66);
+    adTag.y = Math.round(_tagV.y - 64);
+    adTagTx.text = COPY.AD_SLOT(state.slotCount + 1, rewardIsPlaceholder);
+    ui.setChildIndex(adTag, ui.numChildren - 1);
+  }
   function afterItem(): void {
     (renderUI as any)._endLogged = "";
     (renderUI as any)._lastFill = -1;
@@ -1742,7 +1889,8 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
   /** 加一格：本局 8 格；车尾托架 tailgate_ext 放下，第 8 件放在它的 slot_7 上（场景件 md §4.2）。 */
   function doAddSlot(): void {
     useAddSlot(state);
-    if (tailgate) tailgate.active = true;
+    if (tailgate && state.slotCount > TRUCK_N) tailgate.active = true;
+    refreshLocks();
     flash(`车厢 +1 格，现在 ${state.slotCount} 格`, 1400);
     afterItem();
   }
@@ -1894,6 +2042,11 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
     nameTx.width = w;
     nameTx.y = 85 + SAFE.top; // 三星下沿 y≈78：再空出 5px（原 80）
     hud.addChild(nameTx);
+    const clearTx = makeText(COPY.CLEARED(clearedPct(state, levelAt(levelIndex))), 22, "#fff3c4");
+    clearTx.align = "left";
+    clearTx.x = 122;
+    clearTx.y = 56 + SAFE.top;
+    hud.addChild(clearTx);
 
     overlay.removeChildren();
     overlay.graphics.clear();
@@ -1920,6 +2073,13 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
       : state.status === "lost" ? cargo.every((e) => e.mesh) || Date.now() - lostAt >= 8000 // 等第 7 件落地；8 秒只是兜底
       : false;
     packFeedback.visible = levelIndex === 0 && !!packFeedback.text && !endReady && departPhase === 0;
+    starGoal.text = COPY.STAR_GOAL(levelAt(levelIndex).star3MaxPeak ?? 4);
+    starGoal.visible = levelIndex > 0 && state.status === "playing" && departPhase === 0;
+    starGoal.width = w;
+    starGoal.y = status.y + 40;
+    btnRevive.visible = state.status === "lost" && endReady && canRevive(state) && pendingRewardRound === null;
+    btnRevive.x = w / 2 - 105;
+    btnRevive.y = h - 120 - SAFE.bot - 96;
     btnNext.visible = state.status === "won" && endReady;
     // 重来：第1关开场(playing 且未失败过)隐藏；won 且有「下一关」时隐藏；其余显示
     btnRestart.visible =
@@ -1934,11 +2094,13 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
     // keep buttons above overlay for hit-test
     ui.setChildIndex(btnRestart, ui.numChildren - 1);
     ui.setChildIndex(btnNext, ui.numChildren - 1);
+    ui.setChildIndex(btnRevive, ui.numChildren - 1);
+    placeAdTag();
 
     banner.visible = endReady;
     banner.mouseEnabled = false;
-    if (state.status === "won") banner.text = winCopy(levelIndex);
-    else if (state.status === "lost") banner.text = loseCopy(levelIndex) + (levelIndex >= ITEMS_FROM_LEVEL ? COPY.ITEM_LOSE_HINT : "");
+    if (state.status === "won") banner.text = winCopy(levelIndex) + "\n" + COPY.STAR_TOTAL(starTotal());
+    else if (state.status === "lost") banner.text = loseCopy(levelIndex) + "\n" + COPY.CLEARED(clearedPct(state, levelAt(levelIndex))) + (levelIndex >= ITEMS_FROM_LEVEL ? COPY.ITEM_LOSE_HINT : "");
     banner.width = w;
     banner.y = Math.floor(h * 0.3);
     banner.color = state.status === "lost" ? "#fff1e6" : "#2ecc71";
@@ -2011,6 +2173,7 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
     // Laya 的 worldToViewportPoint 直接读缓存。相机变换后先通过公开 getter 刷新视图矩阵，首帧和拖动帧都可立即投影。
     void camera.viewMatrix;
     if (guideStack >= 0) positionGuideArrow();
+    placeAdTag();
   }
 
   {

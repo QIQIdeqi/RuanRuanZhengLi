@@ -14,7 +14,9 @@ export interface LevelData {
   star3MaxPeak?: number;
 }
 
-export const SLOT_COUNT = 7;
+/** 车厢默认开 5 格；第 6 格看广告开（保留到通关）、第 7 格用「加一格」道具开，最多 7 格。手做关（levels.ts）写明 7 格。 */
+export const SLOT_COUNT = 5;
+export const MAX_SLOTS = 7;
 export const TEMP_MAX = 3;
 /** 道具从第 6 关开放（0 起的下标 5） */
 export const ITEMS_FROM_LEVEL = 5;
@@ -35,8 +37,14 @@ export interface GameState {
   temp: ColorId[];
   /** 每次点击（含暂存件放回）之前的局面，撤回用 */
   hist: Snap[];
-  /** 本关原车格数；slotCount = slotBase + 加一格(0/1) */
+  /** 本关原车格数；slotCount = slotBase + adSlot + itemSlot */
   slotBase: number;
+  /** 看广告开的格（0/1），不算道具次数 */
+  adSlot: number;
+  /** 「加一格」道具开的格（0/1） */
+  itemSlot: number;
+  /** 本局是否已复活（每局 1 次） */
+  revived: boolean;
   /** Truck contents in arrival order (logic count; visuals may lag). */
   car: ColorId[];
   slotCount: number;
@@ -49,7 +57,7 @@ export interface GameState {
 
 export function cloneLevel(level: LevelData): GameState {
   const n = level.slotCount ?? SLOT_COUNT;
-  return { stacks: level.stacks.map((s) => s.slice()), temp: [], hist: [], slotBase: n, car: [], slotCount: n, status: "playing", peak: 0, itemUses: 0 };
+  return { stacks: level.stacks.map((s) => s.slice()), temp: [], hist: [], slotBase: n, adSlot: 0, itemSlot: 0, revived: false, car: [], slotCount: n, status: "playing", peak: 0, itemUses: 0 };
 }
 
 /** 深拷贝（搜索/对拍用；扩展运算符会让 hist/temp 与原局面共用同一个数组） */
@@ -130,16 +138,51 @@ export function useMoveOut(s: GameState): ColorId[] | null {
   return out;
 }
 
-/** 加一格：本局车格 +1（每局最多一次）。 */
+/** 加一格（道具）：本局车格 +1（每局最多一次；和广告格各算各的，先用哪个都行）。 */
 export function canAddSlot(s: GameState): boolean {
-  return itemOk(s) && s.slotCount === s.slotBase;
+  return itemOk(s) && s.itemSlot === 0;
 }
 export function useAddSlot(s: GameState): boolean {
   if (!canAddSlot(s)) return false;
+  s.itemSlot = 1;
   s.slotCount++;
   s.itemUses++;
   settle(s);
   return true;
+}
+
+/** 广告格：车格 +1（每局一次，不算道具；车厢已有 7 格的手做关不开）。三星要求 peak ≤ 4，多出的格只在车上第 5 件时才有用，不影响评星。 */
+export function canAdSlot(s: GameState): boolean {
+  return itemOk(s) && s.adSlot === 0 && s.slotBase < MAX_SLOTS;
+}
+export function useAdSlot(s: GameState): boolean {
+  if (!canAdSlot(s)) return false;
+  s.adSlot = 1;
+  s.slotCount++;
+  settle(s);
+  return true;
+}
+
+/** 复活（失败后，每局一次）：车上最后进车的件退回暂存区，暂存区还剩几个空位就退几件（最多 3）；暂存区满了不能复活。清空撤回历史。 */
+export function canRevive(s: GameState): boolean {
+  return s.status === "lost" && !s.revived && s.temp.length < TEMP_MAX && s.car.length > 0;
+}
+export function useRevive(s: GameState): ColorId[] | null {
+  if (!canRevive(s)) return null;
+  const k = Math.min(3, TEMP_MAX - s.temp.length, s.car.length);
+  const back = s.car.splice(s.car.length - k, k);
+  s.temp.push(...back);
+  s.hist.length = 0;
+  s.revived = true;
+  settle(s);
+  return back;
+}
+
+/** 清理度：已打包运走的件数 / 本关总件数，向下取整到 %。 */
+export function clearedPct(s: GameState, level: LevelData): number {
+  const total = level.stacks.reduce((a, st) => a + st.length, 0);
+  const left = s.stacks.reduce((a, st) => a + st.length, 0) + s.car.length + s.temp.length;
+  return total ? Math.floor((100 * (total - left)) / total) : 100;
 }
 
 /** 通关评星（策划 starsFor）；未通关 0 */

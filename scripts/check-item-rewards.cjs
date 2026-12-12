@@ -52,8 +52,8 @@ module.exports = async function checkItemRewards() {
   const Laya = {
     stage, Browser: { clientWidth: 375 }, regClass: () => noop, Script: class {}, Event: { CLICK: "click" }, timer: { clearAll: noop, clear: noop, frameLoop: noop },
     LocalStorage: {
-      getItem: (key) => (key === "ruanruan_seed_v1" ? "12345" : JSON.stringify({ granted: true, ...empty })),
-      setItem: (key, json) => { assert.equal(key, "ruanruan_items_v1"); writes.push(JSON.parse(json)); },
+      getItem: (key) => (key === "ruanruan_seed_v1" ? "12345" : key === "ruanruan_items_v1" ? JSON.stringify({ granted: true, ...empty }) : null),
+      setItem: (key, json) => { if (key === "ruanruan_items_v1") writes.push(JSON.parse(json)); },
     },
     loader: { load: () => ({ data: { nodes: [] } }) }, Loader: { TEXTURE2D: "TEXTURE2D" }, ShadowMode: { SoftHigh: "SoftHigh" }, Tween: { killAll: noop },
     CameraClearFlags: {}, AmbientMode: {}, Camera: Sprite, Scene3D: Sprite, Sprite3D: Sprite, Sprite, Text: Sprite,

@@ -25,12 +25,13 @@ test('minPeak agrees with the DFS solver on the hand-made levels', () => {
   for (const L of LEVELS) {
     const s = cloneLevel(L);
     for (const si of solve(cloneLevel(L))) clickStack(s, si);
-    assert.equal(minPeak(L.stacks), s.peak, L.name);
+    assert.equal(minPeak(L.stacks, L.slotCount), s.peak, L.name);
   }
 });
 
 test('level 1 stays the fixed tutorial; retry gives the same layout', () => {
-  assert.equal(levelAt(0), LEVELS[0]);
+  assert.deepEqual(levelAt(0).stacks, LEVELS[0].stacks);
+  assert.equal(levelAt(0).slotCount, 5, 'level 1 uses the default 5-slot truck');
   for (const n of [2, 7, 25]) assert.deepEqual(generateLevel(n), levelAt(n - 1));
 });
 
@@ -45,7 +46,11 @@ test('different players get different layouts; the same player always gets the s
   setPlayerSeed(SEEDS[0]);
 });
 
-test('every generated level is solvable without items and its 3-star line is reachable', () => {
+test('every generated level is solvable with the default 5 slots and no items; 3-star line ≤ 4 slots', () => {
+  for (const L of levels) {
+    assert.equal(L.slotCount, 5, L.name);
+    assert.ok(minPeak(L.stacks, 5) <= 4 && L.star3MaxPeak <= 4, L.name);
+  }
   levels.slice(1).forEach((L, i) => {
     const sol = solve(cloneLevel(L));
     assert.ok(sol, L.name + ' unsolvable');

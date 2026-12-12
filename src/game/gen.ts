@@ -5,15 +5,18 @@ import { LEVELS, SLOT_COUNT, type LevelData } from "./logic";
 const COLORS = ["红", "黄", "蓝", "绿"];
 const MAX_STACKS = 6; // Main.ts STACK_POS 只摆得下 3–6 堆
 const MAX_DEPTH = 5; // 再高会顶出画面
-const CANDIDATES = 32;
-/** 失败率每关 +3 个百分点，第 9 关到顶 20%：30 件、6 堆、4 色、7 格车下随机布局很难稳定做到更难。 */
+/** 件数上限 21（7 组）：5 格车 + 3 色时，24 件以上挑不出接近 20% 失败率的布局（实测 5 种子 × 39 关：21 件 0 关偏离，24 件 7 关偏离） */
+const MAX_TRIPLES = 7;
+const CANDIDATES = 64; // 5 格车下好布局更稀，32 个候选会有 1/3 的关偏离目标
+/** 失败率每关 +3 个百分点，第 9 关到顶 20%。 */
 const FAIL_STEP = 0.03, FAIL_CAP = 0.2;
 
-/** 关卡参数（n 为 1 起的关号，n ≥ 2）。第 2 关两色、第 3 关加蓝、第 4 关起四色。 */
+/** 关卡参数（n 为 1 起的关号，n ≥ 2）。第 2 关红黄、第 3 关加蓝；第 4 关起每关从四色里随机挑 3 色
+ *  （5 格车配 4 色时，12 件的布局新手失败率最低也有 20% 以上，30 件最低 67%，做不出平缓曲线）。 */
 export function levelSpec(n: number): { triples: number; colors: number; target: number } {
   const target = Math.min(FAIL_CAP, FAIL_STEP * (n - 2));
   if (n <= 3) return { triples: n, colors: n, target };
-  return { triples: Math.min(4 + Math.floor((n - 4) / 3), (MAX_STACKS * MAX_DEPTH) / 3), colors: 4, target };
+  return { triples: Math.min(4 + Math.floor((n - 4) / 3), MAX_TRIPLES), colors: 3, target };
 }
 
 /** 一次遍历得到两个数（局面只由各堆剩余高度决定：车上每色件数 = 已拿件数 mod 3）：
@@ -67,18 +70,17 @@ function rng(seed: number): () => number {
   };
 }
 
-function candidate(n: number, rand: () => number): string[][] {
-  const { triples, colors } = levelSpec(n);
+function candidate(n: number, palette: string[], rand: () => number): string[][] {
+  const { triples } = levelSpec(n);
   const items: string[] = [];
-  for (let t = 0; t < triples; t++) items.push(COLORS[t % colors], COLORS[t % colors], COLORS[t % colors]);
+  for (let t = 0; t < triples; t++) items.push(palette[t % palette.length], palette[t % palette.length], palette[t % palette.length]);
   for (let i = items.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
     [items[i], items[j]] = [items[j], items[i]];
   }
-  // 堆越少越深越难：目标失败率 ≥10% 时只用最少的两种堆数；第 2 关固定 3 堆 × 2 层教「先拿上面」
+  // 堆数在能放下的范围内随机（堆越少越深越难，由失败率挑选来定）；第 2 关固定 3 堆 × 2 层教「先拿上面」
   const lo = Math.max(3, Math.ceil(items.length / MAX_DEPTH)), hi = n === 2 ? 3 : Math.min(MAX_STACKS, Math.max(lo, Math.ceil(items.length / 3)));
-  const top = levelSpec(n).target >= 0.1 ? Math.min(hi, lo + 1) : hi;
-  const count = lo + Math.floor(rand() * (top - lo + 1));
+  const count = lo + Math.floor(rand() * (hi - lo + 1));
   const stacks: string[][] = Array.from({ length: count }, (): string[] => []);
   items.forEach((c, i) => stacks[i % count].push(c));
   return stacks;
@@ -88,9 +90,12 @@ function candidate(n: number, rand: () => number): string[][] {
 function* build(n: number): Generator<void, LevelData> {
   const { target } = levelSpec(n);
   const rand = rng(Math.imul(n, 0x9e3779b1) ^ Math.imul(playerSeed, 0x85ebca6b));
+  const { colors } = levelSpec(n);
+  const drop = Math.floor(rand() * COLORS.length); // 第 4 关起去掉一色
+  const palette = n <= 3 ? COLORS.slice(0, colors) : COLORS.filter((_, i) => i !== drop);
   let pick: { stacks: string[][]; peak: number; fail: number } | null = null;
   for (let k = 0; k < CANDIDATES; k++) {
-    const stacks = candidate(n, rand);
+    const stacks = candidate(n, palette, rand);
     const r = analyze(stacks);
     if (r.peak < SLOT_COUNT && (!pick || Math.abs(r.fail - target) < Math.abs(pick.fail - target))) pick = { stacks, ...r };
     yield;
@@ -115,7 +120,9 @@ export function setPlayerSeed(seed: number): void {
   pending.clear();
 }
 /** 验收脚本用（?fixed=1）：第 2–9 关改回旧的手做关，旧脚本的点击序列才能复用。 */
+let handmade = false;
 export function useHandmadeLevels(): void {
+  handmade = true;
   for (let i = 1; i < LEVELS.length; i++) cache.set(i, LEVELS[i]);
 }
 /** 预生成第 i 关（0 起）的一步；生成完返回 true。 */
@@ -129,8 +136,10 @@ export function prewarm(i: number): boolean {
   pending.delete(i);
   return true;
 }
-/** 0 起下标；第 1 关固定用 levels.ts。同一关号永远同一布局。 */
+/** 第 1 关：levels.ts 的教学布局，车厢按默认 5 格（教学关 2 色 6 件，5 格不会满）。 */
+const FIRST: LevelData = { ...LEVELS[0], slotCount: SLOT_COUNT };
+/** 0 起下标；第 1 关固定。同一关号永远同一布局。 */
 export function levelAt(i: number): LevelData {
   while (!prewarm(i));
-  return i === 0 ? LEVELS[0] : cache.get(i)!;
+  return i === 0 ? (handmade ? LEVELS[0] : FIRST) : cache.get(i)!;
 }

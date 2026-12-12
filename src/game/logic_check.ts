@@ -64,7 +64,7 @@ export function runLogicCheck(): void {
   const e = lv([["红", "黄", "蓝"]], 2);
   clickStack(e, 0); clickStack(e, 0);
   assert(e.status === "lost", "slotCount 2 → lost at 2");
-  assert(cloneLevel({ name: "x", stacks: [] }).slotCount === 7, "default slotCount 7");
+  assert(cloneLevel({ name: "x", stacks: [] }).slotCount === 5, "default slotCount 5");
 
   // 9 关：每关可解，按解法通关；L4 起能构造出满格失败
   assert(LEVELS.length === 9, "LEVELS should have 9 levels, got " + LEVELS.length);
