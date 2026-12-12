@@ -114,6 +114,10 @@ export function setPlayerSeed(seed: number): void {
   cache.clear();
   pending.clear();
 }
+/** 验收脚本用（?fixed=1）：第 2–9 关改回旧的手做关，旧脚本的点击序列才能复用。 */
+export function useHandmadeLevels(): void {
+  for (let i = 1; i < LEVELS.length; i++) cache.set(i, LEVELS[i]);
+}
 /** 预生成第 i 关（0 起）的一步；生成完返回 true。 */
 export function prewarm(i: number): boolean {
   if (i === 0 || cache.has(i)) return true;

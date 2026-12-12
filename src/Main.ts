@@ -1,6 +1,6 @@
 const { regClass } = Laya;
 import { GameState, ColorId, cloneLevel, clickStack, clickTemp, roomEmpty, starsOf, ITEMS_FROM_LEVEL, canUndo, useUndo, canMoveOut, useMoveOut, canAddSlot, useAddSlot } from "./game/logic";
-import { levelAt, prewarm, setPlayerSeed } from "./game/gen";
+import { levelAt, prewarm, setPlayerSeed, useHandmadeLevels } from "./game/gen";
 import { runLogicCheck } from "./game/logic_check";
 import { launchParam, clientPixelsPerStage, requestItemReward, rewardIsPlaceholder, RewardResult, safeInsetsCss } from "./platform";
 
@@ -148,6 +148,7 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
     try { Laya.LocalStorage.setItem(SEED_KEY, String(playerSeed)); } catch { /* 存不了就只在本次有效 */ }
   }
   setPlayerSeed(Number(launchParam("seed")) >>> 0 || playerSeed);
+  if (launchParam("fixed") === "1") useHandmadeLevels(); // 验收脚本：第 2–9 关用旧手做关
   // 调试 ?lv=N（1 起）：直接从第 N 关开局，验收截图用
   let levelIndex = Math.max(0, Math.floor(Number(launchParam("lv")) || 1) - 1);
   let state: GameState = cloneLevel(levelAt(levelIndex));
