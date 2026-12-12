@@ -12,11 +12,14 @@ const loader = registerHooks({
 });
 const { LEVELS, cloneLevel, clickStack } = await import(new URL('logic.ts', game));
 const { solve } = await import(new URL('logic_check.ts', game));
-const { levelAt, generateLevel, levelSpec, minPeak, analyze } = await import(new URL('gen.ts', game));
+const { levelAt, generateLevel, levelSpec, minPeak, analyze, setPlayerSeed } = await import(new URL('gen.ts', game));
 loader.deregister();
 
-const N = 60;
-const levels = Array.from({ length: N }, (_, i) => levelAt(i));
+const N = 40, SEEDS = [1, 12345, 2026121299];
+const levelsFor = (seed) => { setPlayerSeed(seed); return Array.from({ length: N }, (_, i) => levelAt(i)); };
+const bySeed = new Map(SEEDS.map((seed) => [seed, levelsFor(seed)]));
+const levels = bySeed.get(SEEDS[0]);
+setPlayerSeed(SEEDS[0]);
 
 test('minPeak agrees with the DFS solver on the hand-made levels', () => {
   for (const L of LEVELS) {
@@ -29,6 +32,17 @@ test('minPeak agrees with the DFS solver on the hand-made levels', () => {
 test('level 1 stays the fixed tutorial; retry gives the same layout', () => {
   assert.equal(levelAt(0), LEVELS[0]);
   for (const n of [2, 7, 25]) assert.deepEqual(generateLevel(n), levelAt(n - 1));
+});
+
+test('different players get different layouts; the same player always gets the same one', () => {
+  const [a, b, c] = SEEDS.map((seed) => bySeed.get(seed));
+  for (const other of [b, c]) {
+    const same = a.slice(2, 20).filter((L, i) => JSON.stringify(L.stacks) === JSON.stringify(other[i + 2].stacks)).length;
+    assert.ok(same <= 1, 'layouts shared between players: ' + same);
+    assert.equal(other[0], a[0], 'level 1 stays the fixed tutorial for everyone');
+  }
+  assert.deepEqual(levelsFor(SEEDS[1]).map((L) => L.stacks), b.map((L) => L.stacks));
+  setPlayerSeed(SEEDS[0]);
 });
 
 test('every generated level is solvable without items and its 3-star line is reachable', () => {
@@ -62,9 +76,9 @@ test('difficulty: item count is a 3-level staircase; novice fail rate tracks the
     const sizes = [n, n + 1, n + 2].map((k) => levelAt(k - 1).stacks.flat().length);
     assert.ok(sizes[0] === sizes[2], 'same count within tier ' + n);
   }
-  for (let n = 2; n <= N; n++) {
-    const { fail } = analyze(levelAt(n - 1).stacks), { target } = levelSpec(n);
-    assert.ok(Math.abs(fail - target) <= 0.05, `level ${n} fail ${fail.toFixed(3)} target ${target.toFixed(3)}`);
+  for (const [seed, list] of bySeed) for (let n = 2; n <= N; n++) {
+    const { fail } = analyze(list[n - 1].stacks), { target } = levelSpec(n);
+    assert.ok(Math.abs(fail - target) <= 0.05, `seed ${seed} level ${n} fail ${fail.toFixed(3)} target ${target.toFixed(3)}`);
   }
   for (let n = 2; n + 1 <= N; n++) assert.ok(levelSpec(n + 1).target >= levelSpec(n).target, 'target never drops at ' + n);
 });

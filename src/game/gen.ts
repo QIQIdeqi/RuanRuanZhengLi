@@ -1,13 +1,13 @@
-/** 无限关：第 1 关固定（教学），第 2 关起按关号做种子随机生成，同一关号永远同一布局（重试同布局）。
+/** 无限关：第 1 关固定（教学），第 2 关起按「玩家种子 + 关号」随机生成：每个玩家布局不同，同一玩家重试同布局。
  *  件数每 3 关涨一档（同档 3 关件数不变），难度按「新手玩家失败率」逐关线性上调，到上限后持平。 */
 import { LEVELS, SLOT_COUNT, type LevelData } from "./logic";
 
 const COLORS = ["红", "黄", "蓝", "绿"];
 const MAX_STACKS = 6; // Main.ts STACK_POS 只摆得下 3–6 堆
 const MAX_DEPTH = 5; // 再高会顶出画面
-const CANDIDATES = 24;
-/** 失败率每关 +1.2 个百分点，最高 20%：30 件、6 堆、4 色、7 格车下随机布局很难稳定做到更难。 */
-const FAIL_STEP = 0.012, FAIL_CAP = 0.2;
+const CANDIDATES = 32;
+/** 失败率每关 +3 个百分点，第 9 关到顶 20%：30 件、6 堆、4 色、7 格车下随机布局很难稳定做到更难。 */
+const FAIL_STEP = 0.03, FAIL_CAP = 0.2;
 
 /** 关卡参数（n 为 1 起的关号，n ≥ 2）。第 2 关两色、第 3 关加蓝、第 4 关起四色。 */
 export function levelSpec(n: number): { triples: number; colors: number; target: number } {
@@ -75,9 +75,10 @@ function candidate(n: number, rand: () => number): string[][] {
     const j = Math.floor(rand() * (i + 1));
     [items[i], items[j]] = [items[j], items[i]];
   }
-  // 堆越少越深越难；第 2 关固定 3 堆 × 2 层教「先拿上面」
+  // 堆越少越深越难：目标失败率 ≥10% 时只用最少的两种堆数；第 2 关固定 3 堆 × 2 层教「先拿上面」
   const lo = Math.max(3, Math.ceil(items.length / MAX_DEPTH)), hi = n === 2 ? 3 : Math.min(MAX_STACKS, Math.max(lo, Math.ceil(items.length / 3)));
-  const count = lo + Math.floor(rand() * (hi - lo + 1));
+  const top = levelSpec(n).target >= 0.1 ? Math.min(hi, lo + 1) : hi;
+  const count = lo + Math.floor(rand() * (top - lo + 1));
   const stacks: string[][] = Array.from({ length: count }, (): string[] => []);
   items.forEach((c, i) => stacks[i % count].push(c));
   return stacks;
@@ -86,7 +87,7 @@ function candidate(n: number, rand: () => number): string[][] {
 /** 每次 next() 只试一个候选，供表现层分帧预生成下一关，避免点「下一关」时卡顿。 */
 function* build(n: number): Generator<void, LevelData> {
   const { target } = levelSpec(n);
-  const rand = rng(n * 2654435761);
+  const rand = rng(Math.imul(n, 0x9e3779b1) ^ Math.imul(playerSeed, 0x85ebca6b));
   let pick: { stacks: string[][]; peak: number; fail: number } | null = null;
   for (let k = 0; k < CANDIDATES; k++) {
     const stacks = candidate(n, rand);
@@ -105,6 +106,14 @@ export function generateLevel(n: number): LevelData {
 
 const cache = new Map<number, LevelData>();
 const pending = new Map<number, Generator<void, LevelData>>();
+let playerSeed = 0;
+/** 换玩家种子（启动时从本地存档读）；已生成的关作废。 */
+export function setPlayerSeed(seed: number): void {
+  if ((seed >>> 0) === playerSeed) return;
+  playerSeed = seed >>> 0;
+  cache.clear();
+  pending.clear();
+}
 /** 预生成第 i 关（0 起）的一步；生成完返回 true。 */
 export function prewarm(i: number): boolean {
   if (i === 0 || cache.has(i)) return true;

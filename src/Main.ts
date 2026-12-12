@@ -1,6 +1,6 @@
 const { regClass } = Laya;
 import { GameState, ColorId, cloneLevel, clickStack, clickTemp, roomEmpty, starsOf, ITEMS_FROM_LEVEL, canUndo, useUndo, canMoveOut, useMoveOut, canAddSlot, useAddSlot } from "./game/logic";
-import { levelAt, prewarm } from "./game/gen";
+import { levelAt, prewarm, setPlayerSeed } from "./game/gen";
 import { runLogicCheck } from "./game/logic_check";
 import { launchParam, clientPixelsPerStage, requestItemReward, rewardIsPlaceholder, RewardResult, safeInsetsCss } from "./platform";
 
@@ -139,6 +139,15 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
   const W = () => Laya.stage.width;
   const H = () => Laya.stage.height;
 
+  // 每个玩家一个随机种子（首次启动生成并存档），随机关按它出布局；调试 ?seed=N 临时指定
+  const SEED_KEY = "ruanruan_seed_v1";
+  let playerSeed = 0;
+  try { playerSeed = Number(Laya.LocalStorage.getItem(SEED_KEY)) >>> 0; } catch { /* 读不到就新建 */ }
+  if (!playerSeed) {
+    playerSeed = 1 + Math.floor(Math.random() * 0x7ffffffe);
+    try { Laya.LocalStorage.setItem(SEED_KEY, String(playerSeed)); } catch { /* 存不了就只在本次有效 */ }
+  }
+  setPlayerSeed(Number(launchParam("seed")) >>> 0 || playerSeed);
   // 调试 ?lv=N（1 起）：直接从第 N 关开局，验收截图用
   let levelIndex = Math.max(0, Math.floor(Number(launchParam("lv")) || 1) - 1);
   let state: GameState = cloneLevel(levelAt(levelIndex));
@@ -2166,6 +2175,7 @@ function startGreybox(saturationPercent: number, palettes: Record<string, Laya.T
     temps: () => state.temp.map((c, k) => { const v = itemScreen(state.stacks.length + k, 0); return v && { si: state.stacks.length + k, c, x: Math.round(v.x), y: Math.round(v.y) }; }),
     cam: () => [camYaw, camPitch, camZoom, camera.orthographicVerticalSize],
     level: () => levelIndex,
+    seed: () => playerSeed,
     lit: () => litColor,
     layout: () => ({ safe: SAFE, roomK: ROOM_K, truckZ: TRUCK_Z, viewTop: VIEW_TOP, bottomBar: BOTTOM_BAR }),
     stage: () => [W(), H()],
