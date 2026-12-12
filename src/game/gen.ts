@@ -1,0 +1,123 @@
+/** 无限关：第 1 关固定（教学），第 2 关起按关号做种子随机生成，同一关号永远同一布局（重试同布局）。
+ *  件数每 3 关涨一档（同档 3 关件数不变），难度按「新手玩家失败率」逐关线性上调，到上限后持平。 */
+import { LEVELS, SLOT_COUNT, type LevelData } from "./logic";
+
+const COLORS = ["红", "黄", "蓝", "绿"];
+const MAX_STACKS = 6; // Main.ts STACK_POS 只摆得下 3–6 堆
+const MAX_DEPTH = 5; // 再高会顶出画面
+const CANDIDATES = 24;
+/** 失败率每关 +1.2 个百分点，最高 20%：30 件、6 堆、4 色、7 格车下随机布局很难稳定做到更难。 */
+const FAIL_STEP = 0.012, FAIL_CAP = 0.2;
+
+/** 关卡参数（n 为 1 起的关号，n ≥ 2）。第 2 关两色、第 3 关加蓝、第 4 关起四色。 */
+export function levelSpec(n: number): { triples: number; colors: number; target: number } {
+  const target = Math.min(FAIL_CAP, FAIL_STEP * (n - 2));
+  if (n <= 3) return { triples: n, colors: n, target };
+  return { triples: Math.min(4 + Math.floor((n - 4) / 3), (MAX_STACKS * MAX_DEPTH) / 3), colors: 4, target };
+}
+
+/** 一次遍历得到两个数（局面只由各堆剩余高度决定：车上每色件数 = 已拿件数 mod 3）：
+ *  peak：不用道具时最少要几格车（无解 = Infinity）；
+ *  fail：新手玩家的失败率——能凑 3 就凑，否则随手点任一堆顶。 */
+export function analyze(stacks: string[][], slots = SLOT_COUNT): { peak: number; fail: number } {
+  const names = [...new Set(([] as string[]).concat(...stacks))];
+  const col = stacks.map((s) => s.map((c) => names.indexOf(c)));
+  const h = stacks.map((s) => s.length);
+  const radix = h.map((x) => x + 1);
+  const stride = radix.map((_, i) => radix.slice(0, i).reduce((a, b) => a * b, 1));
+  const size = radix.reduce((a, b) => a * b, 1);
+  const peakMemo = new Int8Array(size).fill(-1); // 127 = 无解
+  const winMemo = new Float64Array(size);
+  const taken = new Array(names.length).fill(0);
+  let car = 0, key = size - 1, left = h.reduce((a, b) => a + b, 0);
+  const visit = (): void => {
+    if (peakMemo[key] >= 0) return;
+    if (left === 0) { peakMemo[key] = 0; winMemo[key] = 1; return; }
+    let peak = 127, sumAll = 0, nAll = 0, sumPack = 0, nPack = 0;
+    for (let i = 0; i < h.length; i++) {
+      if (!h[i]) continue;
+      const c = col[i][h[i] - 1], packs = taken[c] % 3 === 2, next = car + (packs ? -2 : 1);
+      nAll++; if (packs) nPack++;
+      if (next >= slots) continue;
+      const saved = car;
+      h[i]--; taken[c]++; car = next; key -= stride[i]; left--;
+      visit();
+      peak = Math.min(peak, Math.max(next, peakMemo[key]));
+      sumAll += winMemo[key]; if (packs) sumPack += winMemo[key];
+      h[i]++; taken[c]--; car = saved; key += stride[i]; left++;
+    }
+    peakMemo[key] = peak;
+    winMemo[key] = nPack ? sumPack / nPack : sumAll / nAll;
+  };
+  visit();
+  return { peak: peakMemo[key] === 127 ? Infinity : peakMemo[key], fail: 1 - winMemo[key] };
+}
+
+export function minPeak(stacks: string[][], slots = SLOT_COUNT): number {
+  return analyze(stacks, slots).peak;
+}
+
+function rng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function candidate(n: number, rand: () => number): string[][] {
+  const { triples, colors } = levelSpec(n);
+  const items: string[] = [];
+  for (let t = 0; t < triples; t++) items.push(COLORS[t % colors], COLORS[t % colors], COLORS[t % colors]);
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  // 堆越少越深越难；第 2 关固定 3 堆 × 2 层教「先拿上面」
+  const lo = Math.max(3, Math.ceil(items.length / MAX_DEPTH)), hi = n === 2 ? 3 : Math.min(MAX_STACKS, Math.max(lo, Math.ceil(items.length / 3)));
+  const count = lo + Math.floor(rand() * (hi - lo + 1));
+  const stacks: string[][] = Array.from({ length: count }, (): string[] => []);
+  items.forEach((c, i) => stacks[i % count].push(c));
+  return stacks;
+}
+
+/** 每次 next() 只试一个候选，供表现层分帧预生成下一关，避免点「下一关」时卡顿。 */
+function* build(n: number): Generator<void, LevelData> {
+  const { target } = levelSpec(n);
+  const rand = rng(n * 2654435761);
+  let pick: { stacks: string[][]; peak: number; fail: number } | null = null;
+  for (let k = 0; k < CANDIDATES; k++) {
+    const stacks = candidate(n, rand);
+    const r = analyze(stacks);
+    if (r.peak < SLOT_COUNT && (!pick || Math.abs(r.fail - target) < Math.abs(pick.fail - target))) pick = { stacks, ...r };
+    yield;
+  }
+  if (!pick) throw new Error(`第${n}关生成失败`);
+  return { name: `第${n}关`, slotCount: SLOT_COUNT, stacks: pick.stacks, star3MaxPeak: Math.min(SLOT_COUNT - 1, pick.peak + 1) };
+}
+
+export function generateLevel(n: number): LevelData {
+  const it = build(n);
+  for (;;) { const r = it.next(); if (r.done) return r.value; }
+}
+
+const cache = new Map<number, LevelData>();
+const pending = new Map<number, Generator<void, LevelData>>();
+/** 预生成第 i 关（0 起）的一步；生成完返回 true。 */
+export function prewarm(i: number): boolean {
+  if (i === 0 || cache.has(i)) return true;
+  let it = pending.get(i);
+  if (!it) pending.set(i, (it = build(i + 1)));
+  const r = it.next();
+  if (!r.done) return false;
+  cache.set(i, r.value);
+  pending.delete(i);
+  return true;
+}
+/** 0 起下标；第 1 关固定用 levels.ts。同一关号永远同一布局。 */
+export function levelAt(i: number): LevelData {
+  while (!prewarm(i));
+  return i === 0 ? LEVELS[0] : cache.get(i)!;
+}

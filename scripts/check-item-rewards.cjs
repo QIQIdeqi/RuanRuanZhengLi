@@ -50,12 +50,12 @@ module.exports = async function checkItemRewards() {
     return context;
   }
   const Laya = {
-    stage, Browser: { clientWidth: 375 }, regClass: () => noop, Script: class {}, Event: { CLICK: "click" }, timer: { clearAll: noop },
+    stage, Browser: { clientWidth: 375 }, regClass: () => noop, Script: class {}, Event: { CLICK: "click" }, timer: { clearAll: noop, clear: noop, frameLoop: noop },
     LocalStorage: {
       getItem: () => JSON.stringify({ granted: true, ...empty }),
       setItem: (key, json) => { assert.equal(key, "ruanruan_items_v1"); writes.push(JSON.parse(json)); },
     },
-    loader: { load: () => ({ data: { nodes: [] } }) }, Tween: { killAll: noop },
+    loader: { load: () => ({ data: { nodes: [] } }) }, Loader: { TEXTURE2D: "TEXTURE2D" }, ShadowMode: { SoftHigh: "SoftHigh" }, Tween: { killAll: noop },
     CameraClearFlags: {}, AmbientMode: {}, Camera: Sprite, Scene3D: Sprite, Sprite3D: Sprite, Sprite, Text: Sprite,
     Color: class {}, Vector3: class {}, Vector4: class {}, Viewport: class {},
   };
@@ -65,6 +65,7 @@ module.exports = async function checkItemRewards() {
   const modules = {
     "./game/logic": { ...logic, cloneLevel: (level) => (round = logic.cloneLevel(level)) },
     "./game/logic_check": { runLogicCheck: noop }, "./platform": adapter,
+    "./game/gen": runModule(compile("game/gen"), () => logic).exports,
   };
   const game = runModule(main, (name) => modules[name]);
   await game.$_main_();

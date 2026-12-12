@@ -1,5 +1,6 @@
 const { regClass } = Laya;
-import { LEVELS, GameState, ColorId, cloneLevel, clickStack, clickTemp, roomEmpty, starsOf, ITEMS_FROM_LEVEL, canUndo, useUndo, canMoveOut, useMoveOut, canAddSlot, useAddSlot } from "./game/logic";
+import { GameState, ColorId, cloneLevel, clickStack, clickTemp, roomEmpty, starsOf, ITEMS_FROM_LEVEL, canUndo, useUndo, canMoveOut, useMoveOut, canAddSlot, useAddSlot } from "./game/logic";
+import { levelAt, prewarm } from "./game/gen";
 import { runLogicCheck } from "./game/logic_check";
 import { launchParam, clientPixelsPerStage, requestItemReward, rewardIsPlaceholder, RewardResult, safeInsetsCss } from "./platform";
 
@@ -28,17 +29,15 @@ const COPY = {
   WIN_L1: "过关！\n两组同款都打包好啦♪",
   WIN_A: "过关！\n打包完成，房间清爽啦♪",
   WIN_B: "过关！\n全部搬走，今天也整整齐齐～",
-  WIN_LAST: "全部过关！\n五堆顶层都扫一眼再点，\n今天也整整齐齐～",
   LOSE_A: "车厢塞满啦\n凑不齐就搬不走～",
   LOSE_B: "差一点点\n换个顺序再试试",
   LOSE_L45: "车厢塞满啦\n先把车上有的颜色凑满，\n别什么新颜色都往车上放",
   LOSE_L8: "差一点点\n别一路挖一整列，\n看车上有啥，先找能配对的",
-  LOSE_L9: "差一点点\n五堆顶层都扫一眼再点，\n别死盯一堆",
 } as const;
-// ponytail: 关名取 levels.ts 的「第N关 · xxx」后半；按 levelIndex 取文案
-const LEVEL_TITLE = LEVELS.map((l) => l.name.split("·")[1]?.trim() ?? l.name);
-const WIN_COPY = LEVELS.map((_, i) => (i === 0 ? COPY.WIN_L1 : i === LEVELS.length - 1 ? COPY.WIN_LAST : i % 2 ? COPY.WIN_A : COPY.WIN_B));
-const LOSE_COPY = LEVELS.map((_, i) => [COPY.LOSE_A, COPY.LOSE_A, COPY.LOSE_A, COPY.LOSE_L45, COPY.LOSE_L45, COPY.LOSE_A, COPY.LOSE_B, COPY.LOSE_L8, COPY.LOSE_L9][i] ?? COPY.LOSE_A);
+// 关名取「第N关 · xxx」后半（随机关没有副标题就用全名）；按 levelIndex 取文案
+const levelTitle = (i: number) => levelAt(i).name.split("·")[1]?.trim() ?? levelAt(i).name;
+const winCopy = (i: number) => (i === 0 ? COPY.WIN_L1 : i % 2 ? COPY.WIN_A : COPY.WIN_B);
+const loseCopy = (i: number) => (i < 3 ? COPY.LOSE_A : [COPY.LOSE_L45, COPY.LOSE_B, COPY.LOSE_L8][i % 3]);
 
 /** RGB 0–1 */
 const COLOR_RGB: Record<string, [number, number, number]> = {
@@ -101,7 +100,17 @@ async function bootMover(): Promise<void> {
     const top = GLB_FURN[color].data.nodes.find((n: { name?: string }) => /^top_socket(?:\.\d+)?$/.test(n.name ?? ""));
     if (top?.translation) FURN_TOP[color] = top.translation[1];
   }
-  startGreybox();
+  const sat = launchParam("sat");
+  const percent = sat === "100" || sat === "140" ? Number(sat) : 120; // 默认彩度 1.20；?sat=100 回原色
+  const palettes: Record<string, Laya.Texture2D> = {};
+  if (percent !== 100) {
+    const loadPalette = (name: string) => Laya.loader.load(`resources/${name}-sat${percent}.png`, Laya.Loader.TEXTURE2D);
+    const [shared, cover] = await Promise.all([loadPalette("furniture"), loadPalette("books")]);
+    if (!shared || !cover) throw new Error(`家具彩度 ${percent} 色板加载失败`);
+    palettes["红"] = palettes["黄"] = palettes["蓝"] = shared;
+    palettes["绿"] = cover;
+  }
+  startGreybox(percent, palettes);
 }
 /** 家具 glb（按颜色）；没有的颜色仍用几何拼装 */
 const GLB_FURN: Record<string, any> = {};
@@ -110,9 +119,17 @@ const GLB_SCENE: Record<string, any> = {};
 const GLB_GAIN = 0.9; // 总控定稿 2026-12-08
 /** glb 贴图主色（sRGB 0–1）：描边 = 主色 +0.25（绿不用薄荷色 COLOR_RGB.绿） */
 const GLB_MAIN: Record<string, number[]> = { 红: [202 / 255, 63 / 255, 48 / 255], 黄: [241 / 255, 196 / 255, 15 / 255], 蓝: [84 / 255, 159 / 255, 233 / 255], 绿: [79 / 255, 141 / 255, 62 / 255] };
-function startGreybox(): void {
+function startGreybox(saturationPercent: number, palettes: Record<string, Laya.Texture2D>): void {
   // 调试 ?slow=N：搬运动画时长 ×N（只影响 tween 时长，不改 logic）
   const SLOW = Math.max(1, Number(launchParam("slow")) || 1);
+  // 验收开关：不传参数保留原画面，选型后再改默认值。
+  const shadowParam = launchParam("shadow");
+  // 默认方向投影 0.55（2026-12-12 选定）；?shadow=none 关掉做对照
+  const SHADOW_MODE = shadowParam === "contact" || shadowParam === "none" || shadowParam === "both" ? shadowParam : "directional";
+  const DIR_SHADOW = SHADOW_MODE === "directional" || SHADOW_MODE === "both";
+  const CONTACT_SHADOW = SHADOW_MODE === "contact" || SHADOW_MODE === "both";
+  const shadowK = Number(launchParam("shadowk"));
+  const SHADOW_STRENGTH = shadowK >= 0.1 && shadowK <= 1 ? shadowK : 0.55;
   try {
     runLogicCheck();
   } catch (e) {
@@ -123,8 +140,8 @@ function startGreybox(): void {
   const H = () => Laya.stage.height;
 
   // 调试 ?lv=N（1 起）：直接从第 N 关开局，验收截图用
-  let levelIndex = Math.max(0, Math.min(LEVELS.length - 1, (Number(launchParam("lv")) || 1) - 1));
-  let state: GameState = cloneLevel(LEVELS[levelIndex]);
+  let levelIndex = Math.max(0, Math.floor(Number(launchParam("lv")) || 1) - 1);
+  let state: GameState = cloneLevel(levelAt(levelIndex));
   let roundId = 1;
   let pendingRewardRound: number | null = null;
   let flashMsg = "";
@@ -159,6 +176,12 @@ function startGreybox(): void {
   const light = lightNode.addComponent(Laya.DirectionLightCom) as Laya.DirectionLightCom;
   light.color = new Laya.Color(1, 0.96, 0.88);
   light.intensity = 1.15;
+  if (DIR_SHADOW) {
+    light.shadowMode = Laya.ShadowMode.SoftHigh;
+    light.shadowResolution = 1024;
+    light.shadowDistance = 30;
+    light.shadowStrength = SHADOW_STRENGTH;
+  }
   lightNode.transform.localRotationEuler = new Laya.Vector3(-50, 30, 0);
   scene.addChild(lightNode);
 
@@ -282,6 +305,7 @@ function startGreybox(): void {
     const x = t.x - truckHalf() - 0.1, z = TRUCK_Z + 0.15 + (Math.random() - 0.5) * 0.5;
     const p = new Laya.MeshSprite3D(Laya.PrimitiveMesh.createSphere(0.5, 10, 10));
     p.meshRenderer.sharedMaterial = PUFF_MATS[Math.floor(Math.random() * PUFF_MATS.length)];
+    p.meshRenderer.castShadow = p.meshRenderer.receiveShadow = false;
     const s0 = 0.32 + Math.random() * 0.18;
     p.transform.localPosition = new Laya.Vector3(x, 0.35, z);
     p.transform.localScale = new Laya.Vector3(s0, s0, s0);
@@ -350,7 +374,7 @@ function startGreybox(): void {
     const gen = animGen;
     const tr = truckRoot.transform;
     const live = () => gen === animGen && departPhase === 1;
-    const drive = (levelIndex === LEVELS.length - 1 ? 2600 : 1700) * SLOW;
+    const drive = 1700 * SLOW;
     console.log("RR_DEPART start", levelIndex, 600 * SLOW + drive);
     startWave();
     Laya.timer.once(120 * SLOW, DEPART_FX, () => live() && Laya.timer.loop(70 * SLOW, DEPART_FX, () => live() && spawnTailPuff()));
@@ -419,7 +443,7 @@ function startGreybox(): void {
     hideBubble();
     abortAnims();
     levelIndex = i;
-    state = cloneLevel(LEVELS[levelIndex]);
+    state = cloneLevel(levelAt(levelIndex));
     roundId++;
     pendingRewardRound = null;
     flashMsg = "";
@@ -440,10 +464,16 @@ function startGreybox(): void {
     rebuildRoom(true);
     ensureCrew();
     renderUI();
+    // 分帧预生成下一关（每帧试一个候选），点「下一关」时不卡
+    Laya.timer.clear(null, prewarmNext);
+    Laya.timer.frameLoop(1, null, prewarmNext);
+  }
+  function prewarmNext(): void {
+    if (prewarm(levelIndex + 1)) Laya.timer.clear(null, prewarmNext);
   }
   const btnRestart = makeButton(COPY.BTN_RETRY, () => loadLevel(levelIndex));
   const btnNext = makeButton(COPY.BTN_NEXT, () => {
-    if (levelIndex < LEVELS.length - 1) loadLevel(levelIndex + 1);
+    loadLevel(levelIndex + 1);
   });
   ui.addChild(btnRestart);
   ui.addChild(btnNext);
@@ -523,7 +553,11 @@ function startGreybox(): void {
   }
   function useSceneMats(n: Laya.Sprite3D): void {
     const mr = n.getComponent(Laya.MeshRenderer) as Laya.MeshRenderer;
-    if (mr) mr.sharedMaterials = mr.sharedMaterials.map(sceneMat);
+    if (mr) {
+      mr.sharedMaterials = mr.sharedMaterials.map(sceneMat);
+      mr.castShadow = false;
+      mr.receiveShadow = DIR_SHADOW && n.name === "floor_body";
+    }
     for (let i = 0; i < n.numChildren; i++) useSceneMats(n.getChildAt(i) as Laya.Sprite3D);
   }
   function findNode(n: Laya.Sprite3D, name: string): Laya.Sprite3D | null {
@@ -547,6 +581,7 @@ function startGreybox(): void {
   ): Laya.MeshSprite3D {
     const m = new Laya.MeshSprite3D(Laya.PrimitiveMesh.createBox(sx, sy, sz));
     m.meshRenderer.sharedMaterial = material;
+    m.meshRenderer.castShadow = m.meshRenderer.receiveShadow = false;
     m.transform.localPosition = new Laya.Vector3(x, y, z);
     parent.addChild(m);
     return m;
@@ -626,9 +661,12 @@ function startGreybox(): void {
     sh.transform.localPosition = new Laya.Vector3(b.pos.x - (sx - 1) * b.c.x, b.pos.y - (sy - 1) * b.c.y - dy, b.pos.z - (sz - 1) * b.c.z);
   }
 
+  const originalRoomTextures = new WeakMap<Laya.Sprite3D, [Laya.Material, Laya.BaseTexture][]>();
   /** 书页单独调亮度；描边子树只用剔除正面的纯色材质。 */
   function addGlbFurniture(root: Laya.Sprite3D, color: string, k: number, freeTop: boolean, dim: boolean, showOutline: boolean, pair: boolean): void {
     const kp = (dim ? 0.55 : freeTop ? 0.95 : 0.8) * GLB_GAIN;
+    const palette = showOutline && !dim ? palettes[color] : undefined;
+    if (palette) originalRoomTextures.set(root, []);
     const walk = (n: Laya.Sprite3D, outline?: Laya.UnlitMaterial) => {
       if (n.name === "outline_shell") {
         n.active = showOutline;
@@ -648,6 +686,11 @@ function startGreybox(): void {
             const m = m0.clone() as Laya.Material;
             const f = Math.pow(m0.name === "pages_mat" ? kp : k * GLB_GAIN, 2.2);
             m.setVector4("u_BaseColorFactor", new Laya.Vector4(f, f, f, 1));
+            // 只替换可点房内家具的本体色板。书页、描边、暗档和车上货物均走原材质。
+            if (palette && m0.name !== "pages_mat") {
+              originalRoomTextures.get(root).push([m, m0.getTexture("u_BaseColorTexture")]);
+              m.setTexture("u_BaseColorTexture", palette);
+            }
             if (dim) {
               const a = Math.min(0.25, 0.18 * Math.pow(GLB_GAIN / 1.15, 2.2)), tex = m.getTexture("u_BaseColorTexture");
               if (tex) { m.setTexture("u_EmissionTexture", tex); m.setDefine(Laya.Shader3D.getDefineByName("EMISSIONMAP"), true); }
@@ -665,14 +708,70 @@ function startGreybox(): void {
     root.addChild(s);
   }
 
+  function setFurnitureShadow(n: Laya.Sprite3D, cast: boolean): void {
+    const body = cast && n.name !== "outline_shell";
+    const mr = n.getComponent(Laya.MeshRenderer) as Laya.MeshRenderer;
+    if (mr) { mr.castShadow = body; mr.receiveShadow = false; }
+    for (let i = 0; i < n.numChildren; i++) setFurnitureShadow(n.getChildAt(i) as Laya.Sprite3D, body);
+  }
+
+  let contactMat: Laya.UnlitMaterial | null = null;
+  function addContactShadow(base: Laya.Sprite3D, floorY: number, si: number): void {
+    // 只取底部 0.06 格的实体顶点，不能把沙发靠背、灯罩或描边算进脚印。
+    let minX = Infinity, minZ = Infinity, maxX = -Infinity, maxZ = -Infinity;
+    const p = new Laya.Vector3(), footY = base.transform.position.y + 0.06;
+    const walk = (n: Laya.Sprite3D) => {
+      if (n.name === "outline_shell") return;
+      const mesh = (n.getComponent(Laya.MeshFilter) as Laya.MeshFilter)?.sharedMesh;
+      if (mesh) {
+        const vertices: Laya.Vector3[] = [];
+        mesh.getPositions(vertices);
+        for (const v of vertices) {
+          Laya.Vector3.transformCoordinate(v, n.transform.worldMatrix, p);
+          if (p.y > footY) continue;
+          minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+          minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z);
+        }
+      }
+      for (let i = 0; i < n.numChildren; i++) walk(n.getChildAt(i) as Laya.Sprite3D);
+    };
+    walk(base);
+    if (!Number.isFinite(minX)) return;
+    if (!contactMat) {
+      const size = 128, pixels = new Uint8Array(size * size * 4);
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const u = (x + 0.5) / size * 2 - 1, v = (y + 0.5) / size * 2 - 1;
+        const radius = Math.pow(Math.pow(u, 4) + Math.pow(v, 4), 0.25);
+        const t = Math.max(0, Math.min(1, (1 - radius) / 0.4));
+        pixels[(y * size + x) * 4 + 3] = Math.round(255 * 0.16 * t * t * (3 - 2 * t));
+      }
+      const tex = new Laya.Texture2D(size, size, Laya.TextureFormat.R8G8B8A8, false, false);
+      tex.setPixelsData(pixels, false, false);
+      tex.filterMode = Laya.FilterMode.Bilinear;
+      tex.wrapModeU = tex.wrapModeV = Laya.WrapMode.Clamp;
+      tex.lock = true;
+      contactMat = glowMat(1, 1, 1);
+      contactMat.renderMode = Laya.UnlitMaterial.RENDERMODE_TRANSPARENT;
+      contactMat.albedoTexture = tex;
+      contactMat.lock = true;
+    }
+    const shadow = new Laya.MeshSprite3D(Laya.PrimitiveMesh.createPlane(maxX - minX + 0.20, maxZ - minZ + 0.20));
+    shadow.name = "contact_shadow_" + si;
+    shadow.meshRenderer.sharedMaterial = contactMat;
+    shadow.meshRenderer.castShadow = shadow.meshRenderer.receiveShadow = false;
+    roomRoot.addChild(shadow);
+    shadow.transform.position = new Laya.Vector3((minX + maxX) / 2, floorY + 0.003, (minZ + maxZ) / 2);
+  }
+
   /** cargo=true：车上的货（含 slot_7）——颜色用可搬顶档，但不加描边、不加接触影、不放大。 */
   function makeFurniture(color: ColorId, dim: boolean, freeTop: boolean, cargo = false, pair = false): Laya.Sprite3D {
     const root = new Laya.Sprite3D("furn_" + color);
     const buriedK = color === "蓝" ? 0.55 : 0.3; // 被压台灯仍能辨认细杆与灯罩
     const k = (dim ? buriedK : freeTop ? 1.15 : 0.78) * (color === "黄" ? 0.85 : 1);
     const showOutline = freeTop && !cargo;
-    // 接触投影已去掉，等真实光影一起做；顶件不再整体放大，只靠描边区分
+    // 接地影按堆统一生成，顶件仍只靠描边区分。
     addGlbFurniture(root, color, k, freeTop, dim, showOutline, pair && showOutline);
+    setFurnitureShadow(root, DIR_SHADOW && !cargo);
     return root;
   }
 
@@ -693,7 +792,7 @@ function startGreybox(): void {
   const TEMP_S = 0.62; // 暂存件缩放
   let tempMeshes: Laya.Sprite3D[] = [];
   function stackLocalPos(si: number): { x: number; z: number } {
-    const n = LEVELS[levelIndex].stacks.length;
+    const n = levelAt(levelIndex).stacks.length;
     if (si >= n) { const t = TEMP_POS[si - n]; return { x: t[0], z: t[1] * ROOM_K }; }
     const p = STACK_POS[n]?.[si];
     if (p) return { x: p[0], z: p[1] * ROOM_K };
@@ -971,7 +1070,7 @@ function startGreybox(): void {
     else Laya.timer.clear(PAIR_MATS, breathePair);
 
     const stacks = state.stacks;
-    const lv = LEVELS[levelIndex];
+    const lv = levelAt(levelIndex);
 
     // 房间 glb（地板/墙/门/窗/床/书架/装饰）：材质克隆缓存，baseColorFactor = GAIN^2.2 × boost（全清后 ×1.18），墙/窗/画框再 ×1.6
     const allClear = roomEmpty(state);
@@ -986,7 +1085,7 @@ function startGreybox(): void {
 
     // per-cell floor pads: cleaned cell = lighter wood + white rim; just-cleared = bright flash
     stacks.forEach((stack, si) => {
-      if (stack.length === 0 && !cleaned[si] && LEVELS[levelIndex].stacks[si]?.length) {
+      if (stack.length === 0 && !cleaned[si] && levelAt(levelIndex).stacks[si]?.length) {
         cleaned[si] = true;
         flashCells.push(si);
       }
@@ -1015,6 +1114,16 @@ function startGreybox(): void {
       });
       stackMeshes.push(col);
     });
+    if (CONTACT_SHADOW) {
+      const floor = findNode(room, "floor_body")?.getComponent(Laya.MeshRenderer) as Laya.MeshRenderer;
+      if (!floor) throw new Error("room.glb 缺少 floor_body 接影地板");
+      const bases = stackMeshes.map((col) => col[0]);
+      // 最后一件已接单但未拿走时仍落地，不能按逻辑空堆提前删影。
+      for (const [mesh, si] of pendingRoomPickups) {
+        if (!bases[si] || mesh.transform.position.y < bases[si].transform.position.y) bases[si] = mesh;
+      }
+      bases.forEach((base, si) => { if (base) addContactShadow(base, floor.bounds.getMax().y, si); });
+    }
 
     // 暂存区：道具开放的关里常驻 3 个浅色底垫；里面的件缩小摆在垫上，可点（按可搬顶样式描边）
     if (levelIndex >= ITEMS_FROM_LEVEL) {
@@ -1057,6 +1166,8 @@ function startGreybox(): void {
     let an: Laya.Animator | null = null;
     let sock: Laya.Sprite3D | null = null;
     const walkTree = (n: Laya.Sprite3D) => {
+      const mr = n.getComponent(Laya.SkinnedMeshRenderer) || n.getComponent(Laya.MeshRenderer);
+      if (mr) { mr.castShadow = false; mr.receiveShadow = false; }
       if (!an) an = n.getComponent(Laya.Animator) as Laya.Animator;
       if (n.name === "hand_socket") sock = n;
       for (let i = 0; i < n.numChildren; i++) walkTree(n.getChildAt(i) as Laya.Sprite3D);
@@ -1114,6 +1225,7 @@ function startGreybox(): void {
     for (let i = 0; i < 6; i++) {
       const p = new Laya.MeshSprite3D(Laya.PrimitiveMesh.createBox(0.16, 0.16, 0.16));
       p.meshRenderer.sharedMaterial = glowMat(1, 1, 1);
+      p.meshRenderer.castShadow = p.meshRenderer.receiveShadow = false;
       const ang = (i / 6) * Math.PI * 2;
       p.transform.localPosition = new Laya.Vector3(x + Math.cos(ang) * 0.12, y + 0.2, z + Math.sin(ang) * 0.12);
       flyRoot.addChild(p);
@@ -1231,6 +1343,10 @@ function startGreybox(): void {
           spawnPickupPuff(x, Math.max(0.3, worldP.y * 0.5), z);
           rig.carrying = true;
           if (!mesh.destroyed) {
+            setFurnitureShadow(mesh, false);
+            // 待取件挂手时才离开房间表现；待取期间及下层揭开仍随原有时序。
+            for (const [mat, tex] of originalRoomTextures.get(mesh) ?? []) mat.setTexture("u_BaseColorTexture", tex);
+            originalRoomTextures.delete(mesh);
             mesh.removeSelf();
             rig.sock.addChild(mesh);
             const shell = findNode(mesh, "outline_shell");
@@ -1320,6 +1436,7 @@ function startGreybox(): void {
       const spark = new Laya.MeshSprite3D(Laya.PrimitiveMesh.createBox(0.14, 0.14, 0.14));
       const warm = i % 2 === 0;
       spark.meshRenderer.sharedMaterial = glowMat(warm ? 1 : 1, warm ? 0.92 : 0.78, warm ? 0.55 : 0.35);
+      spark.meshRenderer.castShadow = spark.meshRenderer.receiveShadow = false;
       const ang = (i / n) * Math.PI * 2;
       const r = 0.15;
       spark.transform.localPosition = new Laya.Vector3(x + Math.cos(ang) * r, 0.12, z + Math.sin(ang) * r);
@@ -1757,13 +1874,13 @@ function startGreybox(): void {
     badge.y = 42 + SAFE.top;
     hud.addChild(badge);
     // 三消评星（starsFor）：通关后亮本局星数，未通关全灰
-    const nStars = starsOf(state, LEVELS[levelIndex]);
+    const nStars = starsOf(state, levelAt(levelIndex));
     const stars = new Laya.Sprite();
     drawStars(stars.graphics, 16, 16, nStars, 1, 40);
     stars.x = w / 2 - 56;
     stars.y = 48 + SAFE.top;
     hud.addChild(stars);
-    const nameTx = makeText(LEVEL_TITLE[levelIndex] ?? "", 22, "#f0e6d8");
+    const nameTx = makeText(levelTitle(levelIndex), 22, "#f0e6d8");
     nameTx.width = w;
     nameTx.y = 85 + SAFE.top; // 三星下沿 y≈78：再空出 5px（原 80）
     hud.addChild(nameTx);
@@ -1793,7 +1910,7 @@ function startGreybox(): void {
       : state.status === "lost" ? cargo.every((e) => e.mesh) || Date.now() - lostAt >= 8000 // 等第 7 件落地；8 秒只是兜底
       : false;
     packFeedback.visible = levelIndex === 0 && !!packFeedback.text && !endReady && departPhase === 0;
-    btnNext.visible = levelIndex < LEVELS.length - 1 && state.status === "won" && endReady;
+    btnNext.visible = state.status === "won" && endReady;
     // 重来：第1关开场(playing 且未失败过)隐藏；won 且有「下一关」时隐藏；其余显示
     btnRestart.visible =
       !btnNext.visible &&
@@ -1810,8 +1927,8 @@ function startGreybox(): void {
 
     banner.visible = endReady;
     banner.mouseEnabled = false;
-    if (state.status === "won") banner.text = WIN_COPY[levelIndex];
-    else if (state.status === "lost") banner.text = LOSE_COPY[levelIndex] + (levelIndex >= ITEMS_FROM_LEVEL ? COPY.ITEM_LOSE_HINT : "");
+    if (state.status === "won") banner.text = winCopy(levelIndex);
+    else if (state.status === "lost") banner.text = loseCopy(levelIndex) + (levelIndex >= ITEMS_FROM_LEVEL ? COPY.ITEM_LOSE_HINT : "");
     banner.width = w;
     banner.y = Math.floor(h * 0.3);
     banner.color = state.status === "lost" ? "#fff1e6" : "#2ecc71";
@@ -1824,7 +1941,7 @@ function startGreybox(): void {
       if ((renderUI as any)._endLogged !== state.status + levelIndex) {
         (renderUI as any)._endLogged = state.status + levelIndex;
         console.log("RR_END", state.status, "inflight", cargo.filter((e) => !e.mesh).length,
-          state.status === "lost" ? "waited " + (Date.now() - lostAt) : `stars ${nStars} peak ${state.peak}/${LEVELS[levelIndex].star3MaxPeak} items ${state.itemUses}`);
+          state.status === "lost" ? "waited " + (Date.now() - lostAt) : `stars ${nStars} peak ${state.peak}/${levelAt(levelIndex).star3MaxPeak} items ${state.itemUses}`);
       }
     } else (renderUI as any)._endLogged = "";
     ui.setChildIndex(overlay, Math.max(0, ui.getChildIndex(banner) - 1)); // 暗底在横幅文字下面，否则 0.55 黑罩把失败文字压成灰（QA 3）
@@ -2052,6 +2169,10 @@ function startGreybox(): void {
     lit: () => litColor,
     layout: () => ({ safe: SAFE, roomK: ROOM_K, truckZ: TRUCK_Z, viewTop: VIEW_TOP, bottomBar: BOTTOM_BAR }),
     stage: () => [W(), H()],
+    saturation: () => saturationPercent / 100,
+    shadow: () => ({ mode: SHADOW_MODE, resolution: light.shadowResolution, strength: light.shadowStrength,
+      distance: light.shadowDistance, depthBias: light.shadowDepthBias, normalBias: light.shadowNormalBias,
+      contact: { alpha: 0.16, feather: 0.4, padding: 0.10, floorOffset: 0.003, textureSize: 128 } }),
   };
 
   // 调试 ?fps=1：左下角显示帧率（每 0.5 秒刷新一次）
@@ -2072,6 +2193,7 @@ function startGreybox(): void {
   rebuildRoom(true);
   ensureCrew();
   renderUI();
+  Laya.timer.frameLoop(1, null, prewarmNext);
 }
 
 const runtimeWindow = typeof window === "undefined" ? globalThis : window;
